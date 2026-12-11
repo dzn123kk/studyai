@@ -1,2 +1,2 @@
-// Administrador: configure a URL do Worker publicado, sem barra final.
-window.STUDYAI_SERVER_URL = '';
+// Endpoint público do servidor oficial StudyAI Gateway.
+window.STUDYAI_SERVER_URL = 'https://studyai-gateway.davipinelli690.workers.dev';
