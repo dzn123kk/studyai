@@ -6,7 +6,7 @@
 <meta name="description" content="StudyAI — planeje, revise e mantenha o foco nos estudos.">
 <meta name="theme-color" content="#0f1225">
 <link rel="manifest" href="manifest.webmanifest">
-<title>StudyAI 3.7 · Campus</title>
+<title>StudyAI 3.8 · Advanced</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236d4fe0'/%3E%3Cpath d='M6 10q5-2.5 10 1.5 5-4 10-1.5v13q-5-2-10 1.5-5-3.5-10-1.5z M16 11.5v13' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -1161,7 +1161,7 @@ async function accountDashboard(){
 
 const config=(()=>{const c=read('studyai_provider',null);return{url:secret&&typeof c?.url==='string'?c.url:PRESETS.NVIDIA[0],model:secret&&typeof c?.model==='string'?c.model:PRESETS.NVIDIA[1]}})();
 function isNvidia(){return config.url===PRESETS.NVIDIA[0]&&config.model===PRESETS.NVIDIA[1]}
-function activeModel(){return gatewayURL?'StudyAI · GPT-OSS 120B':isNvidia()?'Nemotron 3.5 Lightning':config.model}
+function activeModel(){return gatewayURL?'StudyAI Advanced · GPT-OSS 120B':isNvidia()?'Nemotron 3.5 Lightning':config.model}
 function setProvider(url,model,key,remember){config.url=url;config.model=model;secret=key;try{localStorage.setItem('studyai_provider',JSON.stringify(config));if(remember&&secret)sessionStorage.setItem('studyai_key',secret);else sessionStorage.removeItem('studyai_key')}catch{}}
 
 /* Atividade e estatísticas */
@@ -1491,7 +1491,7 @@ async function readSSE(response,onDelta){
   }finally{try{await reader.cancel()}catch{}reader.releaseLock()}
 }
 async function api(messages,temperature=.25,onDelta,externalSignal){
-  if(gatewayURL){if(!studySession)throw Error('Entre na sua conta StudyAI primeiro.');serverRefs=[];const d=await gatewayRequest('/v1/chat/completions',{method:'POST',body:{messages,temperature,max_tokens:2500},signal:externalSignal});serverRefs=cleanWebRefs(d.references);const answer=d.choices?.[0]?.message?.content;if(typeof answer!=='string'||!answer.trim())throw Error('Resposta vazia.');onDelta?.(answer);return answer.trim()}
+  if(gatewayURL){if(!studySession)throw Error('Entre na sua conta StudyAI primeiro.');serverRefs=[];const d=await gatewayRequest('/v1/chat/completions',{method:'POST',body:{messages,temperature,max_tokens:4500},signal:externalSignal});serverRefs=cleanWebRefs(d.references);const answer=d.choices?.[0]?.message?.content;if(typeof answer!=='string'||!answer.trim())throw Error('Resposta vazia.');onDelta?.(answer);return answer.trim()}
   if(!secret)throw Error('Conecte sua chave NVIDIA primeiro.');
   const nvidia=isNvidia(),stream=nvidia||!!onDelta,ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),180000);
   const cancel=()=>ctl.abort();if(externalSignal?.aborted)cancel();externalSignal?.addEventListener('abort',cancel,{once:true});
