@@ -6,7 +6,9 @@
 <meta name="description" content="StudyAI — planeje, revise e mantenha o foco nos estudos.">
 <meta name="theme-color" content="#0f1225">
 <link rel="manifest" href="manifest.webmanifest">
-<title>StudyAI 3.8 · Advanced</title>
+<title>StudyAI 4.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236d4fe0'/%3E%3Cpath d='M6 10q5-2.5 10 1.5 5-4 10-1.5v13q-5-2-10 1.5-5-3.5-10-1.5z M16 11.5v13' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -628,6 +630,213 @@ body.mentor-focus #view{max-width:none;padding:0;margin:0;height:100%;overflow:h
 .campus-help{font-size:.85rem;opacity:.75}
 @media(max-width:500px){.campus-calendar{gap:3px}.campus-day{min-height:52px}.campus-day small{font-size:.59rem}}
 
+
+/* =========================================================
+   StudyAI 4.0 — sistema visual "Aurora"
+   Camada final: redefine tokens e componentes base.
+   ========================================================= */
+:root{
+  --side-w:264px;
+  --font:"Plus Jakarta Sans","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --bg:#f3f4fa;--surface:#ffffff;--surface-2:#f6f7fc;--surface-3:#eceef7;
+  --border:#e3e5f0;--border-strong:#cfd3e4;
+  --text:#121528;--text-2:#3b405a;--muted:#6a7090;
+  --brand:#5b4cf0;--brand-hover:#4c3de0;--brand-2:#8f7dff;--brand-soft:#eeebff;--brand-ink:#4a3ad6;
+  --accent:#12b5a5;--accent-soft:#dcf7f3;
+  --flame:#f2762e;--flame-soft:#ffeede;
+  --grad:linear-gradient(135deg,#6a5cff 0%,#8b5cf6 45%,#22b8cf 100%);
+  --grad-soft:linear-gradient(135deg,#efeaff 0%,#e6f7fb 100%);
+  --ok:#0f9d76;--ok-soft:#dff6ee;--warn:#b5700c;--warn-soft:#fff2da;--danger:#d63a5a;--danger-soft:#fde8ed;--info:#2f6fd6;--info-soft:#e6efff;
+  --shadow-sm:0 1px 2px rgba(18,21,40,.05);
+  --shadow:0 1px 2px rgba(18,21,40,.04),0 8px 24px -16px rgba(30,30,80,.22);
+  --shadow-lg:0 30px 70px -24px rgba(20,18,60,.45);
+  --radius:20px;
+}
+html[data-theme=dark]{
+  --bg:#090a12;--surface:#121423;--surface-2:#171a2c;--surface-3:#1f2338;
+  --border:#232741;--border-strong:#32385a;
+  --text:#eef0fb;--text-2:#c8cce2;--muted:#8e95b5;
+  --brand:#7867ff;--brand-hover:#8a7bff;--brand-2:#a99cff;--brand-soft:#221f45;--brand-ink:#c3baff;
+  --accent:#2dd4bf;--accent-soft:#0f2e2c;--flame:#ff9150;--flame-soft:#33200f;
+  --grad-soft:linear-gradient(135deg,#1d1a3d 0%,#102a33 100%);
+  --ok:#34d399;--ok-soft:#0d2d24;--warn:#f5b04a;--warn-soft:#2f2410;--danger:#ff6f8a;--danger-soft:#38131f;--info:#73a7ff;--info-soft:#13244a;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 14px 30px -18px rgba(0,0,0,.7);
+}
+body{font-family:var(--font);font-size:15px;letter-spacing:-.005em;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:520px;z-index:-1;pointer-events:none;
+  background:radial-gradient(600px 300px at 18% -60px,color-mix(in srgb,#8b5cf6 16%,transparent),transparent 70%),
+             radial-gradient(520px 280px at 85% -40px,color-mix(in srgb,#22b8cf 13%,transparent),transparent 70%)}
+h1{font-size:clamp(27px,2.8vw,38px);font-weight:800;letter-spacing:-.04em}
+.content h2{font-weight:750}
+.eyebrow{letter-spacing:.12em;font-size:11.5px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme=dark] .eyebrow{color:transparent}
+
+/* ---------- Sidebar flutuante ---------- */
+.side{inset:12px auto 12px 12px;width:calc(var(--side-w) - 24px);border-radius:24px;padding:20px 12px 14px;
+  background:linear-gradient(180deg,#14152b 0%,#0d0e1d 100%);border:1px solid #ffffff12;color:#c9cce6;box-shadow:0 20px 50px -30px #0b0a3a}
+.side::-webkit-scrollbar{width:0}
+.brand{color:#fff;font-size:22px;padding:2px 10px 18px;font-weight:800}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{background:var(--grad);box-shadow:0 10px 24px -10px #7c5cff;border-radius:12px}
+.nav-label{color:#6d7299;font-size:10px;letter-spacing:.16em;padding:16px 12px 6px}
+.nav{gap:2px}
+.nav-item{color:#aeb2d0;font-weight:600;font-size:13.8px;min-height:38px;padding:8px 12px;border-radius:12px}
+.side .nav-label{padding:12px 12px 5px}
+.nav-item .i{opacity:.85}
+.nav-item:hover{background:#ffffff0d;color:#fff}
+.nav-item.on{background:linear-gradient(90deg,#6a5cff3d,#6a5cff0d);color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px #8f7dff33}
+.nav-item.on .i{color:#b7abff;opacity:1}
+.nav-badge{background:#ffffff16;color:#e4e6fa}
+.nav-badge.hot{background:var(--flame);color:#fff}
+#nav{margin-bottom:14px}
+.side-foot{border-color:#ffffff12}
+.side-note{color:#7c82a8}
+.side-level{margin:12px 4px 4px;padding:12px;border-radius:16px;background:#ffffff0a;border:1px solid #ffffff10;display:grid;gap:8px;color:#dfe1f6;font-size:12.5px}
+.side-level .row{justify-content:space-between}
+.side-level b{font-size:13.5px;color:#fff}
+.side-level .progress{height:6px;background:#ffffff14}
+.side-level .row span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#8c91b5;white-space:nowrap}
+.side-level .row .i{width:13px;height:13px}
+button.text-link{border:0;background:none;padding:0;cursor:pointer;color:var(--brand-ink);font:inherit;font-weight:700}
+.side-level .progress>i{background:var(--grad)}
+
+/* ---------- Topo ---------- */
+.main{margin-left:var(--side-w)}
+.topbar{height:68px;background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid transparent;padding:0 clamp(16px,3vw,40px)}
+.topbar.scrolled{border-bottom-color:var(--border)}
+.crumb{font-size:13px}
+.cmd-btn{display:inline-flex;align-items:center;gap:10px;height:38px;min-width:min(340px,38vw);padding:0 8px 0 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:13.5px;cursor:pointer;box-shadow:var(--shadow-sm);margin-left:18px;transition:border-color .15s,box-shadow .15s}
+.cmd-btn:hover{border-color:var(--brand-2);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 10%,transparent)}
+.cmd-btn .i{width:16px;height:16px}
+.cmd-btn .kbd{margin-left:auto}
+.pill{height:34px;border-radius:12px;font-weight:700}
+.pill.streak{color:var(--flame);background:var(--flame-soft);border-color:transparent}
+.pill.streak .i{width:15px;height:15px}
+.pill.xp{background:var(--brand-soft);border-color:transparent;color:var(--brand-ink)}
+.pill.timer{background:var(--grad);border:0}
+.content{max-width:1280px;padding:26px clamp(18px,3.2vw,44px) 90px}
+
+/* ---------- Primitivos ---------- */
+.card{border-radius:var(--radius);border-color:var(--border);box-shadow:var(--shadow);padding:22px}
+.btn{border-radius:12px;font-weight:650}
+.btn-primary{background:var(--brand);border-color:var(--brand);box-shadow:0 10px 22px -12px var(--brand)}
+.btn-primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.btn-grad{background:var(--grad);border:0;color:#fff;box-shadow:0 12px 26px -14px #6a5cff}
+.btn-grad:hover{filter:brightness(1.06);background:var(--grad)}
+.input,select.input,textarea.input{border-radius:12px}
+.seg{border-radius:13px}
+.seg button{border-radius:10px}
+.progress>i{background:var(--grad)}
+.badge{font-weight:700}
+dialog{border-radius:24px}
+.toast{border-radius:14px;background:#14152b}
+
+/* ---------- Painel (home) ---------- */
+.home-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin:4px 0 22px}
+.home-hero h1{margin:4px 0 6px}
+.home-hero .lead{font-size:15px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap}
+.hero-stat{display:grid;gap:2px;min-width:112px;padding:12px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.hero-stat small{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:6px}
+.hero-stat small .i{width:14px;height:14px}
+.hero-stat b{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.hero-stat.flame b{color:var(--flame)}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.bento>*{min-width:0}
+.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:1/-1}.span-7{grid-column:span 7}.span-5{grid-column:span 5}
+.bento .spotlight{margin:0;height:100%;min-height:300px}
+.goal-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.goal-ring{position:relative;width:118px;height:118px;display:grid;place-items:center}
+.goal-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.goal-ring b{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.goal-ring small{display:block;text-align:center;font-size:11px;color:var(--muted);font-weight:700;margin-top:3px}
+.goal-card h3{font-size:16px;margin-bottom:4px}
+.goal-card p{color:var(--muted);font-size:13.5px;margin-bottom:12px}
+.focus-mini{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.focus-mini .t{font-size:30px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.focus-mini small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:4px}
+.due-card{background:var(--grad-soft);border-color:color-mix(in srgb,var(--brand) 22%,var(--border))}
+.due-card .big{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.due-card p{color:var(--text-2);font-size:13.5px;margin:6px 0 14px}
+.countdown{display:flex;align-items:baseline;gap:8px;margin:4px 0 6px}
+.countdown b{font-size:40px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.countdown span{color:var(--muted);font-weight:650}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.quick{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--surface);transition:transform .15s,border-color .15s,box-shadow .15s;min-width:0}
+.quick:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--brand) 40%,var(--border));box-shadow:var(--shadow)}
+.quick b{display:block;font-size:14px;font-weight:700}
+.quick small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px}
+.qi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--brand-soft);color:var(--brand-ink)}
+.qi.teal{background:var(--accent-soft);color:var(--accent)}.qi.flame{background:var(--flame-soft);color:var(--flame)}.qi.ok{background:var(--ok-soft);color:var(--ok)}.qi.info{background:var(--info-soft);color:var(--info)}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,13px);grid-auto-columns:13px;gap:4px;overflow-x:auto;padding-bottom:4px;justify-content:end}
+@media (max-width:1000px){.heat{justify-content:start}}
+.heat i{width:13px;height:13px;border-radius:4px;background:var(--surface-3)}
+.heat i[data-l="1"]{background:color-mix(in srgb,var(--brand) 28%,var(--surface-3))}
+.heat i[data-l="2"]{background:color-mix(in srgb,var(--brand) 52%,var(--surface-3))}
+.heat i[data-l="3"]{background:color-mix(in srgb,var(--brand) 78%,var(--surface-3))}
+.heat i[data-l="4"]{background:var(--brand)}
+.heat i.today{outline:2px solid var(--accent);outline-offset:1px}
+.heat-legend{display:flex;align-items:center;gap:5px;justify-content:flex-end;font-size:11.5px;color:var(--muted);margin-top:10px}
+.heat-legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+/* ---------- Paleta de comandos ---------- */
+dialog.cmdk{width:min(620px,94vw);margin-top:12vh;padding:0;overflow:hidden}
+.cmdk-in{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.cmdk-in .i{color:var(--muted)}
+.cmdk-in input{flex:1;border:0;outline:0;background:transparent;font-size:16px;padding:4px 0}
+.cmdk-list{max-height:min(420px,56vh);overflow:auto;padding:8px}
+.cmdk-group{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 10px 4px}
+.cmdk-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;text-align:left;padding:10px;border-radius:12px;cursor:pointer;color:var(--text)}
+.cmdk-item small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.cmdk-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.cmdk-item .qi{width:32px;height:32px;border-radius:10px}
+.cmdk-item .qi .i{width:16px;height:16px}
+.cmdk-item.on{background:var(--brand-soft)}
+.cmdk-foot{display:flex;gap:14px;padding:10px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);background:var(--surface-2)}
+.cmdk-empty{padding:28px;text-align:center;color:var(--muted)}
+.sc-grid{display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center;font-size:14px}
+
+/* ---------- Plano: adição rápida ---------- */
+.quick-add{display:flex;gap:8px;margin-bottom:12px}
+.quick-add .input{flex:1}
+.task-actions .focus-go{color:var(--brand-ink)}
+
+/* ---------- Flashcards: repetição espaçada ---------- */
+.srs-card{background:var(--grad-soft);border-color:color-mix(in srgb,var(--brand) 22%,var(--border))}
+.srs-boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 14px}
+.srs-boxes div{text-align:center;padding:8px 2px;border-radius:10px;background:var(--surface);border:1px solid var(--border)}
+.srs-boxes b{display:block;font-size:16px;font-weight:800}
+.srs-boxes small{font-size:10.5px;color:var(--muted);font-weight:700}
+.grade .btn-lg{min-width:130px}
+
+/* ---------- Pomodoro: som ambiente e meta ---------- */
+.ambient{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ambient button{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:10px 4px;font-size:12.5px;font-weight:700;color:var(--text-2);cursor:pointer}
+.ambient button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+.range{width:100%;accent-color:var(--brand);margin-top:10px}
+
+/* ---------- Notas: pré-visualização ---------- */
+.note-preview{flex:1;padding:20px 24px;line-height:1.75;font-size:15.5px;min-height:360px;overflow:auto}
+.note-preview p{margin:0 0 10px}.note-preview .mdh{font-weight:800;font-size:17px;margin-top:6px}
+.note-preview ul,.note-preview ol{padding-left:22px;margin:0 0 10px}
+.note-preview code{background:var(--surface-3);padding:1px 6px;border-radius:6px;font-size:.9em}
+.note-preview pre{background:#0f1225;color:#e7e9f7;border-radius:12px;padding:12px 14px;overflow:auto}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1180px){.span-8,.span-4,.span-7,.span-5{grid-column:1/-1}.span-6{grid-column:span 12}}
+@media (min-width:781px) and (max-width:1180px){.span-6{grid-column:span 6}}
+@media (max-width:980px){.cmd-btn{min-width:0}.cmd-btn .lbl,.cmd-btn .kbd{display:none}}
+@media (max-width:780px){
+  .hide-sm{display:none}
+  .side{inset:8px auto 8px 8px;width:min(280px,84vw)}
+  .main{margin-left:0}
+  .home-hero{grid-template-columns:1fr}
+  .cmd-btn{margin-left:auto;width:38px;padding:0;justify-content:center}
+  .top-right .pill.xp,.top-right .pill.status{display:none}
+  .goal-card{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .hero-stat{flex:1;min-width:0}
+  dialog.cmdk{margin-top:8vh}
+}
 </style>
 </head>
 <body>
@@ -726,7 +935,7 @@ palette:'M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 1
 chevron:'M9 6l6 6-6 6'
 };
 const icon=(k,cls='i')=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>';
-function ring(size,sw,frac,timerRing){const r=(size-sw)/2,c=2*Math.PI*r,h=size/2;return '<svg viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><defs><linearGradient id="rg'+size+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5a3ff"/><stop offset="1" stop-color="#6d4fe0"/></linearGradient></defs><circle cx="'+h+'" cy="'+h+'" r="'+r+'" class="ring-track" fill="none" stroke-width="'+sw+'"/><circle cx="'+h+'" cy="'+h+'" r="'+r+'" class="ring-prog" fill="none" stroke="url(#rg'+size+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(2)+'" stroke-dashoffset="'+(c*(1-frac)).toFixed(2)+'" data-c="'+c.toFixed(2)+'"'+(timerRing?' data-timer':'')+' transform="rotate(-90 '+h+' '+h+')"/></svg>'}
+function ring(size,sw,frac,timerRing){const r=(size-sw)/2,c=2*Math.PI*r,h=size/2;return '<svg viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><defs><linearGradient id="rg'+size+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b8cf"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b4cf0"/></linearGradient></defs><circle cx="'+h+'" cy="'+h+'" r="'+r+'" class="ring-track" fill="none" stroke-width="'+sw+'"/><circle cx="'+h+'" cy="'+h+'" r="'+r+'" class="ring-prog" fill="none" stroke="url(#rg'+size+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(2)+'" stroke-dashoffset="'+(c*(1-frac)).toFixed(2)+'" data-c="'+c.toFixed(2)+'"'+(timerRing?' data-timer':'')+' transform="rotate(-90 '+h+' '+h+')"/></svg>'}
 
 /* =========================================================
    Conteúdo offline
@@ -1096,8 +1305,8 @@ function essayVersion(id){
 const KEY='studyai_v2';
 function read(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch{return f}}
 function defaults(){return{...studioDefaults(),v:2,tasks:[],notes:[],activeNote:null,chat:[],library:[],attempts:[],reviews:0,focusLog:{},sessionLog:{},legacyMinutes:0,days:[],
-  timer:{mode:'focus',left:null,end:0,cycles:0},deck:null,quiz:null,
-  prefs:{name:'',theme:'auto',focus:25,short:5,long:15,sound:true,autoNext:false,lastSource:''}}}
+  timer:{mode:'focus',left:null,end:0,cycles:0},deck:null,quiz:null,srs:{},
+  prefs:{name:'',theme:'auto',focus:25,short:5,long:15,sound:true,autoNext:false,lastSource:'',goal:60,examDate:'',ambient:'off',ambientVol:40}}}
 function validRow(r){return Array.isArray(r)&&r.length===5&&r.every(v=>typeof v==='string'&&v.trim())&&new Set(r.slice(1,4).map(x=>norm(x.trim()))).size===3}
 function validSession(s,cards){return s&&typeof s==='object'&&Array.isArray(s.items)&&s.items.length>0&&s.items.every(it=>it&&typeof it.q==='string'&&typeof it.a==='string'&&Array.isArray(it.choices))&&Number.isInteger(s.i)&&s.i>=0&&s.i<=s.items.length&&(cards?Array.isArray(s.retry):Array.isArray(s.answers))}
 function normalize(s){
@@ -1115,6 +1324,10 @@ function normalize(s){
   for(const k of['focus','short','long'])o.prefs[k]=clamp(Math.round(+o.prefs[k]||d.prefs[k]),1,180);
   if(!['auto','light','dark'].includes(o.prefs.theme))o.prefs.theme='auto';
   o.prefs.name=String(o.prefs.name||'').slice(0,40);
+  o.prefs.goal=clamp(Math.round(+o.prefs.goal||60),10,600);o.prefs.examDate=isISO(o.prefs.examDate)?o.prefs.examDate:'';
+  if(!['off','white','brown','rain'].includes(o.prefs.ambient))o.prefs.ambient='off';o.prefs.ambientVol=clamp(Math.round(+o.prefs.ambientVol||40),0,100);
+  if(!o.srs||typeof o.srs!=='object'||Array.isArray(o.srs))o.srs={};
+  for(const [k,v] of Object.entries(o.srs)){if(!v||!Number.isInteger(v.box)||v.box<0||v.box>5||!isISO(v.due))delete o.srs[k]}
   const t=o.timer;if(!MODES[t.mode]){o.timer=d.timer}else{t.end=+t.end||0;t.left=t.left==null?null:clamp(Math.round(+t.left)||0,1,180*60);t.cycles=Math.max(0,+t.cycles||0)}
   if(!validSession(o.deck,true))o.deck=null;
   if(!validSession(o.quiz,false))o.quiz=null;
@@ -1217,18 +1430,22 @@ addEventListener('hashchange',route);
 function navItem(id){const p=PAGES[id],active=PAGES[page].parent||page;let extra='';
   if(id==='plan'){const n=state.tasks.filter(t=>!t.done).length;if(n)extra='<span class="nav-badge">'+n+'</span>'}
   if(id==='timer'&&state.timer.end)extra='<span class="nav-dot" title="Timer rodando"></span>';
+  if(id==='cards'){const n=srsDue().length;if(n)extra='<span class="nav-badge hot" title="Cartões para revisar hoje">'+n+'</span>'}
   return '<a class="nav-item'+(active===id?' on':'')+'" href="#/'+id+'"'+(active===id?' aria-current="page"':'')+'>'+icon(p.icon)+'<span>'+p.label+'</span>'+extra+'</a>'}
 function renderChrome(){
   const ids=Object.keys(PAGES);
   const groups=['Meu espaço','Preparação ENEM','Estudar'];
   $('#nav').innerHTML=groups.map((label,index)=>`<div class="nav-label">${label}</div><div class="nav">${ids.filter(id=>PAGES[id].group===index).map(navItem).join('')}</div>`).join('');
   $('#navFoot').innerHTML=navItem('settings');
-  $('#sideNote').innerHTML=icon('lock')+'Dados neste navegador';
+  const lv=levelInfo();
+  $('#sideNote').innerHTML='<div class="side-level"><div class="row"><b>Nível '+lv.level+'</b><span>'+lv.xp+' XP</span></div><div class="progress"><i style="width:'+(lv.into/lv.next*100)+'%"></i></div><div class="row"><span>'+icon('lock')+' Dados neste navegador</span></div></div>';
   $('#crumb').textContent=PAGES[page].label;
   const active=PAGES[page].parent||page;
   $('#mobileTabs').innerHTML=['home','enem','redacao','chat'].map((id,i)=>`<a href="#/${id}"${id===active?' class="on" aria-current="page"':''}>${icon(PAGES[id].icon)}${['Início','ENEM','Redação','Mentor'][i]}</a>`).join('')+button('menu','Mais','1','','menu');
   const t=state.timer;
-  $('#topRight').innerHTML=(t.end&&page!=='timer'?`<a class="pill timer" href="#/timer">${icon('timer')}<b data-clock>${mmss(remaining())}</b></a>`:'')+
+  if(!$('.cmd-btn'))$('.crumb').insertAdjacentHTML('afterend','<button class="cmd-btn" type="button" data-act="cmdk" aria-label="Buscar (Ctrl+K)">'+icon('search')+'<span class="lbl">Buscar ou ir para…</span><span class="kbd">Ctrl K</span></button>');
+  const sk=streak();
+  $('#topRight').innerHTML=(sk?`<span class="pill streak" title="Dias seguidos estudando">${icon('flame')}${sk}</span>`:'')+`<span class="pill xp" title="Nível e experiência">Nv ${lv.level}</span>`+(t.end&&page!=='timer'?`<a class="pill timer" href="#/timer">${icon('timer')}<b data-clock>${mmss(remaining())}</b></a>`:'')+
     `<a class="pill status ${aiReady()?'ai':''}" href="#/settings" aria-label="Configurar provedor de IA"><i class="dot"></i><span>${aiReady()?'IA conectada':'Pesquisa online disponível'}</span></a>
     <button class="btn btn-ghost icon-btn" data-act="toggleTheme" aria-label="Alternar tema">${icon(isDark()?'sun':'moon')}</button>`;
 }
@@ -1241,38 +1458,6 @@ function render(){document.body.classList.toggle('mentor-focus',page==='chat');r
 /* =========================================================
    Visão geral
    ========================================================= */
-function vHome(){
-  const name=state.prefs.name.trim(),t=today(),tm=state.timer;
-  const pending=state.tasks.filter(x=>!x.done).sort((a,b)=>a.day.localeCompare(b.day)||prioRank(a)-prioRank(b));
-  const week=Array.from({length:7},(_,i)=>shiftDay(t,i-6));
-  const mins=week.map(d=>Number(state.focusLog[d])||0),max=Math.max(30,...mins);
-  const misses=state.mistakes.filter(x=>!x.done).length;
-  const shortcuts=[
-    ['campus','spark','','Campus StudyAI','Ferramentas, calendário, relatórios e Studio AI.'],
-    ['adaptive','review','','StudyAI Adaptive','Diagnóstico e exercícios personalizados.'],
-    ['chat','spark','','Mentor de estudos','Entenda um tema ou teste seu raciocínio.'],
-    ['redacao','pen','green','Oficina de redação','Escreva, revise e compare suas versões.'],
-    ['erros','review','peach','Caderno de erros',misses?`${misses} ${misses===1?'questão pendente':'questões pendentes'} para revisar.`:'Retome questões que você errou.']
-  ];
-  const recent=state.attempts.slice(-4).reverse();
-  const active=selectedExam();
-  const date=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-  view.innerHTML=`<div class="dash-heading"><h1>${name?'Olá, '+esc(name)+'!':'Painel de estudos'}</h1><span>${icon('plan')}${esc(date)}</span></div>
-    <div class="spotlight-grid"><section class="spotlight"><div class="desk-art" aria-hidden="true"></div><div class="spotlight-copy">
-    <span>${icon('exam')} Preparação ENEM</span><h2>${active?`ENEM ${active.year}<br><em>${active.day}º dia</em>`:'Pratique com<br><em>provas reais.</em>'}</h2>
-    <p>${active?`${markedCount(active)} de 90 questões marcadas.`:'Resolva os cadernos do Inep e descubra o que revisar depois.'}</p>
-    ${active?linkTo('simulado','Continuar simulado','btn hero-cta'):linkTo('enem','Escolher uma prova','btn hero-cta')}</div></section>
-    <section class="card focus-tile"><div class="focus-label">${icon('timer')}${tm.mode==='focus'?'Sessão de foco':MODES[tm.mode]}</div>
-    <div class="focus-time" data-clock>${mmss(remaining())}</div><p>${tm.end?'Em andamento':tm.left!=null?'Sessão pausada':fmtMin(+state.focusLog[t]||0)+' de foco hoje'}</p>
-    ${tm.end?linkTo('timer','Acompanhar','btn'):button('heroStart',tm.left!=null?'Continuar':'Iniciar sessão','','btn btn-primary','play')}</section></div>
-    <div class="section-heading"><h2>Ferramentas de estudo</h2></div><div class="shortcut-grid">${shortcuts.map(([id,i,color,label,desc])=>`<a class="shortcut card" href="#/${id}"><span class="tile-icon ${color}">${icon(i)}</span>${icon('arrow','i forward')}<h3>${label}</h3><p>${desc}</p></a>`).join('')}</div>
-    <div class="dash-lower"><section class="card"><div class="card-head"><h2>Próximas tarefas</h2>${button('taskNew','Tarefa','','btn btn-sm','plus')}</div>
-    ${pending.length?pending.slice(0,3).map(taskRow).join(''):`<div class="agenda-empty">${icon('plan')}<div><b>Sua agenda está livre</b><p>Adicione o próximo conteúdo que você quer estudar.</p></div></div>`}${linkTo('plan','Abrir planejamento')}</section>
-    <section class="card"><div class="card-head"><h2>Foco na semana</h2><b class="week-total">${fmtMin(mins.reduce((a,b)=>a+b,0))}</b></div>
-    <div class="week-chart">${week.map((d,i)=>`<div title="${fmtDay(d)} · ${mins[i]} min"><div><i style="height:${mins[i]/max*100}%"></i></div><small>${i===6?'Hoje':new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</small></div>`).join('')}</div>
-    <p class="subline">${streak()} ${streak()===1?'dia':'dias'} de sequência · ${state.reviews} ${state.reviews===1?'cartão revisado':'cartões revisados'} · ${fmtMin(totalFocus())} no total</p></section></div>
-    ${recent.length?`<section class="card recent"><div class="card-head"><h2>Últimos quizzes</h2><span>Média de ${quizAvg()}%</span></div>${recent.map(a=>`<div class="history-row"><span><b>${esc(a.topic)}</b><small>${fmtWhen(a.at)}</small></span><strong>${a.score} / ${a.total}</strong></div>`).join('')}</section>`:''}`;
-}
 function mentorPlan(q){
   const match=norm(q).match(/(\d{1,3})\s*(min|hora|h\b)/);
   const available=match?+match[1]*(match[2].startsWith('h')?60:1):state.prefs.focus;
@@ -1336,7 +1521,7 @@ const prioRank=t=>({alta:0,media:1,baixa:2})[t.priority];
 function taskRow(t){const late=!t.done&&t.day<today();
   return '<div class="task'+(t.done?' is-done':'')+'"><label class="check"><input type="checkbox" data-change="task" data-id="'+t.id+'"'+(t.done?' checked':'')+' aria-label="Concluir: '+esc(t.name)+'"><span class="box">'+icon('check')+'</span></label>'
   +'<div class="task-body"><div class="task-name">'+esc(t.name)+'</div><div class="task-meta"><span class="'+(late?'late':'')+'">'+icon('plan')+' '+fmtDay(t.day)+(late?' · atrasada':'')+'</span><span class="badge '+PRIO_CLS[t.priority]+'">'+PRIO[t.priority]+'</span></div></div>'
-  +'<div class="task-actions"><button class="btn btn-ghost icon-btn btn-sm" type="button" data-act="taskEdit" data-arg="'+t.id+'" aria-label="Editar tarefa" title="Editar">'+icon('edit')+'</button><button class="btn btn-ghost btn-soft-danger icon-btn btn-sm" type="button" data-act="taskDel" data-arg="'+t.id+'" aria-label="Excluir tarefa" title="Excluir">'+icon('trash')+'</button></div></div>'}
+  +'<div class="task-actions">'+(t.done?'':'<button class="btn btn-ghost icon-btn btn-sm focus-go" type="button" data-act="taskFocus" data-arg="'+t.id+'" aria-label="Iniciar foco nesta tarefa" title="Iniciar foco">'+icon('timer')+'</button>')+'<button class="btn btn-ghost icon-btn btn-sm" type="button" data-act="taskEdit" data-arg="'+t.id+'" aria-label="Editar tarefa" title="Editar">'+icon('edit')+'</button><button class="btn btn-ghost btn-soft-danger icon-btn btn-sm" type="button" data-act="taskDel" data-arg="'+t.id+'" aria-label="Excluir tarefa" title="Excluir">'+icon('trash')+'</button></div></div>'}
 function vPlan(){
   const t=today(),all=[...state.tasks],done=all.filter(x=>x.done),open=all.filter(x=>!x.done).sort((a,b)=>a.day.localeCompare(b.day)||prioRank(a)-prioRank(b));
   const groups=[];
@@ -1351,6 +1536,7 @@ function vPlan(){
   view.innerHTML=pageHead('<button class="btn btn-primary" type="button" data-act="taskNew">'+icon('plus')+' Nova tarefa</button>')
   +'<div class="plan-grid"><div class="card fade"><div class="card-head"><div class="seg" role="tablist">'
   +[['open','Pendentes'],['all','Todas'],['done','Concluídas']].map(([k,l])=>'<button type="button" role="tab" aria-selected="'+(planFilter===k)+'" class="'+(planFilter===k?'on':'')+'" data-act="planFilter" data-arg="'+k+'">'+l+'</button>').join('')+'</div></div>'
+  +'<form class="quick-add" data-submit="quickTask"><input class="input" id="quickTaskInput" name="name" maxlength="200" placeholder="Adicionar rápido… (termine com “amanhã” para agendar)" aria-label="Adicionar tarefa rápida"><button class="btn btn-primary" aria-label="Adicionar">'+icon('plus')+'</button></form>'
   +(list||'<div class="empty"><span class="ico">'+icon('plan')+'</span><b>'+(planFilter==='done'?'Nada concluído ainda':'Nenhuma tarefa por aqui')+'</b><span>'+(planFilter==='done'?'Marque tarefas como feitas para vê-las aqui.':'Crie uma tarefa com o conteúdo e a data de estudo.')+'</span>'+(planFilter!=='done'?'<button class="btn btn-primary btn-sm" type="button" data-act="taskNew" style="margin-top:8px">'+icon('plus')+' Nova tarefa</button>':'')+'</div>')
   +'</div><div class="stack"><div class="card fade"><div class="card-title" style="margin-bottom:12px">Progresso</div><div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font-size:26px;letter-spacing:-.03em">'+pct+'%</b><span class="hint">'+done.length+' de '+all.length+' concluídas</span></div><div class="progress"><i style="width:'+pct+'%"></i></div>'
   +'<div class="mini-stats" style="margin-top:16px"><div><strong>'+todayCount+'</strong><small>para hoje</small></div><div><strong style="color:'+(lateCount?'var(--danger)':'inherit')+'">'+lateCount+'</strong><small>atrasadas</small></div></div></div>'
@@ -1393,11 +1579,11 @@ function vTimer(){
   +'<button class="btn round" type="button" data-act="timerSkip" aria-label="Pular para o próximo intervalo" title="Pular">'+icon('skip')+'</button></div>'
   +'<div class="cycles">'+[0,1,2,3].map(i=>'<i class="'+(i<filled?'on':'')+'"></i>').join('')+'<span>&nbsp;'+filled+' de 4 até a pausa longa</span></div>'
   +'<div class="keys"><span><span class="kbd">Espaço</span> iniciar / pausar</span><span>Próximo: '+MODES[nextMode()]+'</span></div></div>'
-  +'<div class="stack"><div class="card fade"><div class="card-title" style="margin-bottom:12px">Hoje</div><div class="mini-stats"><div><strong>'+(state.sessionLog[d]||0)+'</strong><small>sessões de foco</small></div><div><strong>'+fmtMin(state.focusLog[d]||0)+'</strong><small>minutos focados</small></div></div></div>'
+  +'<div class="stack">'+goalCardTimer()+'<div class="card fade"><div class="card-title" style="margin-bottom:12px">Hoje</div><div class="mini-stats"><div><strong>'+(state.sessionLog[d]||0)+'</strong><small>sessões de foco</small></div><div><strong>'+fmtMin(state.focusLog[d]||0)+'</strong><small>minutos focados</small></div></div></div>'
   +'<div class="card fade"><div class="card-title" style="margin-bottom:12px">Ajustes</div><div class="num-row">'+Object.entries(MODES).map(([k,l])=>'<label>'+l+' (min)<input class="input" type="number" min="1" max="180" value="'+state.prefs[k]+'" data-change="dur" data-arg="'+k+'"></label>').join('')+'</div>'
   +'<div style="margin-top:10px"><label class="switch"><span>Som ao terminar<small>Toca um aviso curto</small></span><input type="checkbox" data-change="pref" data-arg="sound"'+(state.prefs.sound?' checked':'')+'></label>'
   +'<label class="switch"><span>Iniciar próximo automaticamente<small>Encadeia foco e pausas</small></span><input type="checkbox" data-change="pref" data-arg="autoNext"'+(state.prefs.autoNext?' checked':'')+'></label></div>'
-  +('Notification'in window?(Notification.permission==='granted'?'<p class="hint" style="margin-top:8px">'+icon('bell')+' Notificações do navegador ativas.</p>':Notification.permission!=='denied'?'<button class="btn btn-sm w-full" type="button" data-act="notifPerm" style="margin-top:10px">'+icon('bell')+' Ativar notificações</button>':''):'')+'</div></div></div>'}
+  +('Notification'in window?(Notification.permission==='granted'?'<p class="hint" style="margin-top:8px">'+icon('bell')+' Notificações do navegador ativas.</p>':Notification.permission!=='denied'?'<button class="btn btn-sm w-full" type="button" data-act="notifPerm" style="margin-top:10px">'+icon('bell')+' Ativar notificações</button>':''):'')+'</div>'+ambientCard()+'</div></div>'}
 
 let baseTitle=document.title;
 function tick(){
@@ -1419,9 +1605,10 @@ function startPractice(type,key){const src=findSource(key);if(!src)return toast(
   state.prefs.lastSource=key;
   if(type==='cards')state.deck={src:key,topic:src.topic,items,i:0,flipped:false,retry:[]};else state.quiz={src:key,topic:src.topic,items,i:0,answers:[]};
   save();render()}
+function srsPanel(){const st=srsStats();return '<div class="card srs-card fade"><div class="card-head" style="margin-bottom:4px"><div class="card-title">'+icon('review')+' Revisão espaçada</div><span class="badge badge-brand">'+st.due+' hoje</span></div><p class="hint">Cartões voltam em 1, 3, 7, 14 e 30 dias conforme você acerta.</p><div class="srs-boxes">'+st.boxes.map((n,i)=>'<div><b>'+n+'</b><small>'+(i?SRS_DAYS[i]+'d':'novo')+'</small></div>').join('')+'</div>'+(st.due?'<button class="btn btn-grad w-full" type="button" data-act="srsReview">'+icon('play')+' Revisar '+st.due+' cartões</button>':'<p class="hint">'+(st.total?'Nada vencido hoje.':'Estude um baralho para começar.')+'</p>')+'</div>'}
 function chooser(type){const cards=type==='cards',srcs=sources(),sel=currentSourceKey(),mine=srcs.filter(s=>!s.builtin);
   const opt=s=>'<option value="'+esc(s.key)+'"'+(s.key===sel?' selected':'')+'>'+esc(s.topic)+' ('+s.rows.length+')</option>';
-  return '<div class="stack"><div class="card fade"><div class="card-title" style="margin-bottom:14px">'+icon('book')+' Escolher tema</div>'
+  return '<div class="stack">'+(cards?srsPanel():'')+'<div class="card fade"><div class="card-title" style="margin-bottom:14px">'+icon('book')+' Escolher tema</div>'
   +'<label class="field"><span>Tema</span><select class="input" id="srcSel" data-change="src"><optgroup label="Biblioteca StudyAI">'+srcs.filter(s=>s.builtin).map(opt).join('')+'</optgroup>'+(mine.length?'<optgroup label="Meus temas">'+mine.map(opt).join('')+'</optgroup>':'')+'</select></label>'
   +'<button class="btn btn-primary w-full" type="button" data-act="start" data-arg="'+type+'">'+icon('play')+(cards?' Abrir baralho':' Começar quiz')+'</button>'
   +'<div class="divider">ou crie um novo</div>'
@@ -1446,16 +1633,16 @@ function vPractice(type){const cards=type==='cards',s=cards?state.deck:state.qui
       +s.items.map((it,i)=>{const ok=s.answers[i]===it.a;return '<div class="review"><span class="mark '+(ok?'ok':'bad')+'">'+icon(ok?'check':'x')+'</span><div><b>'+esc(it.q)+'</b><p>'+(ok?'Sua resposta: '+esc(it.a):'Você marcou: '+esc(s.answers[i])+' · Correta: <b>'+esc(it.a)+'</b>')+'</p><small>'+esc(it.why)+'</small></div></div>'}).join('')}}
   else if(cards){const it=s.items[s.i];
     body=sessionTop(s,'Cartão')+'<div class="flash'+(s.flipped?' is-flipped':'')+'" id="flash" data-act="flip" role="button" tabindex="0" aria-label="Cartão. Pressione para virar"><div class="flash-inner"><div class="face front"><span class="face-tag">Pergunta</span><p>'+esc(it.q)+'</p><small>Pense na resposta e toque para virar</small></div><div class="face back"><span class="face-tag">Resposta</span><p>'+esc(it.a)+'</p><small>'+esc(it.why)+'</small></div></div></div>'
-    +'<div class="grade" id="grade">'+gradeButtons(s.flipped)+'</div><div class="keys"><span><span class="kbd">Espaço</span> virar</span><span><span class="kbd">1</span> rever depois</span><span><span class="kbd">2</span> lembrei</span></div>'}
+    +'<div class="grade" id="grade">'+gradeButtons(s.flipped)+'</div><div class="keys"><span><span class="kbd">Espaço</span> virar</span><span><span class="kbd">1</span> errei</span><span><span class="kbd">2</span> lembrei</span><span><span class="kbd">3</span> fácil</span></div>'}
   else{const it=s.items[s.i],answered=s.answers.length>s.i,chosen=s.answers[s.i],ok=chosen===it.a;
     body=sessionTop(s,'Questão')+'<h2 class="q-title">'+esc(it.q)+'</h2>'
     +it.choices.map((c,k)=>{let cls='';if(answered){if(c===it.a)cls='correct';else if(c===chosen)cls='wrong';else cls='dim'}return '<button class="choice '+cls+'" type="button" data-act="answer" data-arg="'+k+'"'+(answered?' disabled':'')+'><span class="key">'+'ABCD'[k]+'</span><span>'+esc(c)+'</span>'+(answered&&c===it.a?icon('check'):answered&&c===chosen?icon('x'):'')+'</button>'}).join('')
     +(answered?'<div class="feedback '+(ok?'ok':'bad')+'">'+icon(ok?'check':'info')+'<div><b>'+(ok?'Resposta certa!':'Resposta correta: '+esc(it.a))+'</b><p>'+esc(it.why)+'</p></div></div><div class="row-wrap" style="justify-content:flex-end;margin-top:16px"><button class="btn btn-primary" type="button" data-act="next" id="nextBtn">'+(s.i+1===s.items.length?'Ver resultado':'Próxima questão')+' '+icon('arrow')+'</button></div>':'')
     +'<div class="keys"><span><span class="kbd">1</span>–<span class="kbd">3</span> ou <span class="kbd">A</span>–<span class="kbd">C</span> responder</span><span><span class="kbd">Enter</span> avançar</span></div>'}
   view.innerHTML=pageHead(s?'<button class="btn" type="button" data-act="endSession" data-arg="'+type+'">'+icon('x')+' Encerrar</button>':'')+'<div class="practice"><div class="card session fade">'+body+'</div>'+chooser(type)+'</div>'}
-function gradeButtons(flipped){return flipped?'<button class="btn btn-lg" type="button" data-act="grade" data-arg="0">'+icon('reset')+' Rever depois</button><button class="btn btn-primary btn-lg" type="button" data-act="grade" data-arg="1">'+icon('check')+' Lembrei</button>':'<button class="btn btn-lg" type="button" data-act="flip">'+icon('reset')+' Virar cartão</button>'}
+function gradeButtons(flipped){return flipped?'<button class="btn btn-lg" type="button" data-act="grade" data-arg="0">'+icon('reset')+' Errei</button><button class="btn btn-primary btn-lg" type="button" data-act="grade" data-arg="1">'+icon('check')+' Lembrei</button><button class="btn btn-lg" type="button" data-act="grade" data-arg="2">'+icon('spark')+' Fácil</button>':'<button class="btn btn-lg" type="button" data-act="flip">'+icon('reset')+' Virar cartão</button>'}
 function flip(){const d=state.deck;if(!d||d.i>=d.items.length)return;d.flipped=!d.flipped;save();const el=$('#flash');if(el){el.classList.toggle('is-flipped',d.flipped);$('#grade').innerHTML=gradeButtons(d.flipped)}else render()}
-function grade(ok){const d=state.deck;if(!d||!d.flipped||d.i>=d.items.length)return;if(!ok)d.retry.push(d.items[d.i]);d.i++;d.flipped=false;state.reviews++;markActive();save();render()}
+function grade(level){const d=state.deck;if(!d||!d.flipped||d.i>=d.items.length)return;level=clamp(+level||0,0,2);const it=d.items[d.i];srsUpdate(it.t||d.topic,it.q,level);if(!level)d.retry.push(it);d.i++;d.flipped=false;state.reviews++;markActive();save();render()}
 function answer(k){const s=state.quiz;if(!s||s.i>=s.items.length||s.answers.length>s.i)return;const c=s.items[s.i].choices[k];if(c==null)return;s.answers.push(c);
   const it=s.items[s.i];
   if(c!==it.a)addError({topic:s.topic,question:it.q,choices:it.choices,correct:it.a,why:it.why||''});
@@ -1647,8 +1834,8 @@ function vNotes(){
   view.innerHTML=pageHead('<button class="btn" type="button" data-act="exportAll">'+icon('download')+' Exportar todas</button><button class="btn btn-primary" type="button" data-act="newNote">'+icon('plus')+' Nova nota</button>')
   +'<div class="notes-grid"><div class="card note-list fade"><div class="search">'+icon('search')+'<input class="input" type="search" placeholder="Buscar notas" aria-label="Buscar notas" data-input="noteSearch" value="'+esc(noteQuery)+'"></div><div id="noteList" style="display:grid;gap:4px">'+noteListHtml()+'</div></div>'
   +'<div class="card editor fade"><div class="editor-bar"><input class="editor-title" id="noteTitle" maxlength="120" placeholder="Título da nota" aria-label="Título" data-input="noteTitle" value="'+esc(n.title)+'">'
-  +'<button class="btn btn-ghost icon-btn btn-sm" type="button" data-act="exportNote" aria-label="Baixar nota" title="Baixar como .md">'+icon('download')+'</button><button class="btn btn-ghost btn-soft-danger icon-btn btn-sm" type="button" data-act="delNote" aria-label="Excluir nota" title="Excluir">'+icon('trash')+'</button></div>'
-  +'<textarea class="editor-body" id="noteBody" placeholder="Comece a escrever seu resumo…" aria-label="Conteúdo da nota" data-input="noteBody"></textarea><div class="editor-foot" id="noteMeta">'+noteMeta(n)+'</div></div></div>';
+  +'<button class="btn btn-ghost btn-sm" type="button" data-act="notePreview" aria-pressed="'+notePreview+'">'+icon(notePreview?'edit':'eye')+(notePreview?' Editar':' Visualizar')+'</button><button class="btn btn-ghost icon-btn btn-sm" type="button" data-act="exportNote" aria-label="Baixar nota" title="Baixar como .md">'+icon('download')+'</button><button class="btn btn-ghost btn-soft-danger icon-btn btn-sm" type="button" data-act="delNote" aria-label="Excluir nota" title="Excluir">'+icon('trash')+'</button></div>'
+  +(notePreview?'<div class="note-preview">'+(n.body.trim()?md(n.body):'<p class="hint">Nota vazia.</p>')+'</div>':'')+'<textarea class="editor-body" id="noteBody"'+(notePreview?' hidden':'')+' placeholder="Comece a escrever seu resumo…" aria-label="Conteúdo da nota" data-input="noteBody"></textarea><div class="editor-foot" id="noteMeta">'+noteMeta(n)+'</div></div></div>';
   $('#noteBody').value=n.body}
 function activeNote(){return state.notes.find(x=>x.id===state.activeNote)}
 function touchNote(n){n.updated=Date.now();save();$('#noteMeta').innerHTML=noteMeta(n);const item=$('[data-note="'+n.id+'"]');if(item){item.querySelector('b').textContent=noteTitle(n);item.querySelector('span').textContent=n.body.replace(/\s+/g,' ').slice(0,90)||'Nota vazia';item.querySelector('small').textContent=fmtWhen(n.updated)}}
@@ -1662,6 +1849,7 @@ function vSettings(){
   view.innerHTML=pageHead()+'<div class="settings-grid">'
   +'<div class="card fade"><div class="card-title" style="margin-bottom:14px">'+icon('user')+' Perfil</div><label class="field"><span>Como devemos chamar você?</span><input class="input" maxlength="40" placeholder="Seu nome" data-change="prefName" value="'+esc(state.prefs.name)+'"></label><p class="hint">Seu nome aparece na saudação do painel e nas iniciais do chat.</p></div>'
   +'<div class="card fade"><div class="card-title" style="margin-bottom:14px">'+icon('palette')+' Aparência</div><div class="seg" role="radiogroup" aria-label="Tema">'+[['auto','Automático'],['light','Claro'],['dark','Escuro']].map(([k,l])=>'<button type="button" role="radio" aria-checked="'+(state.prefs.theme===k)+'" class="'+(state.prefs.theme===k?'on':'')+'" data-act="theme" data-arg="'+k+'">'+l+'</button>').join('')+'</div><p class="hint" style="margin-top:12px">“Automático” segue o tema do sistema operacional.</p></div>'
+  +'<div class="card fade span"><div class="card-head"><div class="card-title">'+icon('target')+' Metas</div>'+button('goalEdit','Editar metas','','btn btn-sm','edit')+'</div><p class="hint">Meta diária: <b>'+state.prefs.goal+' min</b> de foco · Data da prova: <b>'+(state.prefs.examDate?esc(new Date(state.prefs.examDate+'T12:00:00').toLocaleDateString('pt-BR')):'não definida')+'</b></p></div>'
   +'<div class="card fade span"><div class="card-head"><div class="card-title">'+icon('user')+' Conta StudyAI</div><span class="badge">'+(gatewayURL?(studySession?'Conectada':'Disponível'):'Servidor em preparação')+'</span></div><p class="hint" style="margin-bottom:12px">Entre para usar o servidor StudyAI sem chave externa. Gere sua própria chave apenas se desejar integrar outro aplicativo.</p>'+button('studyAccount','Minha conta StudyAI','','btn btn-primary')+'</div>'
   +'<div class="card fade span"><div class="card-head"><div class="card-title">'+icon('spark')+' NVIDIA Nemotron 3.5 Lightning</div><span class="badge '+(secret&&isNvidia()?'badge-ok':'')+'">'+(secret&&isNvidia()?'Chave configurada':'Disponível')+'</span></div><p class="hint" style="margin-bottom:12px">Modelo de IA com modo de raciocínio e respostas em tempo real. Use sua chave pessoal NVIDIA, que permanece nesta aba ou sessão.</p>'+button('nvidiaConnect','Conectar NVIDIA','','btn btn-primary')+'</div>'
   +'<div class="card fade span"><div class="card-head"><div class="card-title">'+icon('spark')+' Configuração avançada de IA</div><span class="badge '+(secret?'badge-ok':'')+'">'+(secret?'Configurado':'Não configurado')+'</span></div>'
@@ -1711,7 +1899,7 @@ const A={
   endSession:a=>{if(a==='cards')state.deck=null;else state.quiz=null;save();render()},
   repeat:a=>repeatMissed(a),
   flip:()=>flip(),
-  grade:a=>grade(a==='1'),
+  grade:a=>grade(+a),
   answer:a=>answer(+a),
   next:()=>nextQ(),
   gen:(a,el)=>generate(a,el),
@@ -1825,7 +2013,7 @@ document.addEventListener('keydown',e=>{
   if(page==='timer'&&k===' '){e.preventDefault();timerToggle()}
   else if(page==='cards'&&state.deck&&state.deck.i<state.deck.items.length){
     if(k===' '||(k==='enter'&&tg.id==='flash')){e.preventDefault();flip()}
-    else if(state.deck.flipped&&(k==='1'||k==='2')){e.preventDefault();grade(k==='2')}}
+    else if(state.deck.flipped&&(k==='1'||k==='2')){e.preventDefault();grade(k==='2'?1:0)}}
   else if(page==='quiz'&&state.quiz&&state.quiz.i<state.quiz.items.length){
     const idx={'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3}[k];
     if(idx!=null&&state.quiz.answers.length===state.quiz.i){e.preventDefault();answer(idx)}
@@ -2136,6 +2324,150 @@ Object.assign(A,{
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 /* Inicialização */
+/* =========================================================
+   StudyAI 4.0 — painel, metas, repetição espaçada, paleta de
+   comandos, som ambiente e atalhos.
+   ========================================================= */
+const SRS_DAYS=[0,1,3,7,14,30];
+const srsKey=(topic,q)=>norm(topic)+'\u0001'+norm(q);
+function srsAll(){const out=[];for(const s of sources())for(const r of s.rows)out.push({topic:s.topic,row:r,key:srsKey(s.topic,r[0])});return out}
+function srsDue(){const t=today();return srsAll().filter(x=>{const v=state.srs[x.key];return v&&v.due<=t})}
+function srsStats(){const boxes=[0,0,0,0,0,0],t=today();let total=0,due=0;for(const x of srsAll()){const v=state.srs[x.key];if(!v)continue;boxes[v.box]++;total++;if(v.due<=t)due++}return {boxes,total,due}}
+function srsUpdate(topic,q,level){const k=srsKey(topic,q),old=state.srs[k],box=level===0?0:clamp((old?old.box:0)+(level===2?2:1),1,5);state.srs[k]={box,due:shiftDay(today(),SRS_DAYS[box])}}
+function startReview(){const due=srsDue();if(!due.length){toast('Nenhum cartão para revisar hoje. Estude um baralho para alimentar a revisão.','info');return false}
+  const items=shuffle(due).slice(0,40).map(({topic,row:[q,a,w1,w2,why]})=>({q,a,why,t:topic,choices:shuffle([a,w1,w2])}));
+  state.deck={src:'srs',topic:'Revisão do dia',items,i:0,flipped:false,retry:[]};save();if(page==='cards')render();else go('cards');return true}
+
+/* Metas, nível e atividade */
+function goalToday(){const m=Number(state.focusLog[today()])||0,g=state.prefs.goal;return {m,g,p:Math.min(1,m/g)}}
+function goalRing(size,frac){const sw=11,r=(size-sw)/2,c=2*Math.PI*r;return '<svg viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><defs><linearGradient id="gGoal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a5cff"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22b8cf"/></linearGradient></defs><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="var(--surface-3)" stroke-width="'+sw+'"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="url(#gGoal)" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(2)+'" stroke-dashoffset="'+(c*(1-frac)).toFixed(2)+'"/></svg>'}
+function levelInfo(){const m=campusMetrics(),into=m.xp%250;return {...m,into,next:250}}
+function examDays(){const d=state.prefs.examDate;if(!d)return null;return Math.round((new Date(d+'T12:00:00')-new Date(today()+'T12:00:00'))/86400000)}
+function heatmap(weeks=18){const t=today(),start=shiftDay(t,-(weeks*7-1)),from=shiftDay(start,-new Date(start+'T12:00:00').getDay());const days=[];for(let d=from;d<=t;d=shiftDay(d,1))days.push(d);
+  const active=new Set(state.days);
+  return '<div class="heat" role="img" aria-label="Atividade das últimas '+weeks+' semanas">'+days.map(d=>{const m=Number(state.focusLog[d])||0,l=m>=90?4:m>=50?3:m>=20?2:(m>0||active.has(d))?1:0;return '<i data-l="'+l+'"'+(d===t?' class="today"':'')+' title="'+esc(fmtDay(d))+' · '+m+' min"></i>'}).join('')+'</div>'
+  +'<div class="heat-legend">menos'+[0,1,2,3,4].map(l=>'<i class="heat-x" style="background:'+['var(--surface-3)','color-mix(in srgb,var(--brand) 28%,var(--surface-3))','color-mix(in srgb,var(--brand) 52%,var(--surface-3))','color-mix(in srgb,var(--brand) 78%,var(--surface-3))','var(--brand)'][l]+'"></i>').join('')+'mais</div>'}
+
+function vHome(){
+  const name=state.prefs.name.trim(),t=today(),tm=state.timer,g=goalToday(),lv=levelInfo(),st=srsStats(),ed=examDays();
+  const pending=state.tasks.filter(x=>!x.done).sort((a,b)=>a.day.localeCompare(b.day)||prioRank(a)-prioRank(b));
+  const week=Array.from({length:7},(_,i)=>shiftDay(t,i-6)),mins=week.map(d=>Number(state.focusLog[d])||0),max=Math.max(30,...mins);
+  const misses=state.mistakes.filter(x=>!x.done).length,recent=state.attempts.slice(-4).reverse(),active=selectedExam();
+  const hour=new Date().getHours(),hello=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite';
+  const date=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  const quick=[
+    ['chat','spark','','Mentor IA','Tire dúvidas e resolva exercícios.'],
+    ['adaptive','target','teal','Adaptive','Treino guiado pelos seus erros.'],
+    ['redacao','pen','ok','Redação','Escreva e revise pelas 5 competências.'],
+    ['erros','review','flame','Caderno de erros',misses?misses+(misses===1?' questão pendente':' questões pendentes'):'Refaça o que errou.'],
+    ['cards','cards','info','Flashcards',st.due?st.due+' para revisar hoje':'Memorize com repetição espaçada.'],
+    ['quiz','quiz','','Quiz','Teste rápido de qualquer tema.'],
+    ['campus','book','teal','Campus','Estúdio IA, laboratório e gráficos.'],
+    ['notes','notes','ok','Anotações','Resumos com pré-visualização.']];
+  view.innerHTML=`<div class="home-hero fade"><div><div class="eyebrow">${esc(date)}</div><h1>${hello}${name?', '+esc(name):''}!</h1><p class="lead">${g.p>=1?'Meta do dia cumprida. Que tal uma revisão leve?':st.due?'Você tem '+st.due+' cartões para revisar e '+fmtMin(Math.max(0,g.g-g.m))+' até a meta de hoje.':'Faltam '+fmtMin(Math.max(0,g.g-g.m))+' para a sua meta de foco de hoje.'}</p></div>
+    <div class="hero-stats"><div class="hero-stat flame"><small>${icon('flame')}Sequência</small><b>${streak()} ${streak()===1?'dia':'dias'}</b></div><div class="hero-stat"><small>${icon('spark')}Nível</small><b>${lv.level}</b></div><div class="hero-stat"><small>${icon('timer')}Total</small><b>${fmtMin(totalFocus())}</b></div></div></div>
+    <div class="bento">
+      <section class="spotlight span-8"><div class="desk-art" aria-hidden="true"></div><div class="spotlight-copy">
+        <span>${icon('exam')} Preparação ENEM</span><h2>${active?`ENEM ${active.year}<br><em>${active.day}º dia</em>`:'Pratique com<br><em>provas reais.</em>'}</h2>
+        <p>${active?`${markedCount(active)} de 90 questões marcadas.`:'Resolva os cadernos do Inep e descubra o que revisar depois.'}</p>
+        ${active?linkTo('simulado','Continuar simulado','btn hero-cta'):linkTo('enem','Escolher uma prova','btn hero-cta')}</div></section>
+      <section class="card span-4"><div class="goal-card"><div class="goal-ring">${goalRing(118,g.p)}<div><b>${Math.round(g.p*100)}%</b><small>da meta</small></div></div>
+        <div><h3>Meta de hoje</h3><p>${g.m} de ${g.g} min de foco</p>${button('goalEdit','Ajustar meta','','btn btn-sm','target')}</div></div>
+        <div class="focus-mini"><div><div class="t" data-clock>${mmss(remaining())}</div><small>${tm.end?MODES[tm.mode]+' em andamento':tm.left!=null?'Sessão pausada':MODES[tm.mode]+' · pronto'}</small></div>
+        ${tm.end?linkTo('timer','Acompanhar','btn'):button('heroStart',tm.left!=null?'Continuar':'Iniciar','','btn btn-grad','play')}</div></section>
+      <section class="card due-card span-4"><div class="card-head"><h2>Revisão do dia</h2>${icon('cards')}</div><div class="big">${st.due}</div><p>${st.due?'cartões vencidos pela repetição espaçada.':st.total?'Tudo revisado. Os próximos cartões voltam nos próximos dias.':'Estude um baralho e os cartões voltam no momento certo.'}</p>
+        ${st.due?button('srsStart','Revisar agora','','btn btn-grad','play'):linkTo('cards','Abrir flashcards','btn')}</section>
+      <section class="card span-4"><div class="card-head"><h2>Contagem ENEM</h2>${icon('exam')}</div>${ed==null?`<p class="hint" style="margin-bottom:14px">Defina a data da sua prova para acompanhar a contagem regressiva.</p>${button('goalEdit','Definir data','','btn btn-sm','plan')}`:ed>=0?`<div class="countdown"><b>${ed}</b><span>${ed===1?'dia':'dias'} para a prova</span></div><p class="hint">${esc(new Date(state.prefs.examDate+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}))} · cerca de ${Math.max(0,Math.ceil(ed/7))} semanas</p>`:`<p class="hint" style="margin-bottom:14px">A data definida já passou.</p>${button('goalEdit','Atualizar data','','btn btn-sm','plan')}`}</section>
+      <section class="card span-4"><div class="card-head"><h2>Nível ${lv.level}</h2><span class="badge badge-brand">${lv.xp} XP</span></div><div class="progress"><i style="width:${lv.into/lv.next*100}%"></i></div><p class="hint" style="margin:10px 0 0">${lv.next-lv.into} XP até o nível ${lv.level+1}. Acertos, cartões, foco e tarefas rendem XP.</p>${linkTo('campus','Ver missões')}</section>
+      <section class="card span-12"><div class="card-head"><h2>Atalhos de estudo</h2><span class="hint hide-sm"><span class="kbd">Ctrl</span> <span class="kbd">K</span> para buscar tudo</span></div><div class="quick-grid">${quick.map(([id,i,c,l,d])=>`<a class="quick" href="#/${id}"><span class="qi ${c}">${icon(i)}</span><span><b>${l}</b><small>${esc(d)}</small></span></a>`).join('')}</div></section>
+      <section class="card span-7"><div class="card-head"><h2>Próximas tarefas</h2>${button('taskNew','Tarefa','','btn btn-sm','plus')}</div>
+        ${pending.length?pending.slice(0,4).map(taskRow).join(''):`<div class="agenda-empty">${icon('plan')}<div><b>Sua agenda está livre</b><p>Adicione o próximo conteúdo que você quer estudar.</p></div></div>`}${linkTo('plan','Abrir planejamento')}</section>
+      <section class="card span-5"><div class="card-head"><h2>Foco na semana</h2><b class="week-total">${fmtMin(mins.reduce((a,b)=>a+b,0))}</b></div>
+        <div class="week-chart">${week.map((d,i)=>`<div title="${fmtDay(d)} · ${mins[i]} min"><div><i style="height:${mins[i]/max*100}%"></i></div><small>${i===6?'Hoje':new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</small></div>`).join('')}</div>
+        <p class="subline">${state.reviews} ${state.reviews===1?'cartão revisado':'cartões revisados'}${quizAvg()!=null?' · média de '+quizAvg()+'% nos quizzes':''}</p></section>
+      <section class="card span-12"><div class="card-head"><h2>Constância</h2><span class="hint">último ano</span></div>${heatmap(52)}</section>
+      ${recent.length?`<section class="card recent span-12"><div class="card-head"><h2>Últimos quizzes</h2><span>Média de ${quizAvg()}%</span></div>${recent.map(a=>`<div class="history-row"><span><b>${esc(a.topic)}</b><small>${fmtWhen(a.at)}</small></span><strong>${a.score} / ${a.total}</strong></div>`).join('')}</section>`:''}
+    </div>`;
+  const hm=$('.heat');if(hm)hm.scrollLeft=hm.scrollWidth;
+}
+function goalDialog(){openDialog('<form class="dlg" data-submit="goals"><h2>Metas de estudo</h2><p>A meta diária soma os minutos de foco do Pomodoro.</p>'
+  +'<label class="field"><span>Meta diária de foco (minutos)</span><input class="input" name="goal" type="number" min="10" max="600" step="5" required value="'+state.prefs.goal+'" autofocus></label>'
+  +'<label class="field"><span>Data da prova (opcional)</span><input class="input" name="exam" type="date" value="'+esc(state.prefs.examDate)+'"></label>'
+  +'<div class="dlg-actions">'+button('closeModal','Cancelar')+'<button class="btn btn-primary">Salvar metas</button></div></form>')}
+
+/* Som ambiente gerado no navegador (sem arquivos externos) */
+let ambientNode=null,ambientGain=null;
+function ambientStop(){try{ambientNode?.stop()}catch{}ambientNode=null}
+function ambientPlay(kind){ambientStop();if(kind==='off')return;unlockAudio();if(!audioCtx)return;
+  const len=audioCtx.sampleRate*4,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);let last=0;
+  for(let i=0;i<len;i++){const w=Math.random()*2-1;if(kind==='white')d[i]=w*.35;else if(kind==='rain')d[i]=w*(Math.random()<.002?1:.28);else{last=(last+.02*w)/1.02;d[i]=last*3.2}}
+  const src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;let node=src;
+  if(kind==='rain'){const f=audioCtx.createBiquadFilter();f.type='highpass';f.frequency.value=900;const f2=audioCtx.createBiquadFilter();f2.type='lowpass';f2.frequency.value=7000;src.connect(f).connect(f2);node=f2;}
+  ambientGain=audioCtx.createGain();ambientGain.gain.value=state.prefs.ambientVol/100*.5;node.connect(ambientGain).connect(audioCtx.destination);src.start();ambientNode=src}
+function ambientCard(){const k=state.prefs.ambient;return '<div class="card fade"><div class="card-title" style="margin-bottom:12px">'+icon('bell')+' Som ambiente</div><div class="ambient" role="radiogroup" aria-label="Som ambiente">'
+  +[['off','Desligado'],['white','Ruído branco'],['brown','Ruído marrom'],['rain','Chuva']].map(([v,l])=>'<button type="button" role="radio" aria-checked="'+(k===v)+'" class="'+(k===v?'on':'')+'" data-act="ambient" data-arg="'+v+'">'+l+'</button>').join('')+'</div>'
+  +'<input class="range" type="range" min="0" max="100" value="'+state.prefs.ambientVol+'" data-input="ambientVol" aria-label="Volume do som ambiente"><p class="hint">Gerado no próprio navegador. Ajuda a isolar ruídos durante o foco.</p></div>'}
+function goalCardTimer(){const g=goalToday();return '<div class="card fade"><div class="card-head" style="margin-bottom:10px"><div class="card-title">'+icon('target')+' Meta diária</div><b>'+Math.round(g.p*100)+'%</b></div><div class="progress"><i style="width:'+g.p*100+'%"></i></div><p class="hint" style="margin-top:8px">'+g.m+' de '+g.g+' min · '+button('goalEdit','ajustar','','text-link')+'</p></div>'}
+
+/* Paleta de comandos (Ctrl/⌘ + K) */
+const cmdk=document.createElement('dialog');cmdk.className='cmdk';cmdk.setAttribute('aria-label','Buscar e executar comandos');document.body.append(cmdk);
+let cmdItems=[],cmdSel=0;
+function cmdSource(){const pages=Object.entries(PAGES).filter(([,p])=>p.icon).map(([id,p])=>({g:'Ir para',label:p.label,hint:p.eyebrow||'',icon:p.icon,run:()=>go(id)}));
+  const acts=[
+    {g:'Ações',label:'Nova tarefa',icon:'plus',run:()=>taskDialog()},
+    {g:'Ações',label:state.timer.end?'Pausar Pomodoro':'Iniciar Pomodoro',icon:'timer',run:()=>{timerToggle();toast(state.timer.end?'Foco iniciado.':'Pomodoro pausado.','ok')}},
+    {g:'Ações',label:'Revisão do dia (flashcards)',hint:srsDue().length+' cartões',icon:'cards',run:()=>startReview()},
+    {g:'Ações',label:'Nova anotação',icon:'notes',run:()=>{go('notes');setTimeout(()=>A.newNote(),0)}},
+    {g:'Ações',label:'Perguntar ao Mentor',icon:'spark',run:()=>go('chat')},
+    {g:'Ações',label:'Metas e data da prova',icon:'target',run:()=>goalDialog()},
+    {g:'Ações',label:'Alternar tema claro/escuro',icon:isDark()?'sun':'moon',run:()=>A.toggleTheme()},
+    {g:'Ações',label:'Exportar backup',icon:'download',run:()=>A.exportBackup()},
+    {g:'Ações',label:'Atalhos de teclado',icon:'key',run:()=>shortcutsDialog()}];
+  const tasks=state.tasks.filter(t=>!t.done).map(t=>({g:'Tarefas',label:t.name,hint:fmtDay(t.day),icon:'plan',run:()=>taskDialog(t.id)}));
+  const notes=state.notes.map(n=>({g:'Anotações',label:n.title||'Sem título',hint:n.body.slice(0,60),icon:'notes',run:()=>{state.activeNote=n.id;noteQuery='';save();go('notes')}}));
+  const themes=sources().map(s=>({g:'Temas de estudo',label:s.topic,hint:s.rows.length+' itens',icon:'cards',run:()=>{startPractice('cards',s.key);go('cards')}}));
+  return [...acts,...pages,...tasks,...notes,...themes]}
+function cmdRender(q){const nq=norm(q.trim());const all=cmdSource();
+  cmdItems=(nq?all.filter(x=>norm(x.label+' '+(x.hint||'')).includes(nq)):all.filter(x=>x.g==='Ações'||x.g==='Ir para')).slice(0,40);cmdSel=Math.min(cmdSel,Math.max(0,cmdItems.length-1));
+  let g='';$('#cmdList').innerHTML=cmdItems.length?cmdItems.map((x,i)=>{const head=x.g!==g?'<div class="cmdk-group">'+esc(x.g)+'</div>':'';g=x.g;return head+'<button type="button" class="cmdk-item'+(i===cmdSel?' on':'')+'" data-cmd="'+i+'" role="option" aria-selected="'+(i===cmdSel)+'"><span class="qi">'+icon(x.icon)+'</span><span>'+esc(x.label)+'</span>'+(x.hint?'<small>'+esc(x.hint)+'</small>':'')+'</button>'}).join(''):'<div class="cmdk-empty">Nada encontrado para “'+esc(q)+'”.</div>';
+  $('#cmdList .on')?.scrollIntoView({block:'nearest'})}
+function cmdOpen(){if(modal.open)closeDialog();cmdSel=0;cmdk.innerHTML='<div class="cmdk-in">'+icon('search')+'<input id="cmdQ" placeholder="Buscar páginas, tarefas, notas, temas ou ações…" autocomplete="off" spellcheck="false" aria-controls="cmdList"><span class="kbd">Esc</span></div><div class="cmdk-list" id="cmdList" role="listbox"></div><div class="cmdk-foot"><span><span class="kbd">↑</span> <span class="kbd">↓</span> navegar</span><span><span class="kbd">Enter</span> abrir</span></div>';
+  cmdk.showModal();cmdRender('');$('#cmdQ').focus()}
+function cmdRun(i){const x=cmdItems[i];if(!x)return;cmdk.close();x.run()}
+cmdk.addEventListener('input',e=>{if(e.target.id==='cmdQ'){cmdSel=0;cmdRender(e.target.value)}});
+cmdk.addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(b)cmdRun(+b.dataset.cmd);else if(e.target===cmdk)cmdk.close()});
+cmdk.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cmdSel=clamp(cmdSel+(e.key==='ArrowDown'?1:-1),0,cmdItems.length-1);cmdRender($('#cmdQ').value)}else if(e.key==='Enter'){e.preventDefault();cmdRun(cmdSel)}});
+function shortcutsDialog(){openDialog('<div class="dlg"><h2>Atalhos de teclado</h2><p>Funcionam fora de campos de texto.</p><div class="sc-grid">'
+  +[['Buscar e executar comandos','<span class="kbd">Ctrl</span> <span class="kbd">K</span> ou <span class="kbd">/</span>'],['Mostrar atalhos','<span class="kbd">?</span>'],['Pomodoro: iniciar/pausar','<span class="kbd">Espaço</span>'],['Flashcards: virar','<span class="kbd">Espaço</span>'],['Flashcards: errei / lembrei / fácil','<span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span>'],['Quiz: responder','<span class="kbd">A</span>–<span class="kbd">C</span>'],['Quiz: avançar','<span class="kbd">Enter</span>']].map(([a,b])=>'<span>'+a+'</span><span>'+b+'</span>').join('')
+  +'</div><div class="dlg-actions">'+button('closeModal','Fechar','','btn btn-primary')+'</div></div>')}
+document.addEventListener('keydown',e=>{
+  const tg=e.target,typing=tg.matches?.('input,textarea,select,[contenteditable]');
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmdk.open?cmdk.close():cmdOpen();return}
+  if(typing||modal.open||cmdk.open||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();cmdOpen()}
+  else if(e.key==='?'){e.preventDefault();shortcutsDialog()}
+  else if(e.key==='3'&&page==='cards'&&state.deck?.flipped&&state.deck.i<state.deck.items.length){e.preventDefault();grade(2)}
+},true);
+addEventListener('scroll',()=>$('.topbar')?.classList.toggle('scrolled',scrollY>4),{passive:true});
+
+let notePreview=false;
+Object.assign(A,{
+  cmdk:()=>cmdOpen(),
+  goalEdit:()=>goalDialog(),
+  srsStart:()=>startReview(),
+  srsReview:()=>startReview(),
+  ambient:v=>{state.prefs.ambient=v;save();ambientPlay(v);if(page==='timer')render()},
+  taskFocus:id=>{const t=state.tasks.find(x=>x.id===id);if(!t)return;if(state.timer.mode!=='focus'){state.timer={...state.timer,mode:'focus',end:0,left:null}}if(!state.timer.end)timerStart();toast('Foco iniciado: '+t.name,'ok');go('timer')},
+  notePreview:()=>{notePreview=!notePreview;render()},
+  restart:a=>{const s=a==='cards'?state.deck:state.quiz;if(a==='cards'&&s?.src==='srs'){if(!startReview()){state.deck=null;save();render()}return}startPractice(a,s&&findSource(s.src)?s.src:currentSourceKey())}
+});
+Object.assign(S,{
+  goals:f=>{state.prefs.goal=clamp(Math.round(+f.elements.goal.value)||60,10,600);const d=f.elements.exam.value;state.prefs.examDate=isISO(d)?d:'';save();closeDialog();render();toast('Metas salvas.','ok')},
+  quickTask:f=>{const v=f.elements.name.value.trim().slice(0,200);if(!v)return;const m=v.match(/\s(amanh[ãa]|hoje)$/i);const day=m&&/amanh/i.test(m[1])?shiftDay(today(),1):today();state.tasks.push({id:uid(),name:(m?v.slice(0,m.index):v).trim()||v,day,done:false,priority:'media',created:Date.now()});save();render();$('#quickTaskInput')?.focus();toast('Tarefa adicionada para '+fmtDay(day).toLowerCase()+'.','ok')}
+});
+Object.assign(I,{ambientVol:el=>{state.prefs.ambientVol=clamp(+el.value,0,100);if(ambientGain)ambientGain.gain.value=state.prefs.ambientVol/100*.5;save()}});
+state.prefs.ambient='off';
+
 $('#side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 $('#logo').innerHTML=icon('book');$('#menuBtn').innerHTML=icon('menu');
 applyTheme();save();route();setInterval(tick,250);
