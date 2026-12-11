@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="StudyAI — planeje, revise e mantenha o foco nos estudos.">
 <meta name="theme-color" content="#0f1225">
-<title>StudyAI · Meu espaço de estudos</title>
+<title>StudyAI 3.0 · Meu espaço de estudos</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236d4fe0'/%3E%3Cpath d='M6 10q5-2.5 10 1.5 5-4 10-1.5v13q-5-2-10 1.5-5-3.5-10-1.5z M16 11.5v13' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -576,6 +576,8 @@ progress{min-width:35px;flex:1;accent-color:var(--brand);height:11px}
 .bank-option b{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:8px;background:var(--brand-soft);color:var(--brand-ink)}
 .bank-option span{min-width:0;flex:1}.bank-option:not(:disabled):hover{border-color:var(--brand)}
 .bank-option.bank-right{border-color:var(--ok);background:var(--ok-soft)}.bank-option.bank-wrong{border-color:var(--danger);background:var(--danger-soft)}
+
+.bank-setup{display:grid;gap:18px;max-width:850px;margin:auto}.bank-hero{background:linear-gradient(135deg,#30216b,#7048df);color:white;padding:28px;border-radius:15px}.bank-hero h2{font-size:clamp(22px,4vw,34px);margin:10px 0}.bank-hero p{opacity:.9}.bank-map{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.bank-map button{min-width:38px}.bank-marked{border-color:var(--ok);background:var(--ok-soft)}.bank-selected{border:2px solid var(--brand);background:var(--brand-soft)}.bank-nav{justify-content:space-between;margin-bottom:20px}.bank-score{display:grid;justify-items:center;background:var(--brand-soft);padding:24px;border-radius:16px;color:var(--brand-ink)}.bank-score strong{font-size:64px;line-height:1.1}.bank-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bank-stats div{background:var(--surface-2);text-align:center;padding:12px;border-radius:12px}.bank-stats b{display:block;font-size:22px}
 </style>
 </head>
 <body>
@@ -821,7 +823,7 @@ function vEnem(){
     return `<button class="history-row" data-act="openResult" data-arg="${esc(e.id)}"><span><b>ENEM ${e.year} · ${e.day}º dia</b><small>${s.count} respondidas válidas · ${fmtWhen(e.at)}</small></span><strong>${s.right} acertos</strong>${icon('chevron')}</button>`;
   }).join('');
   view.innerHTML=pageHead(external(INEP+'provas-e-gabaritos','Acervo completo do Inep','btn'))+
-    `<section class="card" style="margin-bottom:18px;border:1px solid var(--brand);background:var(--brand-soft)"><div class="card-head"><div><span class="badge badge-ok">NOVO</span><h2>Questões interativas · 2009–2023</h2><p class="subline">Leia, marque alternativas e veja a correção na mesma tela. Não precisa de PDF nem chave de IA.</p></div>${button('bankOpen','Praticar agora','','btn btn-primary','play')}</div></section><div class="section-heading"><h2>Aplicação regular · cadernos completos</h2>${editionSelect()}</div>
+    `<section class="card" style="margin-bottom:18px;border:1px solid var(--brand);background:var(--brand-soft)"><div class="card-head"><div><span class="badge badge-ok">NOVO</span><h2>Simulados interativos · 2009–2023</h2><p class="subline">Escolha ano, matéria e quantidade. Responda uma questão por vez e receba sua pontuação e revisão.</p></div>${button('bankOpen','Começar simulado','','btn btn-primary','play')}</div></section><div class="section-heading"><h2>Aplicação regular · cadernos completos</h2>${editionSelect()}</div>
     <div class="two-columns">${dayCard(1)}${dayCard(2)}</div>
     <a class="study-strip" href="#/redacao"><span class="tile-icon">${icon('pen')}</span><span><b>Oficina de redação</b><small>Escreva sobre um tema oficial ou traga sua proposta.</small></span>${icon('arrow')}</a>
     <section class="card"><h2>Meus simulados</h2>${history||'<p class="subline">Ao corrigir um simulado, você verá seu resultado aqui.</p>'}</section>`;
@@ -1241,7 +1243,7 @@ function tutorPrompt(){
     practice:'Faça uma questão por vez. Aguarde a tentativa antes de revelar a solução. Ao receber a tentativa, explique o raciocínio e proponha uma nova questão. Se pedirem pista, dê só uma pista.',
     plan:`Monte um plano para o tempo indicado ou para ${state.prefs.focus} minutos. Dê uma atividade concreta e um critério de conclusão por bloco. Existem ${state.mistakes.filter(m=>!m.done).length} questões a revisar no caderno de erros e ${state.tasks.filter(t=>!t.done&&t.day<=today()).length} tarefas pendentes até hoje.`
   };
-  return 'Você é um mentor de estudos. Use português brasileiro simples, preciso e conciso. Adapte a dificuldade às tentativas do aluno. Não invente fontes, enunciados oficiais ou notas do ENEM. Use Markdown simples. '+modes[state.mentorMode];
+  return 'Você é o StudyAI, professor particular brasileiro especializado em ENEM. Resolva a dúvida real do aluno antes de sugerir outras atividades. Comece com a resposta direta, explique conceitos e procedimentos passo a passo e apresente exemplos concretos. Em matemática, confira cada cálculo, unidades e sinais; explique o motivo de cada operação. Em questões de múltipla escolha, examine enunciado e alternativas, indique a resposta e justifique as demais quando possível. Se faltarem dados ou uma imagem, não chute: diga exatamente o que falta. Diferencie fatos, hipóteses e estimativas. Adapte o nível de dificuldade, evite respostas genéricas e linguagem robótica. Use Markdown simples com títulos curtos e listas quando úteis. Não invente fontes, enunciados oficiais ou notas do ENEM. '+modes[state.mentorMode];
 }
 
 /* Planejamento */
@@ -1385,7 +1387,7 @@ function manualDialog(){openDialog('<form class="dlg" data-submit="manual"><h2>C
 /* =========================================================
    IA (provedor compatível com OpenAI Chat Completions)
    ========================================================= */
-async function api(messages,temperature=.5){
+async function api(messages,temperature=.25){
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000);
   try{
     let r;
@@ -1436,7 +1438,7 @@ function localReply(q){const nq=norm(q),words=nq.match(/[a-z0-9]+/g)||[],names=O
 async function send(text){text=String(text||'').trim();if(!text||busy)return;
   const owner=state;busy=true;state.chat.push({role:'user',content:text,at:Date.now()});save();if(page==='chat')vChat();
   let reply,source='Biblioteca local';
-  try{if(secret){reply=await api([{role:'system',content:tutorPrompt()},...state.chat.slice(-12).map(m=>({role:m.role==='user'?'user':'assistant',content:m.content}))]);source='Mentor IA'}
+  try{if(secret){reply=await api([{role:'system',content:tutorPrompt()},...state.chat.slice(-20).filter(m=>m.source!=='Erro de conexão').map(m=>({role:m.role==='user'?'user':'assistant',content:m.content}))]);source='Mentor IA'}
     else reply=localTutor(text)}
   catch(e){reply='Não consegui consultar a IA. '+e.message;source='Erro de conexão'}
   finally{busy=false}
@@ -1453,10 +1455,10 @@ function vChat(){
   view.innerHTML=pageHead(state.chat.length&&!busy?'<button class="btn" type="button" data-act="clearChat">'+icon('trash')+' Limpar conversa</button>':'')
   +'<div class="seg mentor-modes" aria-label="Modo do mentor">'+modes+'</div>'
   +'<div class="card chat fade"><div class="chat-log" id="log" aria-live="polite">'
-  +(msgs||'<div class="chat-empty"><span class="ico">'+icon('spark')+'</span><h3>Como posso ajudar hoje?</h3><p>'+(secret?'Pergunte sobre qualquer conteúdo. Estou conectado ao modelo '+esc(config.model)+'.':'Sem IA configurada, respondo com a biblioteca local. Experimente um tema:')+'</p><div class="chips">'+sugg.map(s=>'<button class="chip" type="button" data-act="ask" data-arg="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div></div>')
+  +(msgs||'<div class="chat-empty"><span class="ico">'+icon('spark')+'</span><h3>Como posso ajudar hoje?</h3><p>'+(secret?'Pergunte sobre qualquer conteúdo. Estou conectado ao modelo '+esc(config.model)+'.':'Você está no modo local limitado. Para respostas completas e personalizadas, conecte um modelo de IA nas configurações. Experimente um tema:')+'</p><div class="chips">'+sugg.map(s=>'<button class="chip" type="button" data-act="ask" data-arg="'+esc(s)+'">'+esc(s)+'</button>').join('')+'</div></div>')
   +(busy?'<div class="msg"><span class="avatar">'+icon('spark')+'</span><div class="bubble"><div class="typing"><i></i><i></i><i></i></div></div></div>':'')
   +'</div><div class="composer-wrap"><form class="composer" data-submit="chat"><textarea id="q" rows="1" maxlength="6000" placeholder="'+(state.mentorMode==='practice'?'Digite um tema ou responda com a letra…':state.mentorMode==='plan'?'Quanto tempo você tem para estudar?':'Escreva sua dúvida…')+'" aria-label="Sua pergunta" data-input="grow"></textarea><button class="btn btn-primary" aria-label="Enviar"'+(busy?' disabled':'')+'>'+icon('send')+'</button></form>'
-  +'<div class="composer-hint"><span><span class="kbd">Enter</span> envia · <span class="kbd">Shift</span>+<span class="kbd">Enter</span> nova linha</span><span>'+(secret?'IA: '+esc(config.model):'Modo local · <a href="#/settings" style="color:var(--brand);font-weight:600">conectar IA</a>')+'</span></div></div></div>';
+  +'<div class="composer-hint"><span><span class="kbd">Enter</span> envia · <span class="kbd">Shift</span>+<span class="kbd">Enter</span> nova linha</span><span>'+(secret?'IA: '+esc(config.model):'Modo local limitado · <a href="#/settings" style="color:var(--brand);font-weight:600">conectar IA</a>')+'</span></div></div></div>';
   const q=$('#q');q.value=draft;grow(q);const log=$('#log');log.style.scrollBehavior='auto';log.scrollTop=log.scrollHeight;log.style.scrollBehavior=''}
 function grow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,180)+'px'}
 
@@ -1641,55 +1643,73 @@ document.addEventListener('keydown',e=>{
 });
 
 
-/* Banco interativo: questões públicas, independente da chave de IA. */
-const bank={year:2023,offset:0,items:[],chosen:{},loading:false,error:'',total:null,sequence:0};
+
+/* Simulado interativo ENEM — API pública, sem PDF. */
 const bankRoot='https://api.enem.dev/v1';
+const bank={year:2023,area:'all',lang:'ingles',size:15,mode:'exam',items:[],chosen:{},i:0,screen:'setup',error:'',seq:0,started:0,finished:0};
+const bankAreas={'all':'Todas as áreas','linguagens':'Linguagens','ciencias-humanas':'Ciências Humanas','ciencias-natureza':'Ciências da Natureza','matematica':'Matemática'};
+const bankAliases={'human-sciences':'ciencias-humanas','natural-sciences':'ciencias-natureza',languages:'linguagens',mathematics:'matematica',english:'ingles',spanish:'espanhol'};
+const bankNorm=v=>bankAliases[v]||v;
+const bankCorrect=q=>String(q.correctAlternative||'').toUpperCase();
 function bankImage(url){try{const u=new URL(url);return u.protocol==='https:'?'<img loading="lazy" class="bank-image" src="'+esc(u.href)+'" alt="Figura da questão">':''}catch{return ''}}
-function bankText(value){return esc(String(value||'')).replace(/!\[([^\]]*)\]\((https:\/\/[^\s)]+)\)/g,(_,alt,url)=>bankImage(url)).replace(/\n/g,'<br>')}
-function bankView(){
-  if(page!=='enem')return;
-  const yearsList=Array.from({length:15},(_,i)=>2023-i);
-  view.innerHTML=head('ENEM · Banco de questões','Pratique dentro do StudyAI','Questões de provas anteriores com correção instantânea, sem PDF.',button('bankExit','Voltar ao acervo','','btn'))+
-  '<section class="card bank-toolbar"><label class="compact-field">Ano <select class="input" data-change="bankYear">'+yearsList.map(y=>'<option '+(y===bank.year?'selected':'')+'>'+y+'</option>').join('')+'</select></label><span class="badge">Sem chave de API</span><span class="badge">'+Object.keys(bank.chosen).length+' respondidas nesta sessão</span></section>'+
-  '<div id="bankList" aria-live="polite"></div>';
-  bankPaint();
+function bankText(value){return String(value||'').split(/(!\[[^\]]*\]\(https:\/\/[^\s)]+\))/g).map(part=>{const m=part.match(/^!\[[^\]]*\]\((https:\/\/[^\s)]+)\)$/);return m?bankImage(m[1]):esc(part).replace(/\n/g,'<br>')}).join('')}
+function bankQuestion(q,index,review=false){
+ const selected=bank.chosen[index],correct=bankCorrect(q),reveal=review||(bank.mode==='practice'&&!!selected);
+ const context=String(q.context||'');
+ return '<article class="card bank-question"><div class="row-wrap"><span class="badge">ENEM '+bank.year+' · Questão '+esc(q.index)+'</span><span class="badge">'+esc(bankAreas[bankNorm(q.discipline)]||q.discipline||'ENEM')+'</span></div><h2>'+esc(q.title||'Questão')+'</h2><div class="bank-context">'+bankText(context)+(Array.isArray(q.files)?q.files.filter(f=>typeof f==='string'&&!context.includes(f)).map(bankImage).join(''):'')+'</div><p class="bank-command">'+bankText(q.alternativesIntroduction)+'</p><div class="bank-options">'+q.alternatives.map(a=>{const l=String(a.letter||'').toUpperCase();return '<button type="button" class="bank-option '+(reveal?(l===correct?'bank-right':l===selected?'bank-wrong':''):l===selected?'bank-selected':'')+'" data-act="bankAnswer" data-arg="'+index+':'+esc(l)+'" '+(reveal?'disabled':'')+'><b>'+esc(l)+'</b><span>'+bankText(a.text)+bankImage(a.file)+'</span></button>'}).join('')+'</div>'+(reveal?'<div class="notice">'+(selected===correct?'✓ Você acertou!':selected?'Gabarito: '+esc(correct):'Não respondida · Gabarito: '+esc(correct))+' '+button('bankExplain','Entender com IA',index,'btn btn-sm')+'</div>':'')+'</article>'
 }
-function bankPaint(){
-  const root=$('#bankList');if(!root)return;
-  if(bank.loading){root.innerHTML='<section class="card">Carregando questões…</section>';return}
-  if(bank.error){root.innerHTML='<section class="card"><h2>Não foi possível carregar</h2><p class="subline">'+esc(bank.error)+'</p>'+button('bankRetry','Tentar novamente','','btn btn-primary')+'</section>';return}
-  root.innerHTML=bank.items.map((q,i)=>{
-    const key=bank.year+':'+bank.offset+':'+i,chosen=bank.chosen[key],correct=String(q.correctAlternative||'').toUpperCase();
-    const files=Array.isArray(q.files)?q.files:[];
-    const context=String(q.context||'');
-    return '<article class="card bank-question"><div class="row-wrap"><span class="badge">Questão '+esc(q.index)+'</span><span class="badge">'+esc(q.discipline||'ENEM')+'</span>'+(q.language?'<span class="badge">'+esc(q.language)+'</span>':'')+'</div><h2>'+esc(q.title||'Questão')+'</h2><div class="bank-context">'+bankText(context)+files.filter(f=>typeof f==='string'&&!context.includes(f)).map(bankImage).join('')+'</div><p class="bank-command">'+bankText(q.alternativesIntroduction)+'</p><div class="bank-options">'+(q.alternatives||[]).map(a=>{const letter=String(a.letter||'').toUpperCase();return '<button class="bank-option '+(chosen?(letter===correct?'bank-right':letter===chosen?'bank-wrong':''):'')+'" data-act="bankAnswer" data-arg="'+i+':'+esc(letter)+'" '+(chosen?'disabled':'')+'><b>'+esc(letter)+'</b><span>'+bankText(a.text)+bankImage(a.file)+'</span></button>'}).join('')+'</div>'+(chosen?'<div class="notice">'+(chosen===correct?'Você acertou!':'Resposta correta: '+esc(correct))+ ' '+(secret?button('bankExplain','Explicar com IA',i,'btn btn-sm'):'')+'</div>':'')+'</article>';
-  }).join('')||'<section class="card">Nenhuma questão encontrada nesta página.</section>';
-  root.innerHTML+='<div class="card row-wrap">'+button('bankPrev','Anterior','','btn')+'<span>Questões '+(bank.offset+1)+'–'+(bank.offset+bank.items.length)+'</span>'+button('bankNext','Próximas','','btn btn-primary')+'</div>';
-  $('[data-act="bankPrev"]').disabled=bank.offset===0;
-  $('[data-act="bankNext"]').disabled=bank.items.length<10||(bank.total!==null&&bank.offset+bank.items.length>=bank.total);
+function bankView(){
+ if(page!=='enem')return;
+ const top=head('ENEM · Simulados','Simulado interativo','Questões reais de provas anteriores. Leia e responda sem sair do site.',button('bankExit','Voltar ao acervo','','btn'));
+ if(bank.screen==='setup'||bank.screen==='loading'||bank.screen==='error'){
+ view.innerHTML=top+'<section class="card bank-setup"><div class="bank-hero"><span class="badge">STUDYAI · ENEM</span><h2>Treine como no dia da prova.</h2><p>Escolha uma edição, personalize seu treino e receba o gabarito automaticamente.</p></div><div class="settings-grid"><label class="field"><span>Ano da prova</span><select class="input" data-change="bankYear">'+Array.from({length:15},(_,i)=>2023-i).map(y=>'<option '+(y===bank.year?'selected':'')+'>'+y+'</option>').join('')+'</select></label><label class="field"><span>Área</span><select class="input" data-change="bankArea">'+Object.entries(bankAreas).map(([v,l])=>'<option value="'+v+'" '+(v===bank.area?'selected':'')+'>'+l+'</option>').join('')+'</select></label><label class="field"><span>Quantidade</span><select class="input" data-change="bankSize">'+[10,15,30,45,90,180].map(n=>'<option '+(n===bank.size?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label class="field"><span>Idioma estrangeiro</span><select class="input" data-change="bankLang"><option value="ingles" '+(bank.lang==='ingles'?'selected':'')+'>Inglês</option><option value="espanhol" '+(bank.lang==='espanhol'?'selected':'')+'>Espanhol</option></select></label><label class="field"><span>Modo</span><select class="input" data-change="bankMode"><option value="exam" '+(bank.mode==='exam'?'selected':'')+'>Simulado · correção no final</option><option value="practice" '+(bank.mode==='practice'?'selected':'')+'>Treino · correção imediata</option></select></label></div>'+(bank.error?'<div class="notice">'+esc(bank.error)+'</div>':'')+button('bankStart',bank.screen==='loading'?'Carregando questões…':'Começar simulado','','btn btn-primary w-full','play')+'<p class="hint">Fonte: API ENEM (enem.dev). Questões disponíveis de 2009 a 2023. Não exige chave.</p></section>';if(bank.screen==='loading')view.querySelectorAll('select, [data-act="bankStart"]').forEach(x=>x.disabled=true);return;
+ }
+ const n=bank.items.length,answered=Object.keys(bank.chosen).length;
+ if(bank.screen==='result'){
+ const right=bank.items.filter((q,i)=>bank.chosen[i]===bankCorrect(q)).length,wrong=answered-right;
+ view.innerHTML=top+'<section class="card bank-setup"><span class="badge badge-ok">SIMULADO CONCLUÍDO</span><h2>Seu desempenho</h2><div class="bank-score"><strong>'+Math.round(right/n*100)+'%</strong><span>de aproveitamento · '+right+' de '+n+' acertos</span></div><div class="bank-stats"><div><b>'+right+'</b> Acertos</div><div><b>'+wrong+'</b> Erros</div><div><b>'+(n-answered)+'</b> Em branco</div></div><p class="hint">Tempo: '+Math.floor((bank.finished-bank.started)/60000)+' min · Resultado por acertos, não é nota TRI.</p><div class="row-wrap">'+button('bankReview','Revisar respostas','','btn btn-primary')+button('bankOpen','Novo simulado','','btn')+'</div></section>';return;
+ }
+ const review=bank.screen==='review',q=bank.items[bank.i];
+ view.innerHTML=top+'<div class="card bank-toolbar"><b>'+(review?'Revisão':'Questão')+' '+(bank.i+1)+' de '+n+'</b><progress max="'+n+'" value="'+answered+'"></progress><span class="badge">'+answered+' respondidas</span></div><div class="card bank-map">'+bank.items.map((_,i)=>button('bankJump',String(i+1),i,'btn btn-sm '+(bank.i===i?'btn-primary':bank.chosen[i]?'bank-marked':''))).join('')+'</div>'+bankQuestion(q,bank.i,review)+'<div class="card row-wrap bank-nav">'+button('bankPrev','Anterior','','btn')+button('bankNext','Próxima','','btn btn-primary')+button(review?'bankResult':'bankFinish',review?'Ver resultado':'Finalizar simulado','','btn')+'</div>';
+ $('[data-act="bankPrev"]').disabled=bank.i===0;$('[data-act="bankNext"]').disabled=bank.i===n-1;
 }
 async function bankLoad(){
-  const seq=++bank.sequence;bank.loading=true;bank.error='';bankView();
-  try{
-    const response=await fetch(bankRoot+'/exams/'+bank.year+'/questions?limit=10&offset='+bank.offset,{signal:AbortSignal.timeout(20000)});
-    if(!response.ok)throw Error('Serviço de questões indisponível (HTTP '+response.status+').');
-    const data=await response.json();
-    if(seq!==bank.sequence)return;
-    const items=Array.isArray(data)?data:data.questions;
-    if(!Array.isArray(items))throw Error('O banco retornou um formato inesperado.');
-    bank.items=items.filter(q=>Array.isArray(q.alternatives)&&q.correctAlternative);
-    bank.total=Number.isFinite(data.metadata?.total)?data.metadata.total:null;
-  }catch(err){if(seq!==bank.sequence)return;bank.error=err.message||'Confira a conexão com a internet.'}
-  finally{if(seq===bank.sequence){bank.loading=false;bankPaint()}}
+ if(bank.screen==='loading')return;
+ const seq=++bank.seq,year=bank.year,area=bank.area,lang=bank.lang,size=bank.size;
+ bank.screen='loading';bank.error='';bankView();
+ try{
+ const all=[];let offset=0,more=true;
+ while(more&&offset<220){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);let data;
+ try{const r=await fetch(bankRoot+'/exams/'+year+'/questions?limit=50&offset='+offset,{signal:ctl.signal});if(!r.ok)throw Error('Banco de questões indisponível (HTTP '+r.status+').');data=await r.json()}finally{clearTimeout(timer)}
+ if(seq!==bank.seq)return;
+ const rows=Array.isArray(data)?data:data.questions;if(!Array.isArray(rows))throw Error('Formato de questões inválido.');
+ all.push(...rows);offset+=rows.length;more=rows.length>0&&(typeof data.metadata?.hasMore==='boolean'?data.metadata.hasMore:typeof data.metadata?.total==='number'?offset<data.metadata.total:rows.length===50);
+ }
+ const filtered=all.filter(q=>Array.isArray(q.alternatives)&&q.alternatives.length>=2&&q.alternatives.some(a=>String(a.letter).toUpperCase()===bankCorrect(q))&&(area==='all'||bankNorm(q.discipline)===area)&&(!q.language||bankNorm(q.language)===lang));
+ const unique=[...new Map(filtered.map(q=>[q.index+':'+(q.language||''),q])).values()];
+ if(!unique.length)throw Error('Não encontramos questões com estes filtros. Tente outra edição ou área.');
+ if(size<unique.length){for(let i=unique.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[unique[i],unique[j]]=[unique[j],unique[i]]}}bank.items=unique.slice(0,size);bank.chosen={};bank.i=0;bank.started=Date.now();bank.screen='quiz';
+ if(bank.items.length<size)toast('Encontramos '+bank.items.length+' questões para estes filtros.','info');
+ }catch(err){if(seq!==bank.seq)return;bank.error=err.name==='AbortError'?'O banco demorou para responder. Tente novamente.':err.message;bank.screen='error'}
+ if(seq===bank.seq)bankView();
+}
+function bankFinish(){
+ if(bank.screen!=='quiz')return;
+ bank.finished=Date.now();bank.screen='result';
+ bank.items.forEach((q,i)=>{const l=bank.chosen[i];if(l&&l!==bankCorrect(q))addError({topic:bankAreas[bankNorm(q.discipline)]||'ENEM',question:'ENEM '+bank.year+' · '+q.index+' · '+String(q.alternativesIntroduction||q.title||'Questão').slice(0,350),choices:q.alternatives.map(a=>String(a.letter).toUpperCase()),correct:bankCorrect(q),why:'Revise a alternativa correta no simulado interativo.'})});markActive();save();bankView();window.scrollTo(0,0)
 }
 Object.assign(A,{
-  bankOpen:()=>bankLoad(),bankExit:()=>{bank.sequence++;vEnem()},
-  bankRetry:()=>bankLoad(),bankPrev:()=>{bank.offset=Math.max(0,bank.offset-10);bankLoad()},
-  bankNext:()=>{bank.offset+=10;bankLoad()},
-  bankAnswer:arg=>{const [i,l]=arg.split(':'),q=bank.items[+i];if(!q||!q.alternatives.some(a=>a.letter===l))return;const key=bank.year+':'+bank.offset+':'+i;if(bank.chosen[key])return;bank.chosen[key]=l;if(l!==q.correctAlternative)addError({topic:q.discipline||'ENEM',question:'ENEM '+bank.year+' · '+q.index+': '+String(q.alternativesIntroduction||q.title||'Questão'),choices:q.alternatives.map(a=>a.letter),correct:q.correctAlternative,why:'Revise o enunciado e o gabarito no banco de questões.'});markActive();save();bankView()},
-  bankExplain:i=>{const q=bank.items[+i];if(!q)return;const prompt='Explique esta questão do ENEM passo a passo, sem inventar o conteúdo das imagens. '+q.context+' '+q.alternativesIntroduction+' '+q.alternatives.map(a=>a.letter+') '+(a.text||'[imagem]')).join('; ')+' Gabarito: '+q.correctAlternative;go('chat');setTimeout(()=>send(prompt),100)}
+ bankOpen:()=>{if(bank.screen==='quiz'){bankView();return}bank.seq++;bank.screen='setup';bank.error='';bankView()},
+ bankExit:()=>{bank.seq++;if(bank.screen==='loading')bank.screen='setup';vEnem()},
+ bankStart:bankLoad,bankPrev:()=>{bank.i=Math.max(0,bank.i-1);bankView()},bankNext:()=>{bank.i=Math.min(bank.items.length-1,bank.i+1);bankView()},
+ bankJump:i=>{bank.i=clamp(+i,0,bank.items.length-1);bankView()},
+ bankAnswer:arg=>{const [i,l]=arg.split(':'),q=bank.items[+i];if(bank.screen!=='quiz'||!q||!q.alternatives.some(a=>String(a.letter).toUpperCase()===l)||(bank.mode==='practice'&&bank.chosen[i]))return;bank.chosen[i]=l;bankView()},
+ bankFinish:async()=>{if(Object.keys(bank.chosen).length<bank.items.length&&!await confirmBox('Finalizar simulado?','As questões não respondidas ficarão em branco.','Finalizar',false))return;bankFinish()},
+ bankReview:()=>{bank.i=0;bank.screen='review';bankView()},bankResult:()=>{bank.screen='result';bankView()},
+ bankExplain:i=>{const q=bank.items[+i];if(!q)return;if(!secret){toast('Conecte uma IA para receber uma explicação personalizada.','info');go('settings');return}const prompt='Explique esta questão do ENEM: '+q.context+'\n'+q.alternativesIntroduction+'\n'+q.alternatives.map(a=>a.letter+') '+(a.text||'[imagem]')).join('\n')+'\nGabarito oficial informado: '+bankCorrect(q)+'. Mostre o raciocínio e explique por que as outras alternativas estão erradas. Se faltar informação de uma figura, diga isso.';go('chat');setTimeout(()=>send(prompt),100)}
 });
-C.bankYear=el=>{bank.year=Number(el.value);bank.offset=0;bankLoad()};
+Object.assign(C,{bankYear:el=>bank.year=+el.value,bankArea:el=>bank.area=el.value,bankSize:el=>bank.size=+el.value,bankLang:el=>bank.lang=el.value,bankMode:el=>bank.mode=el.value});
 
 /* Inicialização */
 $('#side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
