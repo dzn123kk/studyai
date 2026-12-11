@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="StudyAI — planeje, revise e mantenha o foco nos estudos.">
 <meta name="theme-color" content="#0f1225">
-<title>StudyAI 3.6 · Campus</title>
+<link rel="manifest" href="manifest.webmanifest">
+<title>StudyAI 3.7 · Campus</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236d4fe0'/%3E%3Cpath d='M6 10q5-2.5 10 1.5 5-4 10-1.5v13q-5-2-10 1.5-5-3.5-10-1.5z M16 11.5v13' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -2001,19 +2002,19 @@ function campusTabButton(tab,label){return button('campusTab',label,tab,campusTa
 function campusOption(v,l,sel){return '<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(l)+'</option>'}
 function vCampus(){
  campusData();
- const tabs=[['visao','Visão geral'],['ia','Estúdio IA'],['biblioteca','Biblioteca'],['calendario','Calendário'],['progresso','Evolução'],['graficos','Matemática'],['studio','Studio AI']];
+ const tabs=[['visao','Visão geral'],['ia','Estúdio IA'],['biblioteca','Biblioteca'],['calendario','Calendário'],['progresso','Evolução'],['graficos','Matemática'],['lab','Laboratório'],['studio','Studio AI']];
  view.innerHTML=pageHead()+ '<div class="campus-chips" style="margin-bottom:18px">'+tabs.map(x=>campusTabButton(...x)).join('')+'</div><div id="campusBody"></div>';
- const renderers={visao:campusOverview,ia:campusAI,biblioteca:campusLibrary,calendario:campusCalendar,progresso:campusProgress,graficos:campusGraph,studio:campusStudio};
+ const renderers={visao:campusOverview,ia:campusAI,biblioteca:campusLibrary,calendario:campusCalendar,progresso:campusProgress,graficos:campusGraph,lab:campusLab,studio:campusStudio};
  (renderers[campusTab]||campusOverview)();
 }
 function campusOverview(){
  const m=campusMetrics(),d=campusData();
- const cards=[['Estúdio IA','Aulas, simulados autorais, mapas de ideias, idiomas e pesquisa.',button('campusTab','Abrir ferramentas','ia','btn btn-primary')],['Biblioteca de materiais',d.outputs.length+' materiais criados ou importados.',button('campusTab','Abrir biblioteca','biblioteca')],['Calendário','Provas, tarefas e compromissos de estudo.',button('campusTab','Ver calendário','calendario')],['Evolução e missões','Nível '+m.level+' · '+m.xp+' XP baseados nas suas atividades.',button('campusTab','Ver progresso','progresso')],['Matemática interativa','Explore funções e encontre valores em gráficos.',button('campusTab','Abrir gráficos','graficos')],['Studio AI','Perfis personalizados e gerenciamento de API.',button('campusTab','Abrir Studio','studio')],['Banco de questões ENEM','Pratique questões e veja seus resultados.',linkTo('enem','Ir ao ENEM','btn')],['Aprendizado adaptativo','Descubra quais assuntos precisam de reforço.',linkTo('adaptive','Ver diagnóstico','btn')]];
+ const cards=[['Estúdio IA','Aulas, questões por foto, leitura de PDFs, mapas de ideias e pesquisa.',button('campusTab','Abrir ferramentas','ia','btn btn-primary')],['Biblioteca de materiais',d.outputs.length+' materiais criados ou importados.',button('campusTab','Abrir biblioteca','biblioteca')],['Calendário','Provas, tarefas e compromissos de estudo.',button('campusTab','Ver calendário','calendario')],['Evolução e missões','Nível '+m.level+' · '+m.xp+' XP baseados nas suas atividades.',button('campusTab','Ver progresso','progresso')],['Matemática interativa','Explore funções e encontre valores em gráficos.',button('campusTab','Abrir gráficos','graficos')],['Laboratório virtual','Experimente o movimento de projéteis e altere os parâmetros.',button('campusTab','Abrir laboratório','lab')],['Studio AI','Perfis personalizados e gerenciamento de API.',button('campusTab','Abrir Studio','studio')],['Banco de questões ENEM','Pratique questões e veja seus resultados.',linkTo('enem','Ir ao ENEM','btn')],['Aprendizado adaptativo','Descubra quais assuntos precisam de reforço.',linkTo('adaptive','Ver diagnóstico','btn')]];
  $('#campusBody').innerHTML='<div class="campus-grid">'+cards.map(x=>campusCard(...x)).join('')+'</div>';
 }
 function campusAI(){
  const d=campusData(),selected=d.outputs.find(x=>x.id===campusCurrent);
- $('#campusBody').innerHTML='<div class="campus-grid"><section class="card campus-card"><h2>Crie com IA</h2><p>Use a IA central do StudyAI. Não é preciso gerar uma chave pessoal.</p><form data-submit="campusGenerate"><label class="campus-field">Ferramenta<select class="input" name="tool" data-change="campusTool">'+Object.entries(campusTools).map(([k,v])=>campusOption(k,v[0],campusTool)).join('')+'</select></label>'+(campusTool==='custom'?'<label class="campus-field">Perfil<select name="assistant" class="input" required>'+d.assistants.map(x=>campusOption(x.id,x.name,'')).join('')+'</select></label>':'')+'<label class="campus-field">Tema, pergunta ou material<textarea name="prompt" id="campusPrompt" class="input" rows="6" required maxlength="12000" placeholder="Ex.: Explique a Revolução Industrial ou cole um texto…" data-input="campusDraft">'+esc(campusDraft)+'</textarea></label><div class="row-wrap">'+button('campusVoice','Ditar','','btn btn-sm')+'<button class="btn btn-primary" type="submit" '+(campusBusy?'disabled':'')+'>'+(campusBusy?'Gerando…':'Gerar material')+'</button></div></form><p class="campus-help">O conteúdo da IA pode conter erros. Revise antes de usar.</p></section><section class="card campus-card"><h2>Resultado</h2>'+(selected?'<h3>'+esc(selected.title)+'</h3><div class="campus-output">'+md(selected.text)+'</div><div class="row-wrap">'+button('campusSpeak','Ouvir',selected.id)+button('campusDownload','Baixar',selected.id)+button('campusToNote','Salvar no caderno',selected.id)+button('campusSources','Fontes',selected.id)+'</div>':'<p>Seu material ficará salvo na biblioteca deste navegador quando for gerado.</p>')+'</section></div>';
+ $('#campusBody').innerHTML='<div class="campus-grid"><section class="card campus-card"><h2>Crie com IA</h2><p>Use a IA central do StudyAI. Não é preciso gerar uma chave pessoal.</p><form data-submit="campusGenerate"><label class="campus-field">Ferramenta<select class="input" name="tool" data-change="campusTool">'+Object.entries(campusTools).map(([k,v])=>campusOption(k,v[0],campusTool)).join('')+'</select></label>'+(campusTool==='custom'?'<label class="campus-field">Perfil<select name="assistant" class="input" required>'+d.assistants.map(x=>campusOption(x.id,x.name,'')).join('')+'</select></label>':'')+'<label class="campus-field">Tema, pergunta ou material<textarea name="prompt" id="campusPrompt" class="input" rows="6" required maxlength="12000" placeholder="Ex.: Explique a Revolução Industrial ou cole um texto…" data-input="campusDraft">'+esc(campusDraft)+'</textarea></label><label class="campus-field">Extrair texto de foto ou PDF (até 10 MB)<input class="input" type="file" accept="image/*,.pdf,application/pdf" data-change="campusExtract"><small>O texto extraído é editável antes do envio à IA. PDFs digitalizados podem exigir OCR da foto.</small></label><div class="row-wrap">'+button('campusVoice','Ditar','','btn btn-sm')+'<button class="btn btn-primary" type="submit" '+(campusBusy?'disabled':'')+'>'+(campusBusy?'Gerando…':'Gerar material')+'</button></div></form><p class="campus-help">O conteúdo da IA pode conter erros. Revise antes de usar.</p></section><section class="card campus-card"><h2>Resultado</h2>'+(selected?'<h3>'+esc(selected.title)+'</h3><div class="campus-output">'+md(selected.text)+'</div><div class="row-wrap">'+button('campusSpeak','Ouvir',selected.id)+button('campusDownload','Baixar',selected.id)+button('campusToNote','Salvar no caderno',selected.id)+button('campusEdit','Editar material',selected.id)+button('campusSources','Fontes',selected.id)+'</div>':'<p>Seu material ficará salvo na biblioteca deste navegador quando for gerado.</p>')+'</section></div>';
 }
 async function campusGenerate(f){
  if(campusBusy)return;
@@ -2034,7 +2035,7 @@ async function campusGenerate(f){
 }
 function campusLibrary(){
  const d=campusData(),items=[...d.outputs].reverse();
- $('#campusBody').innerHTML='<div class="card campus-card"><h2>Seus materiais</h2><p>Importe arquivos de texto ou guarde os conteúdos produzidos pela IA.</p><label class="campus-field">Importar arquivo TXT ou Markdown<input class="input" type="file" data-change="campusImport" accept=".txt,.md,text/plain,text/markdown"></label></div><div class="campus-grid" style="margin-top:16px">'+(items.length?items.map(x=>campusCard(x.title,new Date(x.at||Date.now()).toLocaleDateString('pt-BR')+' · '+x.text.length+' caracteres',button('campusOpen','Abrir',x.id,'btn btn-primary')+button('campusDownload','Baixar',x.id)+button('campusToNote','Caderno',x.id))).join(''):'<div class="card"><p>Nenhum material salvo ainda.</p></div>')+'</div>';
+ $('#campusBody').innerHTML='<div class="card campus-card"><h2>Seus materiais</h2><p>Importe arquivos de texto ou guarde os conteúdos produzidos pela IA.</p><label class="campus-field">Importar arquivo TXT ou Markdown<input class="input" type="file" data-change="campusImport" accept=".txt,.md,text/plain,text/markdown"></label></div><div class="campus-grid" style="margin-top:16px">'+(items.length?items.map(x=>campusCard(x.title,new Date(x.at||Date.now()).toLocaleDateString('pt-BR')+' · '+x.text.length+' caracteres',button('campusOpen','Abrir',x.id,'btn btn-primary')+button('campusDownload','Baixar',x.id)+button('campusToNote','Caderno',x.id)+button('campusUseMaterial','Usar na IA',x.id))).join(''):'<div class="card"><p>Nenhum material salvo ainda.</p></div>')+'</div>';
 }
 function campusCalendar(){
  const d=campusData(),first=campusMonth+'-01',date=new Date(first+'T12:00:00'),offset=date.getDay(),days=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();
@@ -2088,6 +2089,51 @@ Object.assign(C,{
  campusTool:el=>{campusTool=el.value;campusAI()},
  campusImport:async el=>{const file=el.files[0];if(!file)return;if(file.size>150000)return toast('O arquivo deve ter até 150 KB.','error');try{const content=(await file.text()).trim();if(!content)return toast('Arquivo vazio.','error');campusData().outputs.push({id:uid(),title:file.name,text:content,refs:[],at:Date.now(),kind:'import'});save();if(page==='campus'&&campusTab==='biblioteca')campusLibrary();toast('Arquivo importado.','ok')}catch{toast('Falha ao importar.','error')}}
 });
+
+
+let campusExtracting=false,ocrLoad=null;
+function campusOCR(){if(window.Tesseract)return Promise.resolve(window.Tesseract);if(!ocrLoad)ocrLoad=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';script.onload=()=>window.Tesseract?resolve(window.Tesseract):reject(Error('OCR indisponível'));script.onerror=()=>reject(Error('Não foi possível carregar OCR'));document.head.appendChild(script)}).catch(e=>{ocrLoad=null;throw e});return ocrLoad}
+async function campusExtract(el){
+ const f=el.files[0];if(!f||campusExtracting)return;if(f.size>10*1024*1024)return toast('Limite de 10 MB.','error');
+ campusExtracting=true;el.disabled=true;const owner=state;let text='',worker=null;
+ toast('Extraindo texto do arquivo…');
+ try{
+  if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+   const lib=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+   const doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;
+   try{for(let n=1;n<=Math.min(doc.numPages,20)&&text.length<11000;n++){const p=await doc.getPage(n),c=await p.getTextContent();text+='Página '+n+'\n'+c.items.map(x=>x.str||'').join(' ')+'\n\n'}}finally{await doc.destroy()}
+   text=text.trim();if(!text.replace(/Página \d+/g,'').trim())throw Error('PDF sem texto selecionável. Envie uma foto da página.');
+  }else if(f.type.startsWith('image/')){const lib=await campusOCR();worker=await lib.createWorker('por+eng');const r=await worker.recognize(f);text=r.data.text.trim();if(!text)throw Error('Nenhum texto reconhecido.');}
+  else throw Error('Selecione um PDF ou imagem.');
+  if(state!==owner)return;
+  campusDraft=(campusDraft?campusDraft+'\n\n':'')+text;campusDraft=campusDraft.slice(0,12000);
+  const p=$('#campusPrompt');if(p)p.value=campusDraft;
+  toast('Texto extraído. Confira antes de enviar.','ok')
+ }catch(e){toast('Falha na extração: '+e.message,'error')}finally{try{if(worker)await worker.terminate()}catch{}campusExtracting=false;el.disabled=false;el.value=''}
+}
+function campusLab(){
+ $('#campusBody').innerHTML='<div class="campus-grid"><section class="card campus-card"><h2>Lançamento de projéteis</h2><p>Modelo ideal sem resistência do ar, em terreno horizontal. Altere velocidade, ângulo e gravidade para comparar trajetórias.</p><form data-submit="campusLab"><label class="campus-field">Velocidade inicial (m/s)<input class="input" name="v" type="number" min="1" max="100" step="0.1" value="20" required></label><label class="campus-field">Ângulo (graus)<input class="input" name="angle" type="number" min="0" max="90" step="1" value="45" required></label><label class="campus-field">Gravidade (m/s²)<input class="input" name="g" type="number" min="0.1" max="30" step="0.01" value="9.81" required></label><button type="submit" class="btn btn-primary">Simular</button></form></section><section class="card campus-card"><h2>Trajetória</h2><svg class="campus-chart" viewBox="0 0 400 260" id="labPlot" role="img" aria-label="Trajetória do projétil"></svg><div id="labInfo"></div><p class="campus-help">Experimente comparar ângulos de 30°, 45° e 60° com a mesma velocidade.</p></section></div>';campusLabDraw(20,45,9.81);
+}
+function campusMotion(v,a,g){
+ const r=a*Math.PI/180,vy=v*Math.sin(r),vx=v*Math.cos(r),t=2*vy/g;return {t,range:vx*t,height:vy*vy/(2*g),vx,vy,g};
+}
+function campusLabDraw(v,a,g){
+ if(![v,a,g].every(Number.isFinite)||v<1||a<0||a>90||g<=0)return;
+ const m=campusMotion(v,a,g),width=Math.max(1,m.range),height=Math.max(1,m.height),x=t=>30+340*m.vx*t/width,y=t=>230-200*(m.vy*t-.5*g*t*t)/height;
+ const points=Array.from({length:101},(_,i)=>{const t=m.t*i/100;return x(t).toFixed(2)+','+y(t).toFixed(2)}).join(' ');
+ $('#labPlot').innerHTML='<line x1="30" x2="380" y1="230" y2="230" stroke="currentColor"/><line x1="30" x2="30" y1="20" y2="230" stroke="currentColor"/><polyline stroke="#8b5cf6" stroke-width="3" fill="none" points="'+points+'"/><text x="205" y="251" fill="currentColor" font-size="12" text-anchor="middle">Distância (m)</text>';
+ $('#labInfo').innerHTML='<p><b>Alcance:</b> '+m.range.toFixed(2)+' m</p><p><b>Altura máxima:</b> '+m.height.toFixed(2)+' m</p><p><b>Tempo de voo:</b> '+m.t.toFixed(2)+' s</p>';
+}
+Object.assign(C,{campusExtract});
+Object.assign(S,{
+ campusLab:f=>campusLabDraw(+f.elements.v.value,+f.elements.angle.value,+f.elements.g.value),
+ campusEdit:f=>{const x=campusGet(f.elements.id.value);if(!x)return;x.title=f.elements.title.value.trim().slice(0,160);x.text=f.elements.text.value;save();closeDialog();if(page==='campus')vCampus();toast('Material atualizado.','ok')}
+});
+Object.assign(A,{
+ campusUseMaterial:id=>{const x=campusGet(id);if(!x)return;campusDraft=x.text.slice(0,12000);campusTool='resumo';campusTab='ia';vCampus()},
+ campusEdit:id=>{const x=campusGet(id);if(!x)return;openDialog('<form class="dlg" data-submit="campusEdit"><input type="hidden" name="id" value="'+esc(x.id)+'"><h2>Editar material</h2><label class="campus-field">Título<input name="title" class="input" required maxlength="160" value="'+esc(x.title)+'"></label><label class="campus-field">Conteúdo<textarea class="input" name="text" rows="12" required maxlength="150000">'+esc(x.text)+'</textarea></label><div class="dlg-actions">'+button('closeModal','Cancelar')+'<button class="btn btn-primary" type="submit">Salvar edição</button></div></form>')}
+});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 /* Inicialização */
 $('#side').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
