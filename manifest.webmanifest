@@ -1,0 +1,19 @@
+{
+  "name": "StudyAI",
+  "short_name": "StudyAI",
+  "lang": "pt-BR",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./#/home",
+  "display": "standalone",
+  "background_color": "#0f1225",
+  "theme_color": "#0f1225",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
