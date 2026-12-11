@@ -697,7 +697,7 @@ html[data-theme=dark] .eyebrow{color:transparent}
 .side-level .progress{height:6px;background:#ffffff14}
 .side-level .row span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#8c91b5;white-space:nowrap}
 .side-level .row .i{width:13px;height:13px}
-button.text-link{border:0;background:none;padding:0;cursor:pointer;color:var(--brand-ink);font:inherit;font-weight:700}
+button.text-link{border:0;background:none;padding:0;cursor:pointer;color:var(--brand-ink);font:inherit;font-size:13px;font-weight:650}
 .side-level .progress>i{background:var(--grad)}
 
 /* ---------- Topo ---------- */
@@ -854,6 +854,67 @@ dialog.cmdk{width:min(620px,94vw);margin-top:12vh;padding:0;overflow:hidden}
 .side-tabs[data-tab=geral]>[data-pane=geral],.side-tabs[data-tab=ia]>[data-pane=ia],.side-tabs[data-tab=dados]>[data-pane=dados]{display:block}
 .side-tabs>[data-pane=hoje]>.card{margin:0}
 @media (max-width:780px){.home-hero .hero-stats{display:none}.subtabs{width:100%}.subtabs a{flex:1;justify-content:center;padding:0 8px}.subtabs-seg{display:flex;width:100%;overflow-x:auto;flex-wrap:nowrap}.subtabs-seg button{flex:1;white-space:nowrap}}
+
+/* ---------- Polimento visual 4.1 ---------- */
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 480px);mask-image:linear-gradient(180deg,#000 0,transparent 480px)}
+.card{border:1px solid color-mix(in srgb,var(--border) 80%,transparent);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 1px 2px rgba(18,21,40,.04),0 12px 32px -22px rgba(40,36,110,.35)}
+html[data-theme=dark] .card{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -28px rgba(0,0,0,.9)}
+.page-head h1{font-size:clamp(28px,3vw,40px)}
+.top-right .pill.status span{display:none}.top-right .pill.status{width:34px;padding:0;justify-content:center}
+.top-right .pill.status .dot{width:9px;height:9px}
+.btn-white{background:#fff;color:#1d1640;border:0;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.btn-white:hover{background:#f4f1ff}
+.btn-glass{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.btn-glass:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.35)}
+.hero-card{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding:34px clamp(22px,3.4vw,44px);border-radius:28px;color:#fff;margin-bottom:20px;
+  background:radial-gradient(120% 140% at 0% 0%,#5b4cf0 0%,#3b2bb8 38%,#1a1450 100%);box-shadow:0 30px 60px -34px #3b2bb8}
+.hero-glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(420px 260px at 88% 10%,rgba(34,184,207,.55),transparent 70%),radial-gradient(360px 240px at 60% 120%,rgba(236,72,153,.35),transparent 70%)}
+.hero-glow::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:18px 18px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000)}
+.hero-date{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
+.hero-date .i{width:14px;height:14px}
+.hero-card h1{color:#fff;font-size:clamp(30px,3.6vw,46px);margin:14px 0 8px}
+.hero-card p{color:rgba(255,255,255,.82);font-size:15.5px;max-width:52ch}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-actions .btn{height:46px;padding:0 20px;border-radius:14px}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.hero-chips span{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.85);padding:6px 12px;border-radius:12px;background:rgba(0,0,0,.18)}
+.hero-chips b{color:#fff;font-variant-numeric:tabular-nums}
+.hero-chips .i{width:15px;height:15px}
+.hero-goal{display:grid;justify-items:center;gap:10px;padding:20px 24px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.hero-goal>span{font-size:13px;color:rgba(255,255,255,.8);font-weight:600}
+.goal-ring.on-dark{width:150px;height:150px}
+.goal-ring.on-dark svg circle:first-child{stroke:rgba(255,255,255,.15)}
+.goal-ring.on-dark b{font-size:32px;color:#fff}
+.goal-ring.on-dark small{color:rgba(255,255,255,.75)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;gap:12px;padding:20px;transition:transform .18s,box-shadow .18s}
+.tile:hover{transform:translateY(-3px)}
+.tile-head{display:flex;align-items:center;gap:10px}
+.tile-head h2{font-size:15px!important}
+.tile-head .qi{width:34px;height:34px;border-radius:11px}
+.tile-head .qi .i{width:17px;height:17px}
+.tile-body{flex:1}
+.tile-num{font-size:38px;font-weight:800;letter-spacing:-.05em;line-height:1.05}
+.tile-num small{font-size:15px;color:var(--muted);letter-spacing:0;font-weight:700}
+.tile-num.muted{color:var(--border-strong)}
+.tile-body p{color:var(--muted);font-size:13px;margin-top:4px}
+.tile-body .progress{margin-top:10px;height:7px}
+.tile-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px dashed var(--border)}
+.tile.info{background:linear-gradient(180deg,color-mix(in srgb,var(--info) 7%,var(--surface)),var(--surface) 60%)}
+.tile.flame{background:linear-gradient(180deg,color-mix(in srgb,var(--flame) 8%,var(--surface)),var(--surface) 60%)}
+.tile.teal{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--surface)),var(--surface) 60%)}
+.tile.ok{background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 7%,var(--surface)),var(--surface) 60%)}
+.mini-task{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.mini-task+.mini-task{border-top:1px solid var(--border)}
+.mini-task b{display:block;font-size:13.5px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.mini-task small{font-size:12px;color:var(--muted)}
+.mini-task .check .box{width:20px;height:20px}
+.subtabs{margin-bottom:18px}
+.quick{padding:16px}
+.qi{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 14%,transparent)}
+@media (max-width:1180px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:780px){.hero-card{grid-template-columns:1fr;padding:26px 20px;border-radius:24px}.hero-goal{grid-template-columns:auto 1fr;justify-items:start;align-items:center;column-gap:16px}.hero-goal .goal-ring.on-dark{width:96px;height:96px;grid-row:span 2}.goal-ring.on-dark b{font-size:22px}.hero-actions .btn{flex:1}.hero-chips span:nth-child(3){display:none}.tiles{gap:12px}.tile{padding:16px}.tile-num{font-size:30px}}
+@media (max-width:420px){.tiles{grid-template-columns:1fr 1fr}.tile-head h2{font-size:13.5px!important}}
 </style>
 </head>
 <body>
@@ -2370,27 +2431,25 @@ function heatmap(weeks=18){const t=today(),start=shiftDay(t,-(weeks*7-1)),from=s
 
 function homeTabs(cur){return '<nav class="subtabs fade" aria-label="Seções do painel">'+[['home','Hoje','home'],['progresso','Progresso','target'],['ferramentas','Ferramentas','book']].map(([id,l,i])=>'<a href="#/'+id+'" class="'+(cur===id?'on':'')+'"'+(cur===id?' aria-current="page"':'')+'>'+icon(i)+l+'</a>').join('')+'</nav>'}
 function vHome(){
-  const name=state.prefs.name.trim(),tm=state.timer,g=goalToday(),st=srsStats(),ed=examDays();
+  const name=state.prefs.name.trim(),tm=state.timer,g=goalToday(),st=srsStats(),ed=examDays(),lv=levelInfo();
   const pending=state.tasks.filter(x=>!x.done).sort((a,b)=>a.day.localeCompare(b.day)||prioRank(a)-prioRank(b));
   const active=selectedExam(),hour=new Date().getHours(),hello=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite';
   const date=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-  view.innerHTML=`<div class="home-hero fade"><div><div class="eyebrow">${esc(date)}</div><h1>${hello}${name?', '+esc(name):''}!</h1><p class="lead">${g.p>=1?'Meta do dia cumprida. Que tal uma revisão leve?':st.due?'Você tem '+st.due+' cartões para revisar e '+fmtMin(Math.max(0,g.g-g.m))+' até a meta de hoje.':'Faltam '+fmtMin(Math.max(0,g.g-g.m))+' para a sua meta de foco de hoje.'}</p></div>
-    <div class="hero-stats"><div class="hero-stat flame"><small>${icon('flame')}Sequência</small><b>${streak()} ${streak()===1?'dia':'dias'}</b></div><div class="hero-stat"><small>${icon('spark')}Nível</small><b>${levelInfo().level}</b></div></div></div>
+  const msg=g.p>=1?'Meta do dia cumprida. Que tal uma revisão leve para fechar o dia?':st.due?'Você tem '+st.due+(st.due===1?' cartão':' cartões')+' para revisar e faltam '+fmtMin(Math.max(0,g.g-g.m))+' para a meta.':'Faltam '+fmtMin(Math.max(0,g.g-g.m))+' de foco para bater a meta de hoje.';
+  const tile=(cls,ic,title,body,foot)=>`<section class="card tile ${cls}"><div class="tile-head"><span class="qi ${cls}">${icon(ic)}</span><h2>${title}</h2></div><div class="tile-body">${body}</div>${foot?'<div class="tile-foot">'+foot+'</div>':''}</section>`;
+  view.innerHTML=`<section class="hero-card fade"><div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-main"><div class="hero-date">${icon('plan')}${esc(date.charAt(0).toUpperCase()+date.slice(1))}</div><h1>${hello}${name?', '+esc(name):''}!</h1><p>${msg}</p>
+        <div class="hero-actions">${tm.end?linkTo('timer','Acompanhar foco','btn btn-white'):button('heroStart',tm.left!=null?'Continuar foco':'Começar a estudar','','btn btn-white','play')}
+        ${active?linkTo('simulado','Continuar ENEM '+active.year,'btn btn-glass'):linkTo('enem','Fazer simulado ENEM','btn btn-glass')}</div>
+        <div class="hero-chips"><span>${icon('flame')}<b>${streak()}</b> ${streak()===1?'dia':'dias'} seguidos</span><span>${icon('spark')}Nível <b>${lv.level}</b></span><span>${icon('timer')}<b data-clock>${mmss(remaining())}</b> ${tm.end?'em andamento':'no timer'}</span></div></div>
+      <div class="hero-goal"><div class="goal-ring on-dark">${goalRing(150,g.p)}<div><b>${Math.round(g.p*100)}%</b><small>meta de hoje</small></div></div><span>${g.m} de ${g.g} min</span>${button('goalEdit','Ajustar','','btn btn-glass btn-sm','target')}</div>
+    </section>
     ${homeTabs('home')}
-    <div class="bento">
-      <section class="spotlight span-8 compact"><div class="desk-art" aria-hidden="true"></div><div class="spotlight-copy">
-        <span>${icon('exam')} Preparação ENEM</span><h2>${active?`ENEM ${active.year}<br><em>${active.day}º dia</em>`:'Pratique com<br><em>provas reais.</em>'}</h2>
-        <p>${active?`${markedCount(active)} de 90 questões marcadas.`:'Resolva os cadernos do Inep e descubra o que revisar depois.'}</p>
-        ${active?linkTo('simulado','Continuar simulado','btn hero-cta'):linkTo('enem','Escolher uma prova','btn hero-cta')}</div></section>
-      <section class="card span-4"><div class="goal-card"><div class="goal-ring">${goalRing(118,g.p)}<div><b>${Math.round(g.p*100)}%</b><small>da meta</small></div></div>
-        <div><h3>Meta de hoje</h3><p>${g.m} de ${g.g} min de foco</p>${button('goalEdit','Ajustar meta','','btn btn-sm','target')}</div></div>
-        <div class="focus-mini"><div><div class="t" data-clock>${mmss(remaining())}</div><small>${tm.end?MODES[tm.mode]+' em andamento':tm.left!=null?'Sessão pausada':MODES[tm.mode]+' · pronto'}</small></div>
-        ${tm.end?linkTo('timer','Acompanhar','btn'):button('heroStart',tm.left!=null?'Continuar':'Iniciar','','btn btn-grad','play')}</div></section>
-      <section class="card due-card span-4"><div class="card-head"><h2>Revisão do dia</h2>${icon('cards')}</div><div class="big">${st.due}</div><p>${st.due?'cartões vencidos pela repetição espaçada.':st.total?'Tudo revisado. Os próximos voltam nos próximos dias.':'Estude um baralho e os cartões voltam no momento certo.'}</p>
-        ${st.due?button('srsStart','Revisar agora','','btn btn-grad','play'):linkTo('cards','Abrir flashcards','btn')}</section>
-      <section class="card span-4"><div class="card-head"><h2>Contagem ENEM</h2>${icon('exam')}</div>${ed==null?`<p class="hint" style="margin-bottom:14px">Defina a data da sua prova para acompanhar a contagem regressiva.</p>${button('goalEdit','Definir data','','btn btn-sm','plan')}`:ed>=0?`<div class="countdown"><b>${ed}</b><span>${ed===1?'dia':'dias'} para a prova</span></div><p class="hint">${esc(new Date(state.prefs.examDate+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}))} · cerca de ${Math.max(0,Math.ceil(ed/7))} semanas</p>`:`<p class="hint" style="margin-bottom:14px">A data definida já passou.</p>${button('goalEdit','Atualizar data','','btn btn-sm','plan')}`}</section>
-      <section class="card span-4"><div class="card-head"><h2>Próximas tarefas</h2>${button('taskNew','','','btn btn-sm icon-btn','plus')}</div>
-        ${pending.length?pending.slice(0,2).map(taskRow).join(''):`<div class="agenda-empty">${icon('plan')}<div><b>Agenda livre</b><p>Adicione o próximo conteúdo.</p></div></div>`}${linkTo('plan',pending.length>2?'Ver todas ('+pending.length+')':'Abrir planejamento')}</section>
+    <div class="tiles">
+      ${tile('info','cards','Revisão do dia',`<div class="tile-num">${st.due}</div><p>${st.due?'cartões prontos para revisar':st.total?'tudo em dia por hoje':'comece um baralho para ativar'}</p>`,st.due?button('srsStart','Revisar agora','','btn btn-primary btn-sm','play'):linkTo('cards','Abrir flashcards'))}
+      ${tile('flame','exam','Prova ENEM',ed==null?`<div class="tile-num muted">–</div><p>defina a data da prova</p>`:ed>=0?`<div class="tile-num">${ed}</div><p>${ed===1?'dia':'dias'} · cerca de ${Math.ceil(ed/7)} semanas</p>`:`<div class="tile-num muted">–</div><p>a data já passou</p>`,button('goalEdit',ed==null?'Definir data':'Alterar data','','text-link'))}
+      ${tile('teal','target','Nível '+lv.level,`<div class="tile-num">${lv.xp}<small> XP</small></div><div class="progress"><i style="width:${lv.into/lv.next*100}%"></i></div><p>${lv.next-lv.into} XP para o nível ${lv.level+1}</p>`,linkTo('progresso','Ver progresso'))}
+      ${tile('ok','plan','Tarefas',pending.length?pending.slice(0,2).map(t=>`<div class="mini-task"><label class="check"><input type="checkbox" data-change="task" data-id="${t.id}" aria-label="Concluir: ${esc(t.name)}"><span class="box">${icon('check')}</span></label><span><b>${esc(t.name)}</b><small class="${t.day<today()?'late':''}">${fmtDay(t.day)}</small></span></div>`).join(''):`<div class="tile-num muted">0</div><p>agenda livre</p>`,button('taskNew','Nova tarefa','','text-link','plus')+(pending.length>2?linkTo('plan','+'+(pending.length-2)):''))}
     </div>`;
 }
 function vProgress(){
