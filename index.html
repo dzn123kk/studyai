@@ -915,6 +915,51 @@ html[data-theme=dark] .card{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18p
 @media (max-width:1180px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:780px){.hero-card{grid-template-columns:1fr;padding:26px 20px;border-radius:24px}.hero-goal{grid-template-columns:auto 1fr;justify-items:start;align-items:center;column-gap:16px}.hero-goal .goal-ring.on-dark{width:96px;height:96px;grid-row:span 2}.goal-ring.on-dark b{font-size:22px}.hero-actions .btn{flex:1}.hero-chips span:nth-child(3){display:none}.tiles{gap:12px}.tile{padding:16px}.tile-num{font-size:30px}}
 @media (max-width:420px){.tiles{grid-template-columns:1fr 1fr}.tile-head h2{font-size:13.5px!important}}
+/* ---------- Resolver por foto ---------- */
+.solver-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.solver-capture{position:sticky;top:84px}
+.sol-drop{display:grid;justify-items:center;text-align:center;gap:10px;padding:30px 18px;border:2px dashed color-mix(in srgb,var(--brand) 30%,var(--border));border-radius:20px;background:var(--grad-soft);transition:border-color .15s,background .15s}
+.sol-drop.over{border-color:var(--brand)}
+.sol-drop b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.sol-drop p{color:var(--text-2);font-size:13.5px;max-width:38ch}
+.sol-drop small{color:var(--muted);font-size:12px}
+.sol-drop label input,.sol-preview label input{display:none}
+.sol-cam{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--grad);color:#fff;box-shadow:0 16px 30px -14px #6a5cff}
+.sol-cam .i{width:30px;height:30px}
+.sol-preview{position:relative;border-radius:18px;overflow:hidden;background:#0d0e1d;max-height:360px;display:grid;place-items:center}
+.sol-preview img{max-width:100%;max-height:360px;display:block}
+.sol-preview-bar{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}
+.sol-preview-bar .btn-glass{background:rgba(10,10,30,.55);cursor:pointer}
+.sol-phase{margin-top:14px;display:grid;gap:8px;font-size:13px;font-weight:650;color:var(--brand-ink)}
+.sol-text{font-size:14.5px;line-height:1.6;min-height:150px}
+.sol-depth{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:2px 0 14px}
+.sol-depth>span{font-size:13px;font-weight:650;color:var(--text-2)}
+.solver-result{display:grid;gap:14px;scroll-margin-top:90px}
+.sol-answer{display:flex;gap:14px;align-items:flex-start;padding:20px 22px;border-radius:22px;color:#fff;background:radial-gradient(120% 160% at 0% 0%,#5b4cf0,#2a1f8f 60%,#151042);box-shadow:0 24px 50px -30px #3b2bb8}
+.sol-answer .qi{background:rgba(255,255,255,.16);color:#fff;width:42px;height:42px}
+.sol-answer small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.sol-answer b{display:block;font-size:clamp(19px,2.2vw,24px);font-weight:800;letter-spacing:-.02em;margin:4px 0 10px;line-height:1.3}
+.sol-answer .badge{background:rgba(255,255,255,.14);color:#fff}
+.sol-answer .badge .i{width:13px;height:13px}
+.sol-sec{padding:0;overflow:hidden}
+.sol-sec summary{display:flex;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;font-weight:750;font-size:15px;list-style:none}
+.sol-sec summary::-webkit-details-marker{display:none}
+.sol-sec summary .qi{width:34px;height:34px;border-radius:11px}
+.sol-sec summary .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
+.sol-sec[open] summary .chev{transform:rotate(90deg)}
+.sol-body,.bubble-like{padding:0 20px 18px 66px;line-height:1.7;font-size:14.5px;color:var(--text-2)}
+.bubble-like{padding:20px}
+.sol-body p,.bubble-like p{margin:0 0 8px}.sol-body ul,.sol-body ol{padding-left:20px;margin:0 0 8px}.sol-body li{margin:4px 0}
+.sol-body .mdh{font-weight:800;color:var(--text)}
+.sol-body strong{color:var(--text)}
+.sol-body code{background:var(--surface-3);padding:1px 6px;border-radius:6px}
+.sol-actions{display:flex;gap:10px;flex-wrap:wrap}
+.sol-wait{display:grid;justify-items:center;text-align:center;gap:8px;padding:40px 20px}
+.sol-how h2{margin-bottom:12px}
+.how-step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--border)}
+.how-step:first-of-type{border-top:0}
+.how-step b{display:block;font-size:14px}.how-step small{color:var(--muted);font-size:13px}
+@media (max-width:980px){.solver-grid{grid-template-columns:1fr}.solver-capture{position:static}.sol-body{padding-left:20px}}
 </style>
 </head>
 <body>
@@ -1010,7 +1055,8 @@ lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
 user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
 db:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
 palette:'M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 21zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01',
-chevron:'M9 6l6 6-6 6'
+chevron:'M9 6l6 6-6 6',
+camera:'M3 8h4l2-3h6l2 3h4v12H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'
 };
 const icon=(k,cls='i')=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>';
 function ring(size,sw,frac,timerRing){const r=(size-sw)/2,c=2*Math.PI*r,h=size/2;return '<svg viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><defs><linearGradient id="rg'+size+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b8cf"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b4cf0"/></linearGradient></defs><circle cx="'+h+'" cy="'+h+'" r="'+r+'" class="ring-track" fill="none" stroke-width="'+sw+'"/><circle cx="'+h+'" cy="'+h+'" r="'+r+'" class="ring-prog" fill="none" stroke="url(#rg'+size+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(2)+'" stroke-dashoffset="'+(c*(1-frac)).toFixed(2)+'" data-c="'+c.toFixed(2)+'"'+(timerRing?' data-timer':'')+' transform="rotate(-90 '+h+' '+h+')"/></svg>'}
@@ -1383,14 +1429,15 @@ function essayVersion(id){
 const KEY='studyai_v2';
 function read(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch{return f}}
 function defaults(){return{...studioDefaults(),v:2,tasks:[],notes:[],activeNote:null,chat:[],library:[],attempts:[],reviews:0,focusLog:{},sessionLog:{},legacyMinutes:0,days:[],
-  timer:{mode:'focus',left:null,end:0,cycles:0},deck:null,quiz:null,srs:{},
+  timer:{mode:'focus',left:null,end:0,cycles:0},deck:null,quiz:null,srs:{},solver:[],
   prefs:{name:'',theme:'auto',focus:25,short:5,long:15,sound:true,autoNext:false,lastSource:'',goal:60,examDate:'',ambient:'off',ambientVol:40}}}
 function validRow(r){return Array.isArray(r)&&r.length===5&&r.every(v=>typeof v==='string'&&v.trim())&&new Set(r.slice(1,4).map(x=>norm(x.trim()))).size===3}
 function validSession(s,cards){return s&&typeof s==='object'&&Array.isArray(s.items)&&s.items.length>0&&s.items.every(it=>it&&typeof it.q==='string'&&typeof it.a==='string'&&Array.isArray(it.choices))&&Number.isInteger(s.i)&&s.i>=0&&s.i<=s.items.length&&(cards?Array.isArray(s.retry):Array.isArray(s.answers))}
 function normalize(s){
   const d=defaults();if(!s||typeof s!=='object')return d;
   const o={...d,...s,prefs:{...d.prefs,...(s.prefs&&typeof s.prefs==='object'?s.prefs:{})},timer:{...d.timer,...(s.timer&&typeof s.timer==='object'?s.timer:{})}};
-  for(const k of['tasks','notes','chat','library','attempts','days'])if(!Array.isArray(o[k]))o[k]=[];
+  for(const k of['tasks','notes','chat','library','attempts','days','solver'])if(!Array.isArray(o[k]))o[k]=[];
+  o.solver=o.solver.filter(x=>x&&typeof x.q==='string'&&typeof x.a==='string').map(x=>({id:String(x.id||uid()),q:x.q.slice(0,4000),a:x.a.slice(0,12000),subject:String(x.subject||'').slice(0,80),at:+x.at||0})).slice(-20);
   for(const k of['focusLog','sessionLog'])if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={};
   o.tasks=o.tasks.filter(t=>t&&typeof t.name==='string'&&isISO(t.day)).map(t=>({id:String(t.id||uid()),name:t.name.slice(0,200),day:t.day,done:!!t.done,priority:PRIO[t.priority]?t.priority:'media',created:+t.created||Date.now()}));
   o.notes=o.notes.filter(n=>n&&typeof n==='object').map(n=>({id:String(n.id||uid()),title:String(n.title??''),body:String(n.body??''),updated:+n.updated||Date.now()}));
@@ -1497,6 +1544,7 @@ resultado:{label:'Resultado',parent:'enem'},
 redacao:{label:'Redação',icon:'pen',group:1,eyebrow:'Prática de escrita',title:'Oficina de redação',lead:'Escolha um tema, escreva e revise pelas cinco competências do ENEM.'},
 erros:{label:'Caderno de erros',icon:'review',group:1,eyebrow:'Revisão',title:'Caderno de erros',lead:'Refaça as questões que errou. Cada acerto vai para a lista de revisadas.'},
 adaptive:{label:'StudyAI Adaptive',icon:'review',group:2,eyebrow:'Aprendizado personalizado',title:'Seu professor adaptativo',lead:'Descubra o que revisar e evolua com treinos orientados por seus resultados.'},
+foto:{label:'Resolver por foto',icon:'camera',group:2,eyebrow:'Tire foto e aprenda',title:'Resolver por foto',lead:'Fotografe uma questão: a IA mostra a resposta, explica o porquê e ensina a matéria.'},
 chat:{label:'Mentor',icon:'spark',group:2,eyebrow:'Mentor',title:'Mentor de estudos',lead:'Escolha uma explicação, um exercício ou um plano para o tempo que você tem.'},
 cards:{label:'Flashcards',icon:'cards',group:2,eyebrow:'Revisão ativa',title:'Flashcards',lead:'Responda de memória antes de virar o cartão. Marque o que precisa rever.'},
 quiz:{label:'Quiz',icon:'quiz',group:2,eyebrow:'Prática',title:'Quiz de prática',lead:'Teste o que aprendeu e refaça as questões que errou.'},
@@ -1521,7 +1569,7 @@ function renderChrome(){
   $('#sideNote').innerHTML='<div class="side-level"><div class="row"><b>Nível '+lv.level+'</b><span>'+lv.xp+' XP</span></div><div class="progress"><i style="width:'+(lv.into/lv.next*100)+'%"></i></div><div class="row"><span>'+icon('lock')+' Dados neste navegador</span></div></div>';
   $('#crumb').textContent=PAGES[page].label;
   const active=PAGES[page].parent||page;
-  $('#mobileTabs').innerHTML=['home','enem','redacao','chat'].map((id,i)=>`<a href="#/${id}"${id===active?' class="on" aria-current="page"':''}>${icon(PAGES[id].icon)}${['Início','ENEM','Redação','Mentor'][i]}</a>`).join('')+button('menu','Mais','1','','menu');
+  $('#mobileTabs').innerHTML=['home','foto','enem','chat'].map((id,i)=>`<a href="#/${id}"${id===active?' class="on" aria-current="page"':''}>${icon(PAGES[id].icon)}${['Início','Foto','ENEM','Mentor'][i]}</a>`).join('')+button('menu','Mais','1','','menu');
   const t=state.timer;
   if(!$('.cmd-btn'))$('.crumb').insertAdjacentHTML('afterend','<button class="cmd-btn" type="button" data-act="cmdk" aria-label="Buscar (Ctrl+K)">'+icon('search')+'<span class="lbl">Buscar ou ir para…</span><span class="kbd">Ctrl K</span></button>');
   const sk=streak();
@@ -1533,7 +1581,7 @@ function renderChrome(){
 function head(eyebrow,title,lead,actions=''){return '<div class="page-head fade"><div><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1>'+(lead?'<p class="lead">'+lead+'</p>':'')+'</div>'+(actions?'<div class="head-actions">'+actions+'</div>':'')+'</div>'}
 function pageHead(actions){const p=PAGES[page];return head(esc(p.eyebrow),esc(p.title),esc(p.lead),actions)}
 const view=$('#view');
-function render(){document.body.classList.toggle('mentor-focus',page==='chat');renderChrome();({home:vHome,progresso:vProgress,ferramentas:vTools,campus:vCampus,enem:vEnem,simulado:vExam,resultado:vResult,redacao:vEssay,erros:vErrors,plan:vPlan,timer:vTimer,chat:vChat,adaptive:vAdaptive,cards:()=>vPractice('cards'),quiz:()=>vPractice('quiz'),notes:vNotes,settings:vSettings})[page]();tick()}
+function render(){document.body.classList.toggle('mentor-focus',page==='chat');renderChrome();({home:vHome,foto:vSolver,progresso:vProgress,ferramentas:vTools,campus:vCampus,enem:vEnem,simulado:vExam,resultado:vResult,redacao:vEssay,erros:vErrors,plan:vPlan,timer:vTimer,chat:vChat,adaptive:vAdaptive,cards:()=>vPractice('cards'),quiz:()=>vPractice('quiz'),notes:vNotes,settings:vSettings})[page]();tick()}
 
 /* =========================================================
    Visão geral
@@ -2406,6 +2454,88 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 
 /* Inicialização */
 /* =========================================================
+   Resolver por foto — câmera/imagem → OCR → IA explica
+   ========================================================= */
+const solver={img:'',canvas:null,text:'',busy:false,phase:'',pct:0,result:null,tab:'resolver',rot:0,file:null,depth:'detalhada',ctl:null};
+const SOLVER_SECTIONS=[['Resposta','check','ok'],['Matéria','book','info'],['Passo a passo','plan',''],['Por que essa é a resposta','info','teal'],['Entendendo a matéria','spark',''],['Alternativas erradas','x','flame'],['Dica para a prova','target','ok']];
+function solverHistory(){if(!Array.isArray(state.solver))state.solver=[];state.solver=state.solver.filter(x=>x&&typeof x.q==='string'&&typeof x.a==='string').slice(-20);return state.solver}
+async function solverPrep(file,rot){
+  const bmp=await createImageBitmap(file),side=Math.max(bmp.width,bmp.height),scale=Math.min(1,2200/side);
+  const w=Math.round(bmp.width*scale),h=Math.round(bmp.height*scale),turn=rot%180!==0,c=document.createElement('canvas');
+  c.width=turn?h:w;c.height=turn?w:h;const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.35) brightness(1.05)';
+  x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/180);x.drawImage(bmp,-w/2,-h/2,w,h);bmp.close?.();return c}
+async function solverLoad(file){
+  if(!file)return;if(!file.type.startsWith('image/'))return toast('Escolha uma imagem (foto da questão).','error');if(file.size>15*1024*1024)return toast('Imagem acima de 15 MB.','error');
+  solver.file=file;solver.rot=0;solver.result=null;await solverRead()}
+async function solverRead(){
+  if(!solver.file||solver.busy)return;solver.busy=true;solver.phase='Preparando a imagem…';solver.pct=0;vSolver();let worker=null;
+  try{
+    solver.canvas=await solverPrep(solver.file,solver.rot);solver.img=solver.canvas.toDataURL('image/jpeg',.82);
+    solver.phase='Carregando leitor de texto…';vSolver();
+    const lib=await campusOCR();
+    worker=await lib.createWorker('por+eng',1,{logger:m=>{if(m.status==='recognizing text'){solver.pct=Math.round(m.progress*100);solver.phase='Lendo a questão… '+solver.pct+'%';const el=$('#solverPhase');if(el)el.textContent=solver.phase;const bar=$('#solverBar');if(bar)bar.style.width=solver.pct+'%'}}});
+    solver.phase='Lendo a questão…';vSolver();
+    const r=await worker.recognize(solver.canvas);solver.text=r.data.text.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+    if(!solver.text)toast('Não consegui ler texto. Tente outra foto, mais perto e com boa luz, ou digite a questão.','error');
+    else toast('Texto lido. Confira e corrija antes de resolver.','ok');
+  }catch(e){toast('Falha ao ler a foto: '+e.message+'. Você pode digitar a questão.','error')}
+  finally{try{if(worker)await worker.terminate()}catch{}solver.busy=false;solver.phase='';if(page==='foto')vSolver()}}
+function solverPrompt(){const depth={direta:'Seja direto e objetivo, mas sem pular passos importantes.',detalhada:'Explique com clareza e detalhes, como um bom professor de cursinho.',zero:'Explique como para alguém que nunca estudou o assunto: comece do básico, defina cada termo e use analogias simples.'}[solver.depth];
+  return 'Você é um professor brasileiro que resolve questões de prova (ENEM, vestibular e escola). O texto da questão veio de uma foto lida por OCR e pode ter erros de leitura: interprete o sentido, corrija mentalmente e avise se algo essencial estiver ilegível. '+depth+' Confira contas, unidades e sinais antes de responder. Responda em português do Brasil, em Markdown, com exatamente estas seções, nesta ordem, cada uma começando com "## ":\n## Resposta\n(uma linha com a resposta final; em múltipla escolha, a letra e o conteúdo, ex.: "C) 12 m/s")\n## Matéria\n(uma linha: disciplina · conteúdo, ex.: "Física · Cinemática")\n## Passo a passo\n(resolução numerada mostrando as contas)\n## Por que essa é a resposta\n(justificativa do raciocínio)\n## Entendendo a matéria\n(explique o conceito por trás da questão, com um exemplo simples)\n## Alternativas erradas\n(por que cada alternativa incorreta está errada; se não houver alternativas, escreva "Questão sem alternativas.")\n## Dica para a prova\n(1 ou 2 dicas práticas)'}
+function solverParse(raw){const parts={};let cur=null;for(const line of String(raw).split('\n')){const h=line.match(/^\s*(?:#{1,4}\s*|\*\*)(.+?)(?:\*\*)?\s*:?\s*$/);const name=h&&SOLVER_SECTIONS.find(([n])=>norm(h[1]).startsWith(norm(n).slice(0,12)));if(name){cur=name[0];parts[cur]='';continue}if(cur)parts[cur]+=line+'\n';else{parts._pre=(parts._pre||'')+line+'\n'}}
+  for(const k in parts)parts[k]=parts[k].trim();if(!Object.keys(parts).some(k=>k!=='_pre'))return {Resposta:'',_raw:String(raw).trim()};return parts}
+async function solverSolve(){
+  const ta=$('#solverText');if(ta)solver.text=ta.value;const q=solver.text.trim();
+  if(q.length<8){toast('Escreva ou fotografe a questão primeiro.','info');$('#solverText')?.focus();return}
+  if(!aiReady()){toast('Entre na sua conta StudyAI para usar a IA.','info');accountDialog();return}
+  solver.busy=true;solver.phase='Resolvendo e preparando a explicação…';solver.result=null;solver.ctl=new AbortController();vSolver();
+  try{const raw=await api([{role:'system',content:solverPrompt()},{role:'user',content:'Questão:\n'+q.slice(0,9000)}],.2,null,solver.ctl.signal);
+    const parts=solverParse(raw);solver.result={q,raw,parts,at:Date.now()};
+    solverHistory().push({id:uid(),q:q.slice(0,4000),a:raw.slice(0,12000),subject:(parts['Matéria']||'').split('\n')[0].slice(0,80),at:Date.now()});state.solver=state.solver.slice(-20);
+    markActive();save();toast('Questão resolvida.','ok')}
+  catch(e){if(e.name!=='AbortError'&&!/interrompida/.test(e.message))toast('Não foi possível resolver: '+e.message,'error')}
+  finally{solver.busy=false;solver.phase='';solver.ctl=null;if(page==='foto'){vSolver();$('#solverResult')?.scrollIntoView({behavior:'smooth',block:'start'})}}}
+function solverResultHtml(r){
+  if(r.parts._raw)return '<section class="card sol-sec fade"><div class="bubble-like">'+md(r.parts._raw)+'</div></section>';
+  const ans=r.parts['Resposta']||'',subj=r.parts['Matéria']||'';
+  return '<section class="sol-answer fade"><span class="qi ok">'+icon('check')+'</span><div><small>Resposta</small><b>'+inline(ans.split('\n')[0]||'Veja a explicação')+'</b>'+(subj?'<span class="badge badge-brand">'+icon('book')+esc(subj.split('\n')[0])+'</span>':'')+'</div></section>'
+    +SOLVER_SECTIONS.slice(2).filter(([n])=>r.parts[n]&&!/^quest[aã]o sem alternativas/i.test(r.parts[n])).map(([n,ic,c],i)=>'<details class="card sol-sec fade"'+(i<3?' open':'')+'><summary><span class="qi '+c+'">'+icon(ic)+'</span>'+esc(n)+icon('chevron','i chev')+'</summary><div class="sol-body">'+md(r.parts[n])+'</div></details>').join('')
+    +'<div class="sol-actions">'+button('solverNote','Salvar nas anotações','','btn','notes')+button('solverMentor','Tirar dúvida no Mentor','','btn','chat')+button('solverNew','Nova questão','','btn btn-primary','plus')+'</div>'}
+function vSolver(){
+  if(page!=='foto')return;const hist=solverHistory();
+  const tabs='<div class="seg subtabs-seg" role="tablist" style="margin-bottom:18px">'+[['resolver','Resolver'],['historico','Histórico'+(hist.length?' ('+hist.length+')':'')]].map(([k,l])=>'<button type="button" role="tab" aria-selected="'+(solver.tab===k)+'" class="'+(solver.tab===k?'on':'')+'" data-act="solverTab" data-arg="'+k+'">'+l+'</button>').join('')+'</div>';
+  if(solver.tab==='historico'){view.innerHTML=pageHead()+tabs+(hist.length?'<div class="card fade">'+hist.slice().reverse().map(h=>'<button class="history-row" type="button" data-act="solverOpen" data-arg="'+esc(h.id)+'"><span><b>'+esc(h.q.replace(/\s+/g,' ').slice(0,90))+'</b><small>'+esc(h.subject||'Questão')+' · '+fmtWhen(h.at)+'</small></span>'+icon('chevron')+'</button>').join('')+'</div>':'<div class="card fade"><div class="empty"><span class="ico">'+icon('exam')+'</span><b>Nenhuma questão resolvida ainda</b><span>As questões que você resolver por foto aparecem aqui.</span></div></div>');return}
+  const ready=aiReady(),busy=solver.busy;
+  view.innerHTML=pageHead()+tabs+'<div class="solver-grid">'
+  +'<section class="card solver-capture fade">'
+    +(solver.img?'<div class="sol-preview"><img src="'+solver.img+'" alt="Foto da questão"><div class="sol-preview-bar">'+button('solverRotate','Girar','','btn btn-sm btn-glass','reset')+'<label class="btn btn-sm btn-glass">'+icon('upload')+'Trocar<input type="file" accept="image/*" hidden data-change="solverFile"'+(busy?' disabled':'')+'></label></div></div>'
+      :'<div class="sol-drop" id="solverDrop"><span class="sol-cam">'+icon('camera')+'</span><b>Fotografe a questão</b><p>Enquadre só a questão, com boa luz e o texto reto. Funciona com enunciado e alternativas.</p><div class="row-wrap" style="justify-content:center"><label class="btn btn-grad btn-lg">'+icon('camera')+'Tirar foto<input type="file" accept="image/*" capture="environment" hidden data-change="solverFile"></label><label class="btn btn-lg">'+icon('upload')+'Escolher imagem<input type="file" accept="image/*" hidden data-change="solverFile"></label></div><small class="hide-sm">ou arraste uma imagem para cá · cole com Ctrl+V</small></div>')
+    +(busy?'<div class="sol-phase"><span id="solverPhase">'+esc(solver.phase)+'</span><div class="progress"><i id="solverBar" style="width:'+(solver.pct||8)+'%"></i></div></div>':'')
+    +'<label class="field" style="margin-top:16px"><span>Texto da questão <small class="hint">(confira e corrija o que a leitura errou)</small></span><textarea class="input sol-text" id="solverText" rows="7" maxlength="9000" placeholder="O texto lido da foto aparece aqui. Você também pode digitar ou colar a questão.">'+esc(solver.text)+'</textarea></label>'
+    +'<div class="sol-depth"><span>Explicação</span><div class="seg" role="radiogroup">'+[['direta','Direta'],['detalhada','Detalhada'],['zero','Do zero']].map(([k,l])=>'<button type="button" role="radio" aria-checked="'+(solver.depth===k)+'" class="'+(solver.depth===k?'on':'')+'" data-act="solverDepth" data-arg="'+k+'">'+l+'</button>').join('')+'</div></div>'
+    +(busy&&solver.ctl?button('solverStop','Parar','','btn btn-lg w-full','x'):'<button class="btn btn-grad btn-lg w-full" type="button" data-act="solverSolve"'+(busy?' disabled':'')+'>'+icon('spark')+' Resolver e explicar</button>')
+    +(ready?'':'<p class="hint" style="margin-top:10px;text-align:center">Para resolver com IA, '+button('studyAccount','entre na sua conta StudyAI','','text-link')+'.</p>')
+  +'</section>'
+  +'<div class="solver-result" id="solverResult">'+(solver.result?solverResultHtml(solver.result):busy&&solver.ctl?'<section class="card sol-wait fade"><div class="typing"><i></i><i></i><i></i></div><b>Resolvendo a questão…</b><p class="hint">Conferindo as contas e preparando a explicação da matéria.</p></section>'
+    :'<section class="card sol-how fade"><h2>Como funciona</h2>'+[['camera','Fotografe','Tire foto da questão ou envie uma imagem.'],['edit','Confira o texto','A leitura é feita no seu aparelho; corrija o que sair errado.'],['spark','Resolva','A IA mostra a resposta, o passo a passo e o porquê.'],['book','Entenda a matéria','Explicação do conceito e das alternativas erradas.']].map(([i,t,d],n)=>'<div class="how-step"><span class="qi">'+icon(i)+'</span><div><b>'+(n+1)+'. '+t+'</b><small>'+d+'</small></div></div>').join('')+'</section>')+'</div>'
+  +'</div>';
+  const drop=$('#solverDrop');if(drop){drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');solverLoad(e.dataTransfer.files[0])}}
+}
+document.addEventListener('paste',e=>{if(page!=='foto'||solver.busy)return;const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();solverLoad(f)}});
+Object.assign(C,{solverFile:el=>{const f=el.files[0];el.value='';solverLoad(f)}});
+Object.assign(A,{
+  solverTab:k=>{solver.tab=k;vSolver()},
+  solverDepth:k=>{const ta=$('#solverText');if(ta)solver.text=ta.value;solver.depth=k;vSolver()},
+  solverRotate:()=>{const ta=$('#solverText');if(ta)solver.text=ta.value;solver.rot=(solver.rot+90)%360;solverRead()},
+  solverSolve:()=>solverSolve(),
+  solverStop:()=>solver.ctl?.abort(),
+  solverNew:()=>{Object.assign(solver,{img:'',canvas:null,text:'',result:null,file:null,rot:0});vSolver();window.scrollTo(0,0)},
+  solverOpen:id=>{const h=solverHistory().find(x=>x.id===id);if(!h)return;Object.assign(solver,{tab:'resolver',img:'',file:null,text:h.q,result:{q:h.q,raw:h.a,parts:solverParse(h.a),at:h.at}});vSolver()},
+  solverNote:()=>{const r=solver.result;if(!r)return;const subj=(r.parts['Matéria']||'Questão').split('\n')[0];const n={id:uid(),title:('Questão · '+subj).slice(0,120),body:'## Questão\n'+r.q+'\n\n'+r.raw,updated:Date.now()};state.notes.push(n);state.activeNote=n.id;save();toast('Salvo em Anotações.','ok')},
+  solverMentor:()=>{const r=solver.result;if(!r)return;state.chat.push({role:'user',content:'Resolva e explique esta questão:\n'+r.q.slice(0,3000),source:'',refs:[],refsVisible:false,at:Date.now()},{role:'ai',content:r.raw,source:'',refs:[],refsVisible:false,at:Date.now()});state.chat=state.chat.slice(-200);save();go('chat');toast('Continue perguntando sobre a questão no Mentor.','ok')}
+});
+
+/* =========================================================
    StudyAI 4.0 — painel, metas, repetição espaçada, paleta de
    comandos, som ambiente e atalhos.
    ========================================================= */
@@ -2440,7 +2570,7 @@ function vHome(){
   view.innerHTML=`<section class="hero-card fade"><div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-main"><div class="hero-date">${icon('plan')}${esc(date.charAt(0).toUpperCase()+date.slice(1))}</div><h1>${hello}${name?', '+esc(name):''}!</h1><p>${msg}</p>
         <div class="hero-actions">${tm.end?linkTo('timer','Acompanhar foco','btn btn-white'):button('heroStart',tm.left!=null?'Continuar foco':'Começar a estudar','','btn btn-white','play')}
-        ${active?linkTo('simulado','Continuar ENEM '+active.year,'btn btn-glass'):linkTo('enem','Fazer simulado ENEM','btn btn-glass')}</div>
+        ${linkTo('foto','Resolver por foto','btn btn-glass')}</div>
         <div class="hero-chips"><span>${icon('flame')}<b>${streak()}</b> ${streak()===1?'dia':'dias'} seguidos</span><span>${icon('spark')}Nível <b>${lv.level}</b></span><span>${icon('timer')}<b data-clock>${mmss(remaining())}</b> ${tm.end?'em andamento':'no timer'}</span></div></div>
       <div class="hero-goal"><div class="goal-ring on-dark">${goalRing(150,g.p)}<div><b>${Math.round(g.p*100)}%</b><small>meta de hoje</small></div></div><span>${g.m} de ${g.g} min</span>${button('goalEdit','Ajustar','','btn btn-glass btn-sm','target')}</div>
     </section>
@@ -2468,7 +2598,7 @@ function vProgress(){
 }
 function vTools(){
   const misses=state.mistakes.filter(x=>!x.done).length,st=srsStats();
-  const groups=[['Estudar com IA',[['chat','spark','','Mentor IA','Tire dúvidas e resolva exercícios.'],['adaptive','target','teal','Adaptive','Treino guiado pelos seus erros.'],['campus','book','teal','Campus','Estúdio IA, laboratório e gráficos.']]],
+  const groups=[['Estudar com IA',[['foto','camera','flame','Resolver por foto','Fotografe a questão e entenda a resolução.'],['chat','spark','','Mentor IA','Tire dúvidas e resolva exercícios.'],['adaptive','target','teal','Adaptive','Treino guiado pelos seus erros.'],['campus','book','teal','Campus','Estúdio IA, laboratório e gráficos.']]],
     ['Preparação ENEM',[['enem','exam','info','Simulados ENEM','Provas anteriores do Inep.'],['redacao','pen','ok','Redação','Escreva e revise pelas 5 competências.'],['erros','review','flame','Caderno de erros',misses?misses+(misses===1?' questão pendente':' questões pendentes'):'Refaça o que errou.']]],
     ['Praticar e organizar',[['cards','cards','info','Flashcards',st.due?st.due+' para revisar hoje':'Repetição espaçada.'],['quiz','quiz','','Quiz','Teste rápido de qualquer tema.'],['notes','notes','ok','Anotações','Resumos com pré-visualização.'],['plan','plan','','Planejamento','Tarefas por dia e prioridade.'],['timer','timer','flame','Pomodoro','Foco com meta e som ambiente.']]]];
   view.innerHTML=pageHead('<button class="btn" type="button" data-act="cmdk">'+icon('search')+' Buscar</button>')+homeTabs('ferramentas')+groups.map(([title,items])=>`<section class="tool-group fade"><h2>${title}</h2><div class="quick-grid">${items.map(([id,i,c,l,d])=>`<a class="quick" href="#/${id}"><span class="qi ${c}">${icon(i)}</span><span><b>${l}</b><small>${esc(d)}</small></span></a>`).join('')}</div></section>`).join('');

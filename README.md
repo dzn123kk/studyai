@@ -13,3 +13,4 @@ Abra `index.html` no navegador. Os dados ficam salvos no armazenamento local do 
 - Pomodoro com meta diária e som ambiente gerado no navegador (ruído branco, marrom e chuva).
 - Planejamento com adição rápida (termine com "amanhã" para agendar) e botão para iniciar foco em uma tarefa.
 - Anotações com pré-visualização em Markdown.
+- Resolver por foto: tire foto da questão, o texto é lido no aparelho (OCR), e a IA mostra resposta, passo a passo, o porquê, a matéria, as alternativas erradas e uma dica; com histórico, salvar nas anotações e continuar no Mentor.
