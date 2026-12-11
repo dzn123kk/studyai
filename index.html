@@ -837,6 +837,23 @@ dialog.cmdk{width:min(620px,94vw);margin-top:12vh;padding:0;overflow:hidden}
   .hero-stat{flex:1;min-width:0}
   dialog.cmdk{margin-top:8vh}
 }
+
+/* ---------- Subpáginas e abas ---------- */
+.subtabs{display:flex;gap:6px;margin:0 0 20px;padding:5px;border-radius:14px;background:var(--surface-3);width:max-content;max-width:100%;overflow-x:auto}
+.subtabs a{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;font-weight:700;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.subtabs a .i{width:16px;height:16px}
+.subtabs a:hover{color:var(--text)}
+.subtabs a.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm),0 0 0 1px var(--border)}
+.spotlight.compact{min-height:260px!important}
+.mini-stats{grid-template-columns:1fr 1fr}
+.bento .recent{margin:0}
+.tool-group{margin-bottom:24px}.tool-group h2{margin-bottom:12px}
+.seg-full{display:flex;width:100%}.seg-full button{flex:1}
+.side-tabs>[data-pane]{display:none}
+.side-tabs[data-tab=hoje]>[data-pane=hoje],.side-tabs[data-tab=ajustes]>[data-pane=ajustes],.side-tabs[data-tab=som]>[data-pane=som],
+.side-tabs[data-tab=geral]>[data-pane=geral],.side-tabs[data-tab=ia]>[data-pane=ia],.side-tabs[data-tab=dados]>[data-pane=dados]{display:block}
+.side-tabs>[data-pane=hoje]>.card{margin:0}
+@media (max-width:780px){.home-hero .hero-stats{display:none}.subtabs{width:100%}.subtabs a{flex:1;justify-content:center;padding:0 8px}.subtabs-seg{display:flex;width:100%;overflow-x:auto;flex-wrap:nowrap}.subtabs-seg button{flex:1;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -1409,6 +1426,8 @@ function setMenu(open){
 const PAGES={
 home:{label:'Início',icon:'home',group:0},
  campus:{label:'Campus StudyAI',icon:'spark',group:0,eyebrow:'Seu espaço de aprendizagem',title:'Campus StudyAI',lead:'Novas ferramentas de estudo, criação, produtividade e evolução.'},
+progresso:{label:'Progresso',icon:'target',group:0,eyebrow:'Sua evolução',title:'Progresso',lead:'Nível, constância e desempenho ao longo do tempo.'},
+ferramentas:{label:'Ferramentas',icon:'book',eyebrow:'Tudo em um lugar',title:'Ferramentas de estudo',lead:'Escolha por onde começar.'},
 plan:{label:'Planejamento',icon:'plan',group:0,eyebrow:'Organização',title:'Plano de estudos',lead:'Distribua os conteúdos pela semana e acompanhe suas entregas.'},
 timer:{label:'Pomodoro',icon:'timer',group:0,eyebrow:'Foco',title:'Sessão de foco',lead:'Alterne blocos de concentração com pausas para render mais e cansar menos.'},
 enem:{label:'ENEM',icon:'exam',group:1,eyebrow:'Provas anteriores',title:'Simulados ENEM',lead:'Abra o caderno, marque suas respostas e confira os acertos por área.'},
@@ -1427,7 +1446,7 @@ function go(id){if(location.hash==='#/'+id)route();else location.hash='/'+id}
 function route(){const id=location.hash.replace(/^#\/?/,'');page=Object.hasOwn(PAGES,id)?id:'home';setMenu(false);closeDialog();render();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
-function navItem(id){const p=PAGES[id],active=PAGES[page].parent||page;let extra='';
+function navItem(id){const p=PAGES[id],active=page==='ferramentas'?'home':PAGES[page].parent||page;let extra='';
   if(id==='plan'){const n=state.tasks.filter(t=>!t.done).length;if(n)extra='<span class="nav-badge">'+n+'</span>'}
   if(id==='timer'&&state.timer.end)extra='<span class="nav-dot" title="Timer rodando"></span>';
   if(id==='cards'){const n=srsDue().length;if(n)extra='<span class="nav-badge hot" title="Cartões para revisar hoje">'+n+'</span>'}
@@ -1453,7 +1472,7 @@ function renderChrome(){
 function head(eyebrow,title,lead,actions=''){return '<div class="page-head fade"><div><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1>'+(lead?'<p class="lead">'+lead+'</p>':'')+'</div>'+(actions?'<div class="head-actions">'+actions+'</div>':'')+'</div>'}
 function pageHead(actions){const p=PAGES[page];return head(esc(p.eyebrow),esc(p.title),esc(p.lead),actions)}
 const view=$('#view');
-function render(){document.body.classList.toggle('mentor-focus',page==='chat');renderChrome();({home:vHome,campus:vCampus,enem:vEnem,simulado:vExam,resultado:vResult,redacao:vEssay,erros:vErrors,plan:vPlan,timer:vTimer,chat:vChat,adaptive:vAdaptive,cards:()=>vPractice('cards'),quiz:()=>vPractice('quiz'),notes:vNotes,settings:vSettings})[page]();tick()}
+function render(){document.body.classList.toggle('mentor-focus',page==='chat');renderChrome();({home:vHome,progresso:vProgress,ferramentas:vTools,campus:vCampus,enem:vEnem,simulado:vExam,resultado:vResult,redacao:vEssay,erros:vErrors,plan:vPlan,timer:vTimer,chat:vChat,adaptive:vAdaptive,cards:()=>vPractice('cards'),quiz:()=>vPractice('quiz'),notes:vNotes,settings:vSettings})[page]();tick()}
 
 /* =========================================================
    Visão geral
@@ -1579,13 +1598,13 @@ function vTimer(){
   +'<button class="btn round" type="button" data-act="timerSkip" aria-label="Pular para o próximo intervalo" title="Pular">'+icon('skip')+'</button></div>'
   +'<div class="cycles">'+[0,1,2,3].map(i=>'<i class="'+(i<filled?'on':'')+'"></i>').join('')+'<span>&nbsp;'+filled+' de 4 até a pausa longa</span></div>'
   +'<div class="keys"><span><span class="kbd">Espaço</span> iniciar / pausar</span><span>Próximo: '+MODES[nextMode()]+'</span></div></div>'
-  +'<div class="stack">'+goalCardTimer()+'<div class="card fade"><div class="card-title" style="margin-bottom:12px">Hoje</div><div class="mini-stats"><div><strong>'+(state.sessionLog[d]||0)+'</strong><small>sessões de foco</small></div><div><strong>'+fmtMin(state.focusLog[d]||0)+'</strong><small>minutos focados</small></div></div></div>'
-  +'<div class="card fade"><div class="card-title" style="margin-bottom:12px">Ajustes</div><div class="num-row">'+Object.entries(MODES).map(([k,l])=>'<label>'+l+' (min)<input class="input" type="number" min="1" max="180" value="'+state.prefs[k]+'" data-change="dur" data-arg="'+k+'"></label>').join('')+'</div>'
+  +'<div class="stack side-tabs" data-tab="'+timerTab+'"><div class="seg seg-full" role="tablist">'+[['hoje','Hoje'],['ajustes','Ajustes'],['som','Som']].map(([k,l])=>'<button type="button" role="tab" aria-selected="'+(timerTab===k)+'" class="'+(timerTab===k?'on':'')+'" data-act="timerTab" data-arg="'+k+'">'+l+'</button>').join('')+'</div><div data-pane="hoje">'+goalCardTimer()+'</div><div class="card fade" data-pane="hoje"><div class="card-title" style="margin-bottom:12px">Hoje</div><div class="mini-stats"><div><strong>'+(state.sessionLog[d]||0)+'</strong><small>sessões de foco</small></div><div><strong>'+fmtMin(state.focusLog[d]||0)+'</strong><small>minutos focados</small></div></div></div>'
+  +'<div class="card fade" data-pane="ajustes"><div class="card-title" style="margin-bottom:12px">Ajustes</div><div class="num-row">'+Object.entries(MODES).map(([k,l])=>'<label>'+l+' (min)<input class="input" type="number" min="1" max="180" value="'+state.prefs[k]+'" data-change="dur" data-arg="'+k+'"></label>').join('')+'</div>'
   +'<div style="margin-top:10px"><label class="switch"><span>Som ao terminar<small>Toca um aviso curto</small></span><input type="checkbox" data-change="pref" data-arg="sound"'+(state.prefs.sound?' checked':'')+'></label>'
   +'<label class="switch"><span>Iniciar próximo automaticamente<small>Encadeia foco e pausas</small></span><input type="checkbox" data-change="pref" data-arg="autoNext"'+(state.prefs.autoNext?' checked':'')+'></label></div>'
-  +('Notification'in window?(Notification.permission==='granted'?'<p class="hint" style="margin-top:8px">'+icon('bell')+' Notificações do navegador ativas.</p>':Notification.permission!=='denied'?'<button class="btn btn-sm w-full" type="button" data-act="notifPerm" style="margin-top:10px">'+icon('bell')+' Ativar notificações</button>':''):'')+'</div>'+ambientCard()+'</div></div>'}
+  +('Notification'in window?(Notification.permission==='granted'?'<p class="hint" style="margin-top:8px">'+icon('bell')+' Notificações do navegador ativas.</p>':Notification.permission!=='denied'?'<button class="btn btn-sm w-full" type="button" data-act="notifPerm" style="margin-top:10px">'+icon('bell')+' Ativar notificações</button>':''):'')+'</div>'+'<div data-pane="som">'+ambientCard()+'</div></div></div>'}
 
-let baseTitle=document.title;
+let baseTitle=document.title,timerTab='hoje',settingsTab='geral';
 function tick(){
   const t=state.timer;
   if(t.end&&Date.now()>=t.end){complete();return}
@@ -1843,7 +1862,8 @@ function touchNote(n){n.updated=Date.now();save();$('#noteMeta').innerHTML=noteM
 /* =========================================================
    Configurações
    ========================================================= */
-function vSettings(){
+function vSettings(){vSettingsBase();const map=['geral','geral','geral','ia','ia','ia','dados'];const grid=$('.settings-grid');if(!grid)return;[...grid.children].forEach((c,i)=>{c.dataset.pane=map[i]||'geral'});grid.classList.add('side-tabs');grid.dataset.tab=settingsTab;grid.insertAdjacentHTML('beforebegin','<div class="seg subtabs-seg fade" role="tablist" style="margin-bottom:18px">'+[['geral','Perfil e metas'],['ia','Inteligência artificial'],['dados','Seus dados']].map(([k,l])=>'<button type="button" role="tab" aria-selected="'+(settingsTab===k)+'" class="'+(settingsTab===k?'on':'')+'" data-act="settingsTab" data-arg="'+k+'">'+l+'</button>').join('')+'</div>')}
+function vSettingsBase(){
   const preset=Object.keys(PRESETS).find(k=>PRESETS[k][0]===config.url)||'Personalizado';
   let size=0;try{size=new Blob([localStorage.getItem(KEY)||'']).size}catch{}
   view.innerHTML=pageHead()+'<div class="settings-grid">'
@@ -2348,26 +2368,17 @@ function heatmap(weeks=18){const t=today(),start=shiftDay(t,-(weeks*7-1)),from=s
   return '<div class="heat" role="img" aria-label="Atividade das últimas '+weeks+' semanas">'+days.map(d=>{const m=Number(state.focusLog[d])||0,l=m>=90?4:m>=50?3:m>=20?2:(m>0||active.has(d))?1:0;return '<i data-l="'+l+'"'+(d===t?' class="today"':'')+' title="'+esc(fmtDay(d))+' · '+m+' min"></i>'}).join('')+'</div>'
   +'<div class="heat-legend">menos'+[0,1,2,3,4].map(l=>'<i class="heat-x" style="background:'+['var(--surface-3)','color-mix(in srgb,var(--brand) 28%,var(--surface-3))','color-mix(in srgb,var(--brand) 52%,var(--surface-3))','color-mix(in srgb,var(--brand) 78%,var(--surface-3))','var(--brand)'][l]+'"></i>').join('')+'mais</div>'}
 
+function homeTabs(cur){return '<nav class="subtabs fade" aria-label="Seções do painel">'+[['home','Hoje','home'],['progresso','Progresso','target'],['ferramentas','Ferramentas','book']].map(([id,l,i])=>'<a href="#/'+id+'" class="'+(cur===id?'on':'')+'"'+(cur===id?' aria-current="page"':'')+'>'+icon(i)+l+'</a>').join('')+'</nav>'}
 function vHome(){
-  const name=state.prefs.name.trim(),t=today(),tm=state.timer,g=goalToday(),lv=levelInfo(),st=srsStats(),ed=examDays();
+  const name=state.prefs.name.trim(),tm=state.timer,g=goalToday(),st=srsStats(),ed=examDays();
   const pending=state.tasks.filter(x=>!x.done).sort((a,b)=>a.day.localeCompare(b.day)||prioRank(a)-prioRank(b));
-  const week=Array.from({length:7},(_,i)=>shiftDay(t,i-6)),mins=week.map(d=>Number(state.focusLog[d])||0),max=Math.max(30,...mins);
-  const misses=state.mistakes.filter(x=>!x.done).length,recent=state.attempts.slice(-4).reverse(),active=selectedExam();
-  const hour=new Date().getHours(),hello=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite';
+  const active=selectedExam(),hour=new Date().getHours(),hello=hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite';
   const date=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-  const quick=[
-    ['chat','spark','','Mentor IA','Tire dúvidas e resolva exercícios.'],
-    ['adaptive','target','teal','Adaptive','Treino guiado pelos seus erros.'],
-    ['redacao','pen','ok','Redação','Escreva e revise pelas 5 competências.'],
-    ['erros','review','flame','Caderno de erros',misses?misses+(misses===1?' questão pendente':' questões pendentes'):'Refaça o que errou.'],
-    ['cards','cards','info','Flashcards',st.due?st.due+' para revisar hoje':'Memorize com repetição espaçada.'],
-    ['quiz','quiz','','Quiz','Teste rápido de qualquer tema.'],
-    ['campus','book','teal','Campus','Estúdio IA, laboratório e gráficos.'],
-    ['notes','notes','ok','Anotações','Resumos com pré-visualização.']];
   view.innerHTML=`<div class="home-hero fade"><div><div class="eyebrow">${esc(date)}</div><h1>${hello}${name?', '+esc(name):''}!</h1><p class="lead">${g.p>=1?'Meta do dia cumprida. Que tal uma revisão leve?':st.due?'Você tem '+st.due+' cartões para revisar e '+fmtMin(Math.max(0,g.g-g.m))+' até a meta de hoje.':'Faltam '+fmtMin(Math.max(0,g.g-g.m))+' para a sua meta de foco de hoje.'}</p></div>
-    <div class="hero-stats"><div class="hero-stat flame"><small>${icon('flame')}Sequência</small><b>${streak()} ${streak()===1?'dia':'dias'}</b></div><div class="hero-stat"><small>${icon('spark')}Nível</small><b>${lv.level}</b></div><div class="hero-stat"><small>${icon('timer')}Total</small><b>${fmtMin(totalFocus())}</b></div></div></div>
+    <div class="hero-stats"><div class="hero-stat flame"><small>${icon('flame')}Sequência</small><b>${streak()} ${streak()===1?'dia':'dias'}</b></div><div class="hero-stat"><small>${icon('spark')}Nível</small><b>${levelInfo().level}</b></div></div></div>
+    ${homeTabs('home')}
     <div class="bento">
-      <section class="spotlight span-8"><div class="desk-art" aria-hidden="true"></div><div class="spotlight-copy">
+      <section class="spotlight span-8 compact"><div class="desk-art" aria-hidden="true"></div><div class="spotlight-copy">
         <span>${icon('exam')} Preparação ENEM</span><h2>${active?`ENEM ${active.year}<br><em>${active.day}º dia</em>`:'Pratique com<br><em>provas reais.</em>'}</h2>
         <p>${active?`${markedCount(active)} de 90 questões marcadas.`:'Resolva os cadernos do Inep e descubra o que revisar depois.'}</p>
         ${active?linkTo('simulado','Continuar simulado','btn hero-cta'):linkTo('enem','Escolher uma prova','btn hero-cta')}</div></section>
@@ -2375,20 +2386,33 @@ function vHome(){
         <div><h3>Meta de hoje</h3><p>${g.m} de ${g.g} min de foco</p>${button('goalEdit','Ajustar meta','','btn btn-sm','target')}</div></div>
         <div class="focus-mini"><div><div class="t" data-clock>${mmss(remaining())}</div><small>${tm.end?MODES[tm.mode]+' em andamento':tm.left!=null?'Sessão pausada':MODES[tm.mode]+' · pronto'}</small></div>
         ${tm.end?linkTo('timer','Acompanhar','btn'):button('heroStart',tm.left!=null?'Continuar':'Iniciar','','btn btn-grad','play')}</div></section>
-      <section class="card due-card span-4"><div class="card-head"><h2>Revisão do dia</h2>${icon('cards')}</div><div class="big">${st.due}</div><p>${st.due?'cartões vencidos pela repetição espaçada.':st.total?'Tudo revisado. Os próximos cartões voltam nos próximos dias.':'Estude um baralho e os cartões voltam no momento certo.'}</p>
+      <section class="card due-card span-4"><div class="card-head"><h2>Revisão do dia</h2>${icon('cards')}</div><div class="big">${st.due}</div><p>${st.due?'cartões vencidos pela repetição espaçada.':st.total?'Tudo revisado. Os próximos voltam nos próximos dias.':'Estude um baralho e os cartões voltam no momento certo.'}</p>
         ${st.due?button('srsStart','Revisar agora','','btn btn-grad','play'):linkTo('cards','Abrir flashcards','btn')}</section>
       <section class="card span-4"><div class="card-head"><h2>Contagem ENEM</h2>${icon('exam')}</div>${ed==null?`<p class="hint" style="margin-bottom:14px">Defina a data da sua prova para acompanhar a contagem regressiva.</p>${button('goalEdit','Definir data','','btn btn-sm','plan')}`:ed>=0?`<div class="countdown"><b>${ed}</b><span>${ed===1?'dia':'dias'} para a prova</span></div><p class="hint">${esc(new Date(state.prefs.examDate+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}))} · cerca de ${Math.max(0,Math.ceil(ed/7))} semanas</p>`:`<p class="hint" style="margin-bottom:14px">A data definida já passou.</p>${button('goalEdit','Atualizar data','','btn btn-sm','plan')}`}</section>
-      <section class="card span-4"><div class="card-head"><h2>Nível ${lv.level}</h2><span class="badge badge-brand">${lv.xp} XP</span></div><div class="progress"><i style="width:${lv.into/lv.next*100}%"></i></div><p class="hint" style="margin:10px 0 0">${lv.next-lv.into} XP até o nível ${lv.level+1}. Acertos, cartões, foco e tarefas rendem XP.</p>${linkTo('campus','Ver missões')}</section>
-      <section class="card span-12"><div class="card-head"><h2>Atalhos de estudo</h2><span class="hint hide-sm"><span class="kbd">Ctrl</span> <span class="kbd">K</span> para buscar tudo</span></div><div class="quick-grid">${quick.map(([id,i,c,l,d])=>`<a class="quick" href="#/${id}"><span class="qi ${c}">${icon(i)}</span><span><b>${l}</b><small>${esc(d)}</small></span></a>`).join('')}</div></section>
-      <section class="card span-7"><div class="card-head"><h2>Próximas tarefas</h2>${button('taskNew','Tarefa','','btn btn-sm','plus')}</div>
-        ${pending.length?pending.slice(0,4).map(taskRow).join(''):`<div class="agenda-empty">${icon('plan')}<div><b>Sua agenda está livre</b><p>Adicione o próximo conteúdo que você quer estudar.</p></div></div>`}${linkTo('plan','Abrir planejamento')}</section>
-      <section class="card span-5"><div class="card-head"><h2>Foco na semana</h2><b class="week-total">${fmtMin(mins.reduce((a,b)=>a+b,0))}</b></div>
-        <div class="week-chart">${week.map((d,i)=>`<div title="${fmtDay(d)} · ${mins[i]} min"><div><i style="height:${mins[i]/max*100}%"></i></div><small>${i===6?'Hoje':new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</small></div>`).join('')}</div>
-        <p class="subline">${state.reviews} ${state.reviews===1?'cartão revisado':'cartões revisados'}${quizAvg()!=null?' · média de '+quizAvg()+'% nos quizzes':''}</p></section>
-      <section class="card span-12"><div class="card-head"><h2>Constância</h2><span class="hint">último ano</span></div>${heatmap(52)}</section>
-      ${recent.length?`<section class="card recent span-12"><div class="card-head"><h2>Últimos quizzes</h2><span>Média de ${quizAvg()}%</span></div>${recent.map(a=>`<div class="history-row"><span><b>${esc(a.topic)}</b><small>${fmtWhen(a.at)}</small></span><strong>${a.score} / ${a.total}</strong></div>`).join('')}</section>`:''}
+      <section class="card span-4"><div class="card-head"><h2>Próximas tarefas</h2>${button('taskNew','','','btn btn-sm icon-btn','plus')}</div>
+        ${pending.length?pending.slice(0,2).map(taskRow).join(''):`<div class="agenda-empty">${icon('plan')}<div><b>Agenda livre</b><p>Adicione o próximo conteúdo.</p></div></div>`}${linkTo('plan',pending.length>2?'Ver todas ('+pending.length+')':'Abrir planejamento')}</section>
     </div>`;
+}
+function vProgress(){
+  const t=today(),lv=levelInfo(),week=Array.from({length:7},(_,i)=>shiftDay(t,i-6)),mins=week.map(d=>Number(state.focusLog[d])||0),max=Math.max(30,...mins);
+  const recent=state.attempts.slice(-5).reverse(),st=srsStats();
+  view.innerHTML=pageHead()+homeTabs('progresso')+`<div class="bento">
+    <section class="card span-4"><div class="card-head"><h2>Nível ${lv.level}</h2><span class="badge badge-brand">${lv.xp} XP</span></div><div class="progress"><i style="width:${lv.into/lv.next*100}%"></i></div><p class="hint" style="margin:10px 0 0">${lv.next-lv.into} XP até o nível ${lv.level+1}. Acertos, cartões, foco e tarefas rendem XP.</p>${linkTo('campus','Ver missões')}</section>
+    <section class="card span-4"><div class="card-head"><h2>Números</h2>${icon('spark')}</div><div class="mini-stats"><div><strong>${streak()}</strong><small>dias seguidos</small></div><div><strong>${fmtMin(totalFocus())}</strong><small>de foco no total</small></div><div><strong>${state.reviews}</strong><small>cartões revisados</small></div><div><strong>${quizAvg()??'–'}${quizAvg()!=null?'%':''}</strong><small>média nos quizzes</small></div></div></section>
+    <section class="card span-4"><div class="card-head"><h2>Foco na semana</h2><b class="week-total">${fmtMin(mins.reduce((a,b)=>a+b,0))}</b></div>
+      <div class="week-chart">${week.map((d,i)=>`<div title="${fmtDay(d)} · ${mins[i]} min"><div><i style="height:${mins[i]/max*100}%"></i></div><small>${i===6?'Hoje':new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</small></div>`).join('')}</div></section>
+    <section class="card span-12"><div class="card-head"><h2>Constância</h2><span class="hint">último ano</span></div>${heatmap(52)}</section>
+    <section class="card span-6"><div class="card-head"><h2>Flashcards por etapa</h2><span class="badge badge-brand">${st.due} hoje</span></div><div class="srs-boxes">${st.boxes.map((n,i)=>'<div><b>'+n+'</b><small>'+(i?SRS_DAYS[i]+'d':'novo')+'</small></div>').join('')}</div>${linkTo('cards','Abrir flashcards')}</section>
+    <section class="card recent span-6"><div class="card-head"><h2>Últimos quizzes</h2>${quizAvg()!=null?`<span>Média de ${quizAvg()}%</span>`:''}</div>${recent.length?recent.map(a=>`<div class="history-row"><span><b>${esc(a.topic)}</b><small>${fmtWhen(a.at)}</small></span><strong>${a.score} / ${a.total}</strong></div>`).join(''):`<p class="hint">Faça um quiz para ver seu histórico aqui.</p>${linkTo('quiz','Começar quiz')}`}</section>
+  </div>`;
   const hm=$('.heat');if(hm)hm.scrollLeft=hm.scrollWidth;
+}
+function vTools(){
+  const misses=state.mistakes.filter(x=>!x.done).length,st=srsStats();
+  const groups=[['Estudar com IA',[['chat','spark','','Mentor IA','Tire dúvidas e resolva exercícios.'],['adaptive','target','teal','Adaptive','Treino guiado pelos seus erros.'],['campus','book','teal','Campus','Estúdio IA, laboratório e gráficos.']]],
+    ['Preparação ENEM',[['enem','exam','info','Simulados ENEM','Provas anteriores do Inep.'],['redacao','pen','ok','Redação','Escreva e revise pelas 5 competências.'],['erros','review','flame','Caderno de erros',misses?misses+(misses===1?' questão pendente':' questões pendentes'):'Refaça o que errou.']]],
+    ['Praticar e organizar',[['cards','cards','info','Flashcards',st.due?st.due+' para revisar hoje':'Repetição espaçada.'],['quiz','quiz','','Quiz','Teste rápido de qualquer tema.'],['notes','notes','ok','Anotações','Resumos com pré-visualização.'],['plan','plan','','Planejamento','Tarefas por dia e prioridade.'],['timer','timer','flame','Pomodoro','Foco com meta e som ambiente.']]]];
+  view.innerHTML=pageHead('<button class="btn" type="button" data-act="cmdk">'+icon('search')+' Buscar</button>')+homeTabs('ferramentas')+groups.map(([title,items])=>`<section class="tool-group fade"><h2>${title}</h2><div class="quick-grid">${items.map(([id,i,c,l,d])=>`<a class="quick" href="#/${id}"><span class="qi ${c}">${icon(i)}</span><span><b>${l}</b><small>${esc(d)}</small></span></a>`).join('')}</div></section>`).join('');
 }
 function goalDialog(){openDialog('<form class="dlg" data-submit="goals"><h2>Metas de estudo</h2><p>A meta diária soma os minutos de foco do Pomodoro.</p>'
   +'<label class="field"><span>Meta diária de foco (minutos)</span><input class="input" name="goal" type="number" min="10" max="600" step="5" required value="'+state.prefs.goal+'" autofocus></label>'
@@ -2453,6 +2477,8 @@ addEventListener('scroll',()=>$('.topbar')?.classList.toggle('scrolled',scrollY>
 let notePreview=false;
 Object.assign(A,{
   cmdk:()=>cmdOpen(),
+  timerTab:k=>{timerTab=k;render()},
+  settingsTab:k=>{settingsTab=k;render()},
   goalEdit:()=>goalDialog(),
   srsStart:()=>startReview(),
   srsReview:()=>startReview(),

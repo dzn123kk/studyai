@@ -6,7 +6,8 @@ Abra `index.html` no navegador. Os dados ficam salvos no armazenamento local do 
 
 ## Novidades da versão 4.0
 - Visual novo "Aurora": barra lateral flutuante, tipografia Plus Jakarta Sans, temas claro e escuro revisados.
-- Painel novo: meta diária com anel de progresso, sequência, nível/XP, contagem para o ENEM e mapa de constância do último ano.
+- Painel dividido em páginas com abas: Hoje, Progresso (nível, números, constância, quizzes) e Ferramentas.
+- Pomodoro e Configurações organizados em abas para reduzir a rolagem.
 - Busca global e paleta de comandos: `Ctrl+K` ou `/`. Atalhos de teclado: `?`.
 - Flashcards com repetição espaçada (1, 3, 7, 14 e 30 dias) e "Revisão do dia"; notas Errei/Lembrei/Fácil (teclas 1, 2, 3).
 - Pomodoro com meta diária e som ambiente gerado no navegador (ruído branco, marrom e chuva).
