@@ -960,6 +960,96 @@ html[data-theme=dark] .card{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18p
 .how-step:first-of-type{border-top:0}
 .how-step b{display:block;font-size:14px}.how-step small{color:var(--muted);font-size:13px}
 @media (max-width:980px){.solver-grid{grid-template-columns:1fr}.solver-capture{position:static}.sol-body{padding-left:20px}}
+
+/* ---------- Jogos ---------- */
+.game-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.game-top .field{min-width:min(340px,100%)}
+.game-stats{display:flex;gap:8px}
+.game-stats span{padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:13px;color:var(--muted)}
+.game-stats b{color:var(--text)}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.game-card{display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.game-card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--grad);opacity:.08}
+.game-card h2{font-size:19px!important}
+.game-card p{color:var(--muted);font-size:13.5px;flex:1}
+.game-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.game-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#6a5cff,#8b5cf6);box-shadow:0 14px 26px -14px #6a5cff}
+.game-ico.teal{background:linear-gradient(135deg,#12b5a5,#22b8cf);box-shadow:0 14px 26px -14px #12b5a5}
+.game-ico.info{background:linear-gradient(135deg,#2f6fd6,#5b8def);box-shadow:0 14px 26px -14px #2f6fd6}
+.game-ico.flame{background:linear-gradient(135deg,#f2762e,#f5a524);box-shadow:0 14px 26px -14px #f2762e}
+.game-ico .i{width:26px;height:26px}
+.game-ico.big{width:72px;height:72px;border-radius:22px}.game-ico.big .i{width:34px;height:34px}
+.game-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.game-bar>b{font-size:15px}
+.game-score{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.game-score span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:12px;background:var(--brand-soft);color:var(--brand-ink);font-weight:800;font-size:13.5px}
+.game-score .combo{background:var(--flame-soft);color:var(--flame)}
+.game-score .i{width:14px;height:14px}
+.game-clock{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.game-progress{height:8px;margin-bottom:18px}
+.game-stage{max-width:760px;margin:0 auto;display:grid;gap:14px}
+.game-q{text-align:center;padding:30px 24px;transition:box-shadow .2s,transform .2s}
+.game-q small{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.game-q h2{font-size:clamp(19px,2.4vw,25px)!important;line-height:1.35;margin-top:8px}
+.game-q.ok{box-shadow:0 0 0 3px var(--ok),var(--shadow)}
+.game-q.bad{box-shadow:0 0 0 3px var(--danger),var(--shadow);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.game-opts{display:grid;gap:10px}
+.game-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 18px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:16px;font-weight:650;text-align:left;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .12s,border-color .12s}
+.game-opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--brand-2)}
+.game-opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.game-opt:disabled{cursor:default}
+.game-why{text-align:center;color:var(--text-2);font-size:14px;background:var(--warn-soft);padding:10px 14px;border-radius:12px}
+.tf-shown{display:inline-block;margin-top:16px;padding:10px 18px;border-radius:14px;background:var(--grad-soft);font-size:19px;font-weight:800;color:var(--brand-ink)}
+.tf-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf-btns .game-opt{justify-content:center;font-size:17px}
+.tf-no{color:var(--danger)!important}.tf-yes{color:var(--ok)!important}
+.math-q{font-size:clamp(38px,6vw,56px)!important;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.math-form{display:flex;gap:10px;max-width:360px;margin:18px auto 0}
+.math-form .input{font-size:22px;text-align:center;font-weight:700;height:54px}
+.mem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:820px;margin:0 auto;width:100%}
+.mem-card{aspect-ratio:4/3;border-radius:16px;border:0;cursor:pointer;padding:10px;font:inherit;font-size:13px;font-weight:650;line-height:1.3;color:#fff;background:var(--grad);box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .2s,background .2s;overflow:hidden}
+.mem-card span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.mem-card:not(.open) span{font-size:28px;font-weight:800;opacity:.85}
+.mem-card.open{background:var(--surface);color:var(--text);border:1px solid var(--border);cursor:default}
+.mem-card.open.a{background:var(--info-soft)}
+.mem-card.done{background:var(--ok-soft);border-color:var(--ok);color:var(--text);opacity:.85}
+.game-end{text-align:center;display:grid;justify-items:center;gap:8px;padding:34px 22px;max-width:640px;margin:0 auto 16px}
+.game-end small{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.end-score{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.end-score span{font-size:18px;letter-spacing:0;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.end-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin:12px 0 16px}
+.end-stats div{padding:12px 6px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border)}
+.end-stats b{display:block;font-size:20px;font-weight:800}.end-stats small{margin:0;font-size:11px;letter-spacing:0;text-transform:none}
+.miss-row{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--border)}
+.miss-row:first-of-type{border-top:0}
+.miss-row b{font-size:14px}.miss-row span{color:var(--ok);font-weight:700;font-size:13.5px}.miss-row small{color:var(--muted);font-size:12.5px}
+/* ---------- Foto: recorte e qualidade ---------- */
+.sol-preview.cropping{cursor:crosshair;touch-action:none;user-select:none}
+.sol-preview .crop-wrap{position:relative;display:inline-block;line-height:0}
+.sol-crop-rect{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(8,8,24,.55);border-radius:6px;pointer-events:none}
+.sol-crop-hint{position:absolute;left:10px;top:10px;padding:6px 10px;border-radius:10px;background:rgba(10,10,30,.7);color:#fff;font-size:12px;font-weight:700;line-height:1.3}
+.sol-quality{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45}
+.sol-quality .i{width:16px;height:16px;flex:none;margin-top:1px}
+.sol-quality.good{background:var(--ok-soft);color:var(--ok)}
+.sol-quality.warn{background:var(--warn-soft);color:var(--warn)}
+.sol-quality b{font-weight:800}
+.sol-tools{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
+@media (max-width:780px){.game-grid{grid-template-columns:1fr}.mem-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mem-card{font-size:11.5px;aspect-ratio:3/4}.end-stats{grid-template-columns:repeat(2,1fr)}.game-clock{font-size:18px}.game-bar>b{display:none}}
+
+/* ---------- Ajustes gerais 4.2 ---------- */
+.enem-new{margin-bottom:18px;color:#fff;border:0;background:radial-gradient(120% 160% at 0% 0%,#5b4cf0,#3324a8 55%,#1a1450);box-shadow:0 24px 50px -30px #3b2bb8}
+.enem-new h2{color:#fff}.enem-new .subline{color:rgba(255,255,255,.8)}
+.enem-new .badge-ok{background:rgba(255,255,255,.16);color:#fff}
+.enem-new .btn-primary{background:#fff;color:#1d1640;border:0}
+.campus-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.campus-chips::-webkit-scrollbar{display:none}
+.campus-chips>*{flex:none;white-space:nowrap}
+@media (max-width:780px){
+  .topbar .cmd-btn{margin-left:auto}.topbar .cmd-btn~.top-right{margin-left:8px}
+  .enem-new .card-head{flex-direction:column;align-items:stretch;gap:14px}.enem-new .card-head .btn{width:100%}
+  .campus-chips{flex-wrap:nowrap!important;margin-right:-18px;padding-right:18px}
+}
 </style>
 </head>
 <body>
@@ -1056,7 +1146,8 @@ user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
 db:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
 palette:'M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 21zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01',
 chevron:'M9 6l6 6-6 6',
-camera:'M3 8h4l2-3h6l2 3h4v12H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'
+camera:'M3 8h4l2-3h6l2 3h4v12H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+game:'M6 9h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.6 1.5L15 15H9l-1.4 1.5A3 3 0 0 1 2 15v-2a4 4 0 0 1 4-4zM7 11v3M5.5 12.5h3M15.5 12h.01M17.5 14h.01'
 };
 const icon=(k,cls='i')=>'<svg class="'+cls+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>';
 function ring(size,sw,frac,timerRing){const r=(size-sw)/2,c=2*Math.PI*r,h=size/2;return '<svg viewBox="0 0 '+size+' '+size+'" aria-hidden="true"><defs><linearGradient id="rg'+size+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b8cf"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b4cf0"/></linearGradient></defs><circle cx="'+h+'" cy="'+h+'" r="'+r+'" class="ring-track" fill="none" stroke-width="'+sw+'"/><circle cx="'+h+'" cy="'+h+'" r="'+r+'" class="ring-prog" fill="none" stroke="url(#rg'+size+')" stroke-width="'+sw+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(2)+'" stroke-dashoffset="'+(c*(1-frac)).toFixed(2)+'" data-c="'+c.toFixed(2)+'"'+(timerRing?' data-timer':'')+' transform="rotate(-90 '+h+' '+h+')"/></svg>'}
@@ -1207,7 +1298,7 @@ function vEnem(){
     return `<button class="history-row" data-act="openResult" data-arg="${esc(e.id)}"><span><b>ENEM ${e.year} · ${e.day}º dia</b><small>${s.count} respondidas válidas · ${fmtWhen(e.at)}</small></span><strong>${s.right} acertos</strong>${icon('chevron')}</button>`;
   }).join('');
   view.innerHTML=pageHead(external(INEP+'provas-e-gabaritos','Acervo completo do Inep','btn'))+
-    `<section class="card" style="margin-bottom:18px;border:1px solid var(--brand);background:var(--brand-soft)"><div class="card-head"><div><span class="badge badge-ok">NOVO</span><h2>Simulados interativos · 2009–2023</h2><p class="subline">Escolha ano, matéria e quantidade. Responda uma questão por vez e receba sua pontuação e revisão.</p></div>${button('bankOpen','Começar simulado','','btn btn-primary','play')}</div></section><div class="section-heading"><h2>Aplicação regular · cadernos completos</h2>${editionSelect()}</div>
+    `<section class="card enem-new"><div class="card-head"><div><span class="badge badge-ok">NOVO</span><h2>Simulados interativos · 2009–2023</h2><p class="subline">Escolha ano, matéria e quantidade. Responda uma questão por vez e receba sua pontuação e revisão.</p></div>${button('bankOpen','Começar simulado','','btn btn-primary','play')}</div></section><div class="section-heading"><h2>Aplicação regular · cadernos completos</h2>${editionSelect()}</div>
     <div class="two-columns">${dayCard(1)}${dayCard(2)}</div>
     <a class="study-strip" href="#/redacao"><span class="tile-icon">${icon('pen')}</span><span><b>Oficina de redação</b><small>Escreva sobre um tema oficial ou traga sua proposta.</small></span>${icon('arrow')}</a>
     <section class="card"><h2>Meus simulados</h2>${history||'<p class="subline">Ao corrigir um simulado, você verá seu resultado aqui.</p>'}</section>`;
@@ -1429,7 +1520,7 @@ function essayVersion(id){
 const KEY='studyai_v2';
 function read(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch{return f}}
 function defaults(){return{...studioDefaults(),v:2,tasks:[],notes:[],activeNote:null,chat:[],library:[],attempts:[],reviews:0,focusLog:{},sessionLog:{},legacyMinutes:0,days:[],
-  timer:{mode:'focus',left:null,end:0,cycles:0},deck:null,quiz:null,srs:{},solver:[],
+  timer:{mode:'focus',left:null,end:0,cycles:0},deck:null,quiz:null,srs:{},solver:[],games:{best:{},played:0,xp:0},
   prefs:{name:'',theme:'auto',focus:25,short:5,long:15,sound:true,autoNext:false,lastSource:'',goal:60,examDate:'',ambient:'off',ambientVol:40}}}
 function validRow(r){return Array.isArray(r)&&r.length===5&&r.every(v=>typeof v==='string'&&v.trim())&&new Set(r.slice(1,4).map(x=>norm(x.trim()))).size===3}
 function validSession(s,cards){return s&&typeof s==='object'&&Array.isArray(s.items)&&s.items.length>0&&s.items.every(it=>it&&typeof it.q==='string'&&typeof it.a==='string'&&Array.isArray(it.choices))&&Number.isInteger(s.i)&&s.i>=0&&s.i<=s.items.length&&(cards?Array.isArray(s.retry):Array.isArray(s.answers))}
@@ -1452,6 +1543,7 @@ function normalize(s){
   o.prefs.goal=clamp(Math.round(+o.prefs.goal||60),10,600);o.prefs.examDate=isISO(o.prefs.examDate)?o.prefs.examDate:'';
   if(!['off','white','brown','rain'].includes(o.prefs.ambient))o.prefs.ambient='off';o.prefs.ambientVol=clamp(Math.round(+o.prefs.ambientVol||40),0,100);
   if(!o.srs||typeof o.srs!=='object'||Array.isArray(o.srs))o.srs={};
+  {const g=o.games&&typeof o.games==='object'?o.games:{};const best={};for(const k of['speed','tf','memory','math'])if(Number.isFinite(+g.best?.[k])&&g.best[k]!==null&&g.best[k]!=='')best[k]=Math.max(0,Math.round(+g.best[k]));o.games={best,played:Math.max(0,Math.round(+g.played||0)),xp:Math.max(0,Math.round(+g.xp||0))}}
   for(const [k,v] of Object.entries(o.srs)){if(!v||!Number.isInteger(v.box)||v.box<0||v.box>5||!isISO(v.due))delete o.srs[k]}
   const t=o.timer;if(!MODES[t.mode]){o.timer=d.timer}else{t.end=+t.end||0;t.left=t.left==null?null:clamp(Math.round(+t.left)||0,1,180*60);t.cycles=Math.max(0,+t.cycles||0)}
   if(!validSession(o.deck,true))o.deck=null;
@@ -1544,6 +1636,7 @@ resultado:{label:'Resultado',parent:'enem'},
 redacao:{label:'Redação',icon:'pen',group:1,eyebrow:'Prática de escrita',title:'Oficina de redação',lead:'Escolha um tema, escreva e revise pelas cinco competências do ENEM.'},
 erros:{label:'Caderno de erros',icon:'review',group:1,eyebrow:'Revisão',title:'Caderno de erros',lead:'Refaça as questões que errou. Cada acerto vai para a lista de revisadas.'},
 adaptive:{label:'StudyAI Adaptive',icon:'review',group:2,eyebrow:'Aprendizado personalizado',title:'Seu professor adaptativo',lead:'Descubra o que revisar e evolua com treinos orientados por seus resultados.'},
+jogos:{label:'Jogos',icon:'game',group:2,eyebrow:'Aprenda brincando',title:'Jogos para aprender',lead:'Partidas rápidas com os seus temas de estudo. Ganhe XP e bata seus recordes.'},
 foto:{label:'Resolver por foto',icon:'camera',group:2,eyebrow:'Tire foto e aprenda',title:'Resolver por foto',lead:'Fotografe uma questão: a IA mostra a resposta, explica o porquê e ensina a matéria.'},
 chat:{label:'Mentor',icon:'spark',group:2,eyebrow:'Mentor',title:'Mentor de estudos',lead:'Escolha uma explicação, um exercício ou um plano para o tempo que você tem.'},
 cards:{label:'Flashcards',icon:'cards',group:2,eyebrow:'Revisão ativa',title:'Flashcards',lead:'Responda de memória antes de virar o cartão. Marque o que precisa rever.'},
@@ -1581,7 +1674,7 @@ function renderChrome(){
 function head(eyebrow,title,lead,actions=''){return '<div class="page-head fade"><div><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1>'+(lead?'<p class="lead">'+lead+'</p>':'')+'</div>'+(actions?'<div class="head-actions">'+actions+'</div>':'')+'</div>'}
 function pageHead(actions){const p=PAGES[page];return head(esc(p.eyebrow),esc(p.title),esc(p.lead),actions)}
 const view=$('#view');
-function render(){document.body.classList.toggle('mentor-focus',page==='chat');renderChrome();({home:vHome,foto:vSolver,progresso:vProgress,ferramentas:vTools,campus:vCampus,enem:vEnem,simulado:vExam,resultado:vResult,redacao:vEssay,erros:vErrors,plan:vPlan,timer:vTimer,chat:vChat,adaptive:vAdaptive,cards:()=>vPractice('cards'),quiz:()=>vPractice('quiz'),notes:vNotes,settings:vSettings})[page]();tick()}
+function render(){document.body.classList.toggle('mentor-focus',page==='chat');renderChrome();({home:vHome,foto:vSolver,jogos:vGames,progresso:vProgress,ferramentas:vTools,campus:vCampus,enem:vEnem,simulado:vExam,resultado:vResult,redacao:vEssay,erros:vErrors,plan:vPlan,timer:vTimer,chat:vChat,adaptive:vAdaptive,cards:()=>vPractice('cards'),quiz:()=>vPractice('quiz'),notes:vNotes,settings:vSettings})[page]();tick()}
 
 /* =========================================================
    Visão geral
@@ -2310,7 +2403,7 @@ function campusData(){
 }
 function campusMetrics(){
  const answers=state.attempts.reduce((n,a)=>n+(Number(a.total)||0),0),right=state.attempts.reduce((n,a)=>n+(Number(a.score)||0),0),minutes=Object.values(state.focusLog).reduce((n,m)=>n+(Number(m)||0),0),done=state.tasks.filter(t=>t.done).length;
- const xp=Math.max(0,Math.round(right*10+state.reviews*3+minutes+done*20+state.feedback.length*30));
+ const xp=Math.max(0,Math.round(right*10+state.reviews*3+minutes+done*20+state.feedback.length*30+(state.games?.xp||0)));
  const day=today(),attemptToday=state.attempts.filter(x=>isoOf(new Date(x.at))===day),todayAnswered=attemptToday.reduce((n,a)=>n+a.total,0);
  return {answers,right,minutes,done,xp,level:1+Math.floor(xp/250),todayAnswered,todayMinutes:Number(state.focusLog[day])||0,todayTasks:state.tasks.filter(t=>t.day===day&&t.done).length};
 }
@@ -2453,6 +2546,113 @@ Object.assign(A,{
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 /* Inicialização */
+/* Melhoria de imagem para OCR: corrige iluminação, nitidez e contraste */
+function ocrBoxBlur(src,w,h,r){const W=w+1,I=new Float64Array(W*(h+1));for(let y=0;y<h;y++){let row=0;for(let x=0;x<w;x++){row+=src[y*w+x];I[(y+1)*W+x+1]=I[y*W+x+1]+row}}
+  const out=new Float32Array(w*h);for(let y=0;y<h;y++){const y0=Math.max(0,y-r),y1=Math.min(h,y+r+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-r),x1=Math.min(w,x+r+1);out[y*w+x]=(I[y1*W+x1]-I[y0*W+x1]-I[y1*W+x0]+I[y0*W+x0])/((y1-y0)*(x1-x0))}}return out}
+function ocrGray(canvas){const ctx=canvas.getContext('2d',{willReadFrequently:true}),{width:w,height:h}=canvas,d=ctx.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=.299*d[j]+.587*d[j+1]+.114*d[j+2];return g}
+function ocrPut(g,w,h,binary){const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d'),img=ctx.createImageData(w,h),d=img.data;for(let i=0,j=0;i<g.length;i++,j+=4){const v=g[i]<0?0:g[i]>255?255:g[i];d[j]=d[j+1]=d[j+2]=v;d[j+3]=255}ctx.putImageData(img,0,0);return c}
+/* Nitidez estimada (variância do Laplaciano numa versão reduzida) */
+function ocrSharpness(canvas){const s=Math.min(1,700/Math.max(canvas.width,canvas.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(canvas.width*s));c.height=Math.max(1,Math.round(canvas.height*s));c.getContext('2d').drawImage(canvas,0,0,c.width,c.height);
+  const g=ocrGray(c),w=c.width,h=c.height;let n=0,sum=0,sq=0;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,l=4*g[i]-g[i-1]-g[i+1]-g[i-w]-g[i+w];sum+=l;sq+=l*l;n++}if(!n)return 0;const m=sum/n;return sq/n-m*m}
+/* Retorna {soft, binary}: escala de cinza limpa e versão binarizada */
+function ocrEnhance(canvas){
+  let w=canvas.width,h=canvas.height;const short=Math.min(w,h),long=Math.max(w,h);
+  const scale=Math.min(2.5,Math.max(1,1700/short),2800/long);let src=canvas;
+  if(scale>1.05){const c=document.createElement('canvas');c.width=Math.round(w*scale);c.height=Math.round(h*scale);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(canvas,0,0,c.width,c.height);src=c;w=c.width;h=c.height}
+  const g=ocrGray(src);
+  // 1) iluminação: divide pelo fundo estimado (remove sombras e gradientes)
+  const bg=ocrBoxBlur(g,w,h,Math.max(15,Math.round(Math.max(w,h)/28)));
+  const norm=new Float32Array(w*h);for(let i=0;i<g.length;i++)norm[i]=Math.min(255,g[i]/Math.max(bg[i],1)*235);
+  // 2) nitidez: máscara de nitidez (unsharp) com raio proporcional à letra
+  const r=Math.max(1,Math.round(Math.min(w,h)/700)),bl=ocrBoxBlur(norm,w,h,r),soft=new Float32Array(w*h);
+  for(let i=0;i<g.length;i++)soft[i]=norm[i]+1.6*(norm[i]-bl[i]);
+  // 3) contraste: estica entre os percentis 1% e 99%
+  const hist=new Uint32Array(256);for(const v of soft)hist[v<0?0:v>255?255:v|0]++;let lo=0,hi=255,acc=0;const tot=soft.length;
+  for(let i=0;i<256;i++){acc+=hist[i];if(acc>tot*.01){lo=i;break}}acc=0;for(let i=255;i>=0;i--){acc+=hist[i];if(acc>tot*.01){hi=i;break}}
+  const k=255/Math.max(30,hi-lo);for(let i=0;i<soft.length;i++)soft[i]=(soft[i]-lo)*k;
+  // 4) binarização adaptativa (média local)
+  const loc=ocrBoxBlur(soft,w,h,Math.max(8,Math.round(Math.min(w,h)/60))),bin=new Float32Array(w*h);
+  for(let i=0;i<soft.length;i++)bin[i]=soft[i]<loc[i]-12?0:255;
+  return {soft:ocrPut(soft,w,h),binary:ocrPut(bin,w,h)}
+}
+
+/* =========================================================
+   Jogos para aprender — usam os temas de estudo (BANK + biblioteca)
+   ========================================================= */
+const GAMES={
+  speed:{title:'Corrida de 60 segundos',icon:'timer',cls:'',desc:'Responda o máximo que puder. Acertos seguidos multiplicam os pontos; erro tira 3 segundos.',time:60,bank:true},
+  tf:{title:'Verdadeiro ou falso',icon:'check',cls:'teal',desc:'A resposta mostrada está certa? Decida rápido com ← e → (ou F e V).',time:45,bank:true},
+  memory:{title:'Jogo da memória',icon:'cards',cls:'info',desc:'Encontre os pares de pergunta e resposta com o menor número de jogadas.',time:0,bank:true},
+  math:{title:'Cálculo relâmpago',icon:'target',cls:'flame',desc:'Contas de cabeça no estilo ENEM: porcentagem, frações, potências e mais.',time:60,bank:false}};
+let game=null,gameTopic='mix',gameTimer=0;
+function gamesState(){if(!state.games||typeof state.games!=='object')state.games={best:{},played:0,xp:0};return state.games}
+function gameRows(){const all=gameTopic==='mix'?sources().flatMap(s=>s.rows.map(r=>({r,t:s.topic}))):(findSource(gameTopic)?.rows||[]).map(r=>({r,t:findSource(gameTopic).topic}));return all.filter(x=>Array.isArray(x.r)&&x.r[0]&&x.r[1])}
+function gameStop(){clearInterval(gameTimer);gameTimer=0}
+function gameLeft(){return game&&game.end?Math.max(0,game.end-Date.now()):0}
+function mathQuestion(level){const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+  const kinds=level<4?['soma','sub','mult']:level<8?['soma','sub','mult','div','pct']:['mult','div','pct','pot','frac','raiz'];const k=pick(kinds),s=1+Math.floor(level/4);
+  if(k==='soma'){const a=R(12,40*s),b=R(12,40*s);return {q:a+' + '+b,a:a+b}}
+  if(k==='sub'){const a=R(30,60*s),b=R(5,a-1);return {q:a+' − '+b,a:a-b}}
+  if(k==='mult'){const a=R(3,9+s*2),b=R(3,12);return {q:a+' × '+b,a:a*b}}
+  if(k==='div'){const b=R(2,12),a=b*R(2,12);return {q:a+' ÷ '+b,a:a/b}}
+  if(k==='pct'){const p=pick([5,10,15,20,25,30,40,50,75]),v=pick([40,60,80,120,160,200,240,300,400,500]);return {q:p+'% de '+v,a:p*v/100}}
+  if(k==='pot'){const b=R(2,s>2?12:9),e=b<6?R(2,3):2;return {q:b+(e===2?'²':'³'),a:b**e}}
+  if(k==='raiz'){const r=R(2,15);return {q:'√'+r*r,a:r}}
+  const d=pick([2,3,4,5,6,8,10]),v=d*R(2,12),n=R(1,d-1);return {q:n+'/'+d+' de '+v,a:n*v/d}}
+function gameStart(id){
+  const g=GAMES[id];if(!g)return;const rows=g.bank?shuffle(gameRows()):[];
+  if(g.bank&&rows.length<(id==='memory'?6:4)){toast('Este tema tem poucas perguntas. Escolha outro ou "Todos os temas".','info');return}
+  gameStop();game={id,score:0,streak:0,best:0,right:0,wrong:0,i:0,rows,miss:[],end:g.time?Date.now()+g.time*1000:0,start:Date.now(),over:false,lock:false};
+  if(id==='speed')gameNextSpeed();else if(id==='tf')gameNextTF();else if(id==='math')gameNextMath();
+  else{const pairs=rows.slice(0,6);game.cards=shuffle(pairs.flatMap((x,i)=>[{p:i,text:x.r[0],kind:'q'},{p:i,text:x.r[1],kind:'a'}]));game.open=[];game.found=new Set();game.moves=0}
+  if(g.time)gameTimer=setInterval(gameTick,100);vGames()}
+function gameTick(){if(page!=='jogos'||!game){gameStop();return}const left=gameLeft(),el=$('#gameClock'),bar=$('#gameBar');if(el)el.textContent=Math.ceil(left/1000)+'s';if(bar)bar.style.width=(left/(GAMES[game.id].time*1000)*100)+'%';if(left<=0)gameOver()}
+function gameNextSpeed(){const x=game.rows[game.i%game.rows.length];game.i++;const [q,a,w1,w2,why]=x.r;game.cur={q,a,why,t:x.t,choices:shuffle([a,w1,w2].filter(Boolean))}}
+function gameNextTF(){const x=game.rows[game.i%game.rows.length];game.i++;const [q,a,w1,w2,why]=x.r,truth=Math.random()<.5||!w1;game.cur={q,a,why,t:x.t,shown:truth?a:pick2([w1,w2].filter(Boolean)),truth}}
+const pick2=a=>a[Math.floor(Math.random()*a.length)];
+function gameNextMath(){game.cur=mathQuestion(game.right)}
+function gameAnswer(ok,detail){
+  if(!game||game.over||game.lock)return;
+  if(ok){game.streak++;game.best=Math.max(game.best,game.streak);game.right++;game.score+=game.id==='speed'?Math.min(5,1+Math.floor(game.streak/3)):1}
+  else{game.streak=0;game.wrong++;if(game.end&&game.id!=='tf')game.end-=3000;if(game.cur&&game.id!=='math')game.miss.push({q:game.cur.q,a:game.cur.a,why:game.cur.why});if(game.id==='math')game.miss.push({q:game.cur.q,a:String(game.cur.a).replace('.',','),why:'Você respondeu '+detail+'.'})}
+  game.flash=ok?'ok':'bad';game.lock=true;vGames();
+  setTimeout(()=>{if(!game||game.over)return;game.lock=false;game.flash='';if(game.id==='speed')gameNextSpeed();else if(game.id==='tf')gameNextTF();else gameNextMath();vGames()},ok?260:900)}
+function gameOver(){if(!game||game.over)return;gameStop();game.over=true;const gs=gamesState(),id=game.id;
+  const val=id==='memory'?game.moves:game.score,prev=gs.best[id],record=prev==null||(id==='memory'?val<prev:val>prev);
+  if(record&&(id!=='memory'||game.found.size===6))gs.best[id]=val;game.record=record&&prev!=null;gs.played++;gs.xp+=game.right*2+(id==='memory'?20:0);markActive();save();vGames()}
+function gameHub(){const gs=gamesState(),srcs=sources();
+  return pageHead()+'<div class="game-top fade"><label class="field" style="margin:0"><span>Tema dos jogos de perguntas</span><select class="input" data-change="gameTopic"><option value="mix"'+(gameTopic==='mix'?' selected':'')+'>Todos os temas</option>'+srcs.map(s=>'<option value="'+esc(s.key)+'"'+(s.key===gameTopic?' selected':'')+'>'+esc(s.topic)+' ('+s.rows.length+')</option>').join('')+'</select></label><div class="game-stats"><span><b>'+gs.played+'</b> partidas</span><span><b>'+gs.xp+'</b> XP em jogos</span></div></div>'
+  +'<div class="game-grid">'+Object.entries(GAMES).map(([id,g])=>{const b=gs.best[id];return '<article class="card game-card fade"><span class="game-ico '+g.cls+'">'+icon(g.icon)+'</span><h2>'+g.title+'</h2><p>'+g.desc+'</p><div class="game-foot"><span class="badge">'+icon('spark')+(b==null?'Sem recorde':'Recorde: '+b+(id==='memory'?' jogadas':' pts'))+'</span>'+button('gamePlay','Jogar',id,'btn btn-grad','play')+'</div></article>'}).join('')+'</div>'}
+function gamePlayView(){const g=GAMES[game.id],c=game.cur;
+  const head='<div class="game-bar fade"><button class="btn btn-ghost btn-sm" type="button" data-act="gameQuit">'+icon('x')+' Sair</button><b>'+g.title+'</b><div class="game-score">'+(game.id==='memory'?'<span>'+game.moves+' jogadas</span><span>'+game.found.size+'/6 pares</span>':'<span>'+icon('spark')+game.score+' pts</span>'+(game.streak>=2?'<span class="combo">🔥 '+game.streak+' seguidos</span>':''))+'</div>'+(g.time?'<span class="game-clock" id="gameClock">'+Math.ceil(gameLeft()/1000)+'s</span>':'')+'</div>'+(g.time?'<div class="progress game-progress"><i id="gameBar" style="width:'+(gameLeft()/(g.time*1000)*100)+'%"></i></div>':'');
+  let body='';
+  if(game.id==='speed')body='<div class="card game-q '+(game.flash||'')+'"><small>'+esc(c.t)+'</small><h2>'+esc(c.q)+'</h2></div><div class="game-opts">'+c.choices.map((x,i)=>'<button type="button" class="game-opt'+(game.flash&&x===c.a?' right':'')+'" data-act="gamePick" data-arg="'+i+'"'+(game.lock?' disabled':'')+'><span class="kbd">'+(i+1)+'</span>'+esc(x)+'</button>').join('')+'</div>'+(game.flash==='bad'?'<p class="game-why">'+esc(c.why||'Resposta certa: '+c.a)+'</p>':'');
+  else if(game.id==='tf')body='<div class="card game-q '+(game.flash||'')+'"><small>'+esc(c.t)+'</small><h2>'+esc(c.q)+'</h2><div class="tf-shown">'+esc(c.shown)+'</div></div><div class="tf-btns"><button type="button" class="game-opt tf-no" data-act="gameTF" data-arg="0"'+(game.lock?' disabled':'')+'>'+icon('x')+' Falso <span class="kbd">←</span></button><button type="button" class="game-opt tf-yes" data-act="gameTF" data-arg="1"'+(game.lock?' disabled':'')+'>'+icon('check')+' Verdadeiro <span class="kbd">→</span></button></div>'+(game.flash==='bad'?'<p class="game-why">'+(c.truth?'Era verdadeiro. ':'Era falso: a resposta é '+esc(c.a)+'. ')+esc(c.why||'')+'</p>':'');
+  else if(game.id==='math')body='<div class="card game-q math '+(game.flash||'')+'"><small>Quanto é</small><h2 class="math-q">'+esc(c.q)+'</h2><form data-submit="gameMath" class="math-form"><input class="input" id="mathIn" name="v" inputmode="decimal" autocomplete="off" placeholder="Sua resposta" aria-label="Resposta"'+(game.lock?' disabled':'')+'><button class="btn btn-primary btn-lg">OK</button></form></div>'+(game.flash==='bad'?'<p class="game-why">Resposta: '+esc(String(c.a).replace('.',','))+'</p>':'');
+  else body='<div class="mem-grid">'+game.cards.map((x,i)=>{const open=game.open.includes(i)||game.found.has(x.p);return '<button type="button" class="mem-card'+(open?' open':'')+(game.found.has(x.p)?' done':'')+' '+x.kind+'" data-act="gameFlip" data-arg="'+i+'"'+(open||game.lock?' disabled':'')+' aria-label="'+(open?esc(x.text):'Carta virada')+'"><span>'+(open?esc(x.text):'?')+'</span></button>'}).join('')+'</div>';
+  return head+'<div class="game-stage">'+body+'</div>'}
+function gameEndView(){const g=GAMES[game.id],gs=gamesState(),mem=game.id==='memory',val=mem?game.moves:game.score;
+  return '<div class="card game-end fade"><span class="game-ico big '+g.cls+'">'+icon(game.record?'spark':g.icon)+'</span><small>'+g.title+'</small><div class="end-score">'+val+'<span>'+(mem?' jogadas':' pontos')+'</span></div>'+(game.record?'<span class="badge badge-brand">Novo recorde!</span>':gs.best[game.id]!=null?'<span class="badge">Recorde: '+gs.best[game.id]+'</span>':'')
+  +'<div class="end-stats"><div><b>'+game.right+'</b><small>acertos</small></div><div><b>'+game.wrong+'</b><small>erros</small></div><div><b>'+game.best+'</b><small>maior sequência</small></div><div><b>+'+(game.right*2+(mem?20:0))+'</b><small>XP</small></div></div>'
+  +'<div class="row-wrap" style="justify-content:center">'+button('gamePlay','Jogar de novo',game.id,'btn btn-grad btn-lg','reset')+button('gameQuit','Outros jogos','','btn btn-lg')+'</div></div>'
+  +(game.miss.length?'<div class="card fade"><div class="card-title" style="margin-bottom:10px">'+icon('review')+' Revise o que errou</div>'+game.miss.slice(0,12).map(m=>'<div class="miss-row"><b>'+esc(m.q)+'</b><span>Resposta: '+esc(m.a)+'</span>'+(m.why?'<small>'+esc(m.why)+'</small>':'')+'</div>').join('')+'</div>':'')}
+function vGames(){if(page!=='jogos')return;view.innerHTML=!game?gameHub():game.over?gameEndView():gamePlayView();if(game&&game.id==='math'&&!game.over&&!game.lock)$('#mathIn')?.focus()}
+Object.assign(C,{gameTopic:el=>{gameTopic=el.value}});
+Object.assign(A,{
+  gamePlay:id=>gameStart(id),
+  gameQuit:()=>{gameStop();game=null;vGames()},
+  gamePick:i=>{const c=game?.cur;if(c)gameAnswer(c.choices[+i]===c.a)},
+  gameTF:v=>{const c=game?.cur;if(c)gameAnswer((v==='1')===c.truth)},
+  gameFlip:i=>{if(!game||game.lock)return;i=+i;if(game.open.includes(i))return;game.open.push(i);if(game.open.length===2){game.moves++;const [a,b]=game.open.map(k=>game.cards[k]);
+    if(a.p===b.p&&a.kind!==b.kind){game.found.add(a.p);game.right++;game.streak++;game.best=Math.max(game.best,game.streak);game.open=[];if(game.found.size===6){vGames();setTimeout(gameOver,500);return}}
+    else{game.wrong++;game.streak=0;game.lock=true;setTimeout(()=>{if(!game)return;game.open=[];game.lock=false;vGames()},900)}}vGames()}
+});
+Object.assign(S,{gameMath:f=>{if(!game||game.lock)return;const raw=f.elements.v.value.trim().replace(',','.');if(!raw)return;const v=Number(raw);gameAnswer(Math.abs(v-game.cur.a)<1e-9,raw.replace('.',','))}});
+document.addEventListener('keydown',e=>{if(page!=='jogos'||!game||game.over||game.lock||modal.open||cmdk.open||e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.matches?.('input,textarea,select'))return;
+  if(game.id==='speed'&&/^[1-3]$/.test(e.key)){e.preventDefault();A.gamePick(+e.key-1)}
+  else if(game.id==='tf'&&['ArrowLeft','ArrowRight','f','F','v','V'].includes(e.key)){e.preventDefault();A.gameTF(/ArrowRight|v/i.test(e.key)?'1':'0')}
+  else if(e.key==='Escape'){A.gameQuit()}});
+
 /* =========================================================
    Resolver por foto — câmera/imagem → OCR → IA explica
    ========================================================= */
@@ -2460,26 +2660,51 @@ const solver={img:'',canvas:null,text:'',busy:false,phase:'',pct:0,result:null,t
 const SOLVER_SECTIONS=[['Resposta','check','ok'],['Matéria','book','info'],['Passo a passo','plan',''],['Por que essa é a resposta','info','teal'],['Entendendo a matéria','spark',''],['Alternativas erradas','x','flame'],['Dica para a prova','target','ok']];
 function solverHistory(){if(!Array.isArray(state.solver))state.solver=[];state.solver=state.solver.filter(x=>x&&typeof x.q==='string'&&typeof x.a==='string').slice(-20);return state.solver}
 async function solverPrep(file,rot){
-  const bmp=await createImageBitmap(file),side=Math.max(bmp.width,bmp.height),scale=Math.min(1,2200/side);
+  const bmp=await createImageBitmap(file),side=Math.max(bmp.width,bmp.height),scale=Math.min(1,2600/side);
   const w=Math.round(bmp.width*scale),h=Math.round(bmp.height*scale),turn=rot%180!==0,c=document.createElement('canvas');
-  c.width=turn?h:w;c.height=turn?w:h;const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.35) brightness(1.05)';
+  c.width=turn?h:w;c.height=turn?w:h;const x=c.getContext('2d');x.imageSmoothingQuality='high';
   x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/180);x.drawImage(bmp,-w/2,-h/2,w,h);bmp.close?.();return c}
+function solverCropCanvas(){const c=solver.canvas,r=solver.crop;if(!r)return c;const x=Math.round(r.x*c.width),y=Math.round(r.y*c.height),w=Math.max(20,Math.round(r.w*c.width)),h=Math.max(20,Math.round(r.h*c.height));const o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').drawImage(c,x,y,w,h,0,0,w,h);return o}
 async function solverLoad(file){
-  if(!file)return;if(!file.type.startsWith('image/'))return toast('Escolha uma imagem (foto da questão).','error');if(file.size>15*1024*1024)return toast('Imagem acima de 15 MB.','error');
-  solver.file=file;solver.rot=0;solver.result=null;await solverRead()}
+  if(!file)return;if(!file.type.startsWith('image/'))return toast('Escolha uma imagem (foto da questão).','error');if(file.size>20*1024*1024)return toast('Imagem acima de 20 MB.','error');
+  solver.file=file;solver.rot=0;solver.crop=null;solver.result=null;solver.conf=null;solver.sharp=null;await solverRead()}
 async function solverRead(){
-  if(!solver.file||solver.busy)return;solver.busy=true;solver.phase='Preparando a imagem…';solver.pct=0;vSolver();let worker=null;
+  if(!solver.file||solver.busy)return;solver.busy=true;solver.cropMode=false;solver.phase='Preparando a imagem…';solver.pct=0;vSolver();let worker=null;
   try{
-    solver.canvas=await solverPrep(solver.file,solver.rot);solver.img=solver.canvas.toDataURL('image/jpeg',.82);
+    solver.canvas=await solverPrep(solver.file,solver.rot);solver.img=solver.canvas.toDataURL('image/jpeg',.85);
+    const src=solverCropCanvas();solver.sharp=ocrSharpness(src);
+    solver.phase='Melhorando nitidez e iluminação…';vSolver();await new Promise(r=>setTimeout(r,30));
+    const enh=ocrEnhance(src);
     solver.phase='Carregando leitor de texto…';vSolver();
-    const lib=await campusOCR();
-    worker=await lib.createWorker('por+eng',1,{logger:m=>{if(m.status==='recognizing text'){solver.pct=Math.round(m.progress*100);solver.phase='Lendo a questão… '+solver.pct+'%';const el=$('#solverPhase');if(el)el.textContent=solver.phase;const bar=$('#solverBar');if(bar)bar.style.width=solver.pct+'%'}}});
+    const lib=await campusOCR();let pass=1;
+    worker=await lib.createWorker('por+eng',1,{logger:m=>{if(m.status==='recognizing text'){solver.pct=Math.round(m.progress*100);solver.phase=(pass===1?'Lendo a questão… ':'Tentando outra leitura… ')+solver.pct+'%';const el=$('#solverPhase');if(el)el.textContent=solver.phase;const bar=$('#solverBar');if(bar)bar.style.width=solver.pct+'%'}}});
+    await worker.setParameters({preserve_interword_spaces:'1'});
     solver.phase='Lendo a questão…';vSolver();
-    const r=await worker.recognize(solver.canvas);solver.text=r.data.text.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
-    if(!solver.text)toast('Não consegui ler texto. Tente outra foto, mais perto e com boa luz, ou digite a questão.','error');
-    else toast('Texto lido. Confira e corrija antes de resolver.','ok');
+    let best=(await worker.recognize(enh.soft)).data;
+    if(best.confidence<70){pass=2;await worker.setParameters({tessedit_pageseg_mode:'6'});const d2=(await worker.recognize(enh.soft)).data;if(d2.confidence>best.confidence)best=d2;
+      if(best.confidence<55){const d3=(await worker.recognize(enh.binary)).data;if(d3.confidence>best.confidence)best=d3}}
+    solver.conf=Math.round(best.confidence);
+    solver.text=best.text.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+    if(!solver.text)toast('Não consegui ler texto. Recorte só a questão ou tire outra foto mais perto e com boa luz.','error');
+    else if(solver.conf<60)toast('Leitura incerta. Use “Corrigir texto com IA” ou ajuste o texto.','info');
+    else toast('Texto lido. Confira antes de resolver.','ok');
   }catch(e){toast('Falha ao ler a foto: '+e.message+'. Você pode digitar a questão.','error')}
   finally{try{if(worker)await worker.terminate()}catch{}solver.busy=false;solver.phase='';if(page==='foto')vSolver()}}
+function solverQuality(){if(solver.busy||solver.conf==null)return '';const low=solver.conf<60,blur=solver.sharp!=null&&solver.sharp<45&&solver.conf<75;
+  if(!blur&&!low)return '<div class="sol-quality good">'+icon('check')+'<span>Leitura com <b>'+solver.conf+'%</b> de confiança. Confira mesmo assim.</span></div>';
+  return '<div class="sol-quality warn">'+icon('info')+'<span>'+(blur?'<b>A foto parece borrada.</b> ':'')+(low?'Leitura com só <b>'+solver.conf+'%</b> de confiança. ':'')+'Dicas: recorte só a questão, segure o celular parado, aproxime até o texto ocupar a tela e evite sombra. Ou toque em <b>Corrigir texto com IA</b>.</span></div>'}
+async function solverFix(){const ta=$('#solverText');if(ta)solver.text=ta.value;const q=solver.text.trim();if(q.length<8)return toast('Não há texto para corrigir.','info');if(!aiReady()){accountDialog();return}
+  solver.busy=true;solver.phase='Corrigindo o texto com IA…';solver.pct=60;vSolver();
+  try{const out=await api([{role:'system',content:'Você recebe o texto de uma questão de prova lido por OCR de uma foto, com erros de leitura. Reescreva a questão corrigida em português do Brasil, fiel ao original: corrija letras trocadas, palavras quebradas, números, símbolos matemáticos e acentos. Não resolva a questão nem acrescente conteúdo. Coloque cada alternativa em uma linha começando com a letra, ex.: "A) ...". Se um trecho essencial for impossível de reconstruir, escreva [ilegível]. Responda somente com o texto corrigido.'},{role:'user',content:q.slice(0,9000)}],.1);
+    solver.text=out.replace(/^```\w*\n?|```$/g,'').trim();solver.conf=Math.max(solver.conf||0,80);toast('Texto corrigido. Confira antes de resolver.','ok')}
+  catch(e){toast('Não foi possível corrigir: '+e.message,'error')}finally{solver.busy=false;solver.phase='';vSolver()}}
+function solverCropBind(){const box=$('#solverCrop');if(!box)return;const img=box.querySelector('img'),rectEl=box.querySelector('.sol-crop-rect');let st=null;
+  const pos=e=>{const r=img.getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1)}};
+  const draw=c=>{rectEl.hidden=false;rectEl.style.left=c.x*100+'%';rectEl.style.top=c.y*100+'%';rectEl.style.width=c.w*100+'%';rectEl.style.height=c.h*100+'%'};
+  box.onpointerdown=e=>{e.preventDefault();box.setPointerCapture(e.pointerId);st=pos(e)};
+  box.onpointermove=e=>{if(!st)return;const p=pos(e);solver.cropDraft={x:Math.min(st.x,p.x),y:Math.min(st.y,p.y),w:Math.abs(p.x-st.x),h:Math.abs(p.y-st.y)};draw(solver.cropDraft)};
+  box.onpointerup=()=>{st=null;const b=$('#solverCropOk');if(b)b.disabled=!(solver.cropDraft&&solver.cropDraft.w>.04&&solver.cropDraft.h>.03)};
+  if(solver.cropDraft)draw(solver.cropDraft)}
 function solverPrompt(){const depth={direta:'Seja direto e objetivo, mas sem pular passos importantes.',detalhada:'Explique com clareza e detalhes, como um bom professor de cursinho.',zero:'Explique como para alguém que nunca estudou o assunto: comece do básico, defina cada termo e use analogias simples.'}[solver.depth];
   return 'Você é um professor brasileiro que resolve questões de prova (ENEM, vestibular e escola). O texto da questão veio de uma foto lida por OCR e pode ter erros de leitura: interprete o sentido, corrija mentalmente e avise se algo essencial estiver ilegível. '+depth+' Confira contas, unidades e sinais antes de responder. Responda em português do Brasil, em Markdown, com exatamente estas seções, nesta ordem, cada uma começando com "## ":\n## Resposta\n(uma linha com a resposta final; em múltipla escolha, a letra e o conteúdo, ex.: "C) 12 m/s")\n## Matéria\n(uma linha: disciplina · conteúdo, ex.: "Física · Cinemática")\n## Passo a passo\n(resolução numerada mostrando as contas)\n## Por que essa é a resposta\n(justificativa do raciocínio)\n## Entendendo a matéria\n(explique o conceito por trás da questão, com um exemplo simples)\n## Alternativas erradas\n(por que cada alternativa incorreta está errada; se não houver alternativas, escreva "Questão sem alternativas.")\n## Dica para a prova\n(1 ou 2 dicas práticas)'}
 function solverParse(raw){const parts={};let cur=null;for(const line of String(raw).split('\n')){const h=line.match(/^\s*(?:#{1,4}\s*|\*\*)(.+?)(?:\*\*)?\s*:?\s*$/);const name=h&&SOLVER_SECTIONS.find(([n])=>norm(h[1]).startsWith(norm(n).slice(0,12)));if(name){cur=name[0];parts[cur]='';continue}if(cur)parts[cur]+=line+'\n';else{parts._pre=(parts._pre||'')+line+'\n'}}
@@ -2508,10 +2733,12 @@ function vSolver(){
   const ready=aiReady(),busy=solver.busy;
   view.innerHTML=pageHead()+tabs+'<div class="solver-grid">'
   +'<section class="card solver-capture fade">'
-    +(solver.img?'<div class="sol-preview"><img src="'+solver.img+'" alt="Foto da questão"><div class="sol-preview-bar">'+button('solverRotate','Girar','','btn btn-sm btn-glass','reset')+'<label class="btn btn-sm btn-glass">'+icon('upload')+'Trocar<input type="file" accept="image/*" hidden data-change="solverFile"'+(busy?' disabled':'')+'></label></div></div>'
-      :'<div class="sol-drop" id="solverDrop"><span class="sol-cam">'+icon('camera')+'</span><b>Fotografe a questão</b><p>Enquadre só a questão, com boa luz e o texto reto. Funciona com enunciado e alternativas.</p><div class="row-wrap" style="justify-content:center"><label class="btn btn-grad btn-lg">'+icon('camera')+'Tirar foto<input type="file" accept="image/*" capture="environment" hidden data-change="solverFile"></label><label class="btn btn-lg">'+icon('upload')+'Escolher imagem<input type="file" accept="image/*" hidden data-change="solverFile"></label></div><small class="hide-sm">ou arraste uma imagem para cá · cole com Ctrl+V</small></div>')
+    +(solver.img?(solver.cropMode?'<div class="sol-preview cropping"><div class="crop-wrap" id="solverCrop"><img src="'+solver.img+'" alt="Foto da questão" draggable="false"><div class="sol-crop-rect" hidden></div></div><span class="sol-crop-hint">Arraste para marcar só a questão</span><div class="sol-preview-bar">'+button('solverCropCancel','Cancelar','','btn btn-sm btn-glass','x')+'<button class="btn btn-sm btn-white" type="button" id="solverCropOk" data-act="solverCropOk" disabled>'+icon('check')+'Ler esta área</button></div></div>'
+      :'<div class="sol-preview"><div class="crop-wrap"><img src="'+solver.img+'" alt="Foto da questão">'+(solver.crop?'<div class="sol-crop-rect" style="left:'+solver.crop.x*100+'%;top:'+solver.crop.y*100+'%;width:'+solver.crop.w*100+'%;height:'+solver.crop.h*100+'%"></div>':'')+'</div><div class="sol-preview-bar">'+button('solverCrop','Recortar','','btn btn-sm btn-glass','edit')+button('solverRotate','Girar','','btn btn-sm btn-glass','reset')+'<label class="btn btn-sm btn-glass">'+icon('upload')+'Trocar<input type="file" accept="image/*" hidden data-change="solverFile"'+(busy?' disabled':'')+'></label></div></div>')+solverQuality()
+      :'<div class="sol-drop" id="solverDrop"><span class="sol-cam">'+icon('camera')+'</span><b>Fotografe a questão</b><p>Aproxime até a questão ocupar a tela, com boa luz e o celular parado. Depois você pode recortar só a parte certa.</p><div class="row-wrap" style="justify-content:center"><label class="btn btn-grad btn-lg">'+icon('camera')+'Tirar foto<input type="file" accept="image/*" capture="environment" hidden data-change="solverFile"></label><label class="btn btn-lg">'+icon('upload')+'Escolher imagem<input type="file" accept="image/*" hidden data-change="solverFile"></label></div><small class="hide-sm">ou arraste uma imagem para cá · cole com Ctrl+V</small></div>')
     +(busy?'<div class="sol-phase"><span id="solverPhase">'+esc(solver.phase)+'</span><div class="progress"><i id="solverBar" style="width:'+(solver.pct||8)+'%"></i></div></div>':'')
     +'<label class="field" style="margin-top:16px"><span>Texto da questão <small class="hint">(confira e corrija o que a leitura errou)</small></span><textarea class="input sol-text" id="solverText" rows="7" maxlength="9000" placeholder="O texto lido da foto aparece aqui. Você também pode digitar ou colar a questão.">'+esc(solver.text)+'</textarea></label>'
+    +(solver.text&&!busy?'<div class="sol-tools">'+button('solverFix','Corrigir texto com IA','','btn btn-sm','spark')+'</div>':'')
     +'<div class="sol-depth"><span>Explicação</span><div class="seg" role="radiogroup">'+[['direta','Direta'],['detalhada','Detalhada'],['zero','Do zero']].map(([k,l])=>'<button type="button" role="radio" aria-checked="'+(solver.depth===k)+'" class="'+(solver.depth===k?'on':'')+'" data-act="solverDepth" data-arg="'+k+'">'+l+'</button>').join('')+'</div></div>'
     +(busy&&solver.ctl?button('solverStop','Parar','','btn btn-lg w-full','x'):'<button class="btn btn-grad btn-lg w-full" type="button" data-act="solverSolve"'+(busy?' disabled':'')+'>'+icon('spark')+' Resolver e explicar</button>')
     +(ready?'':'<p class="hint" style="margin-top:10px;text-align:center">Para resolver com IA, '+button('studyAccount','entre na sua conta StudyAI','','text-link')+'.</p>')
@@ -2519,6 +2746,7 @@ function vSolver(){
   +'<div class="solver-result" id="solverResult">'+(solver.result?solverResultHtml(solver.result):busy&&solver.ctl?'<section class="card sol-wait fade"><div class="typing"><i></i><i></i><i></i></div><b>Resolvendo a questão…</b><p class="hint">Conferindo as contas e preparando a explicação da matéria.</p></section>'
     :'<section class="card sol-how fade"><h2>Como funciona</h2>'+[['camera','Fotografe','Tire foto da questão ou envie uma imagem.'],['edit','Confira o texto','A leitura é feita no seu aparelho; corrija o que sair errado.'],['spark','Resolva','A IA mostra a resposta, o passo a passo e o porquê.'],['book','Entenda a matéria','Explicação do conceito e das alternativas erradas.']].map(([i,t,d],n)=>'<div class="how-step"><span class="qi">'+icon(i)+'</span><div><b>'+(n+1)+'. '+t+'</b><small>'+d+'</small></div></div>').join('')+'</section>')+'</div>'
   +'</div>';
+  solverCropBind();
   const drop=$('#solverDrop');if(drop){drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');solverLoad(e.dataTransfer.files[0])}}
 }
 document.addEventListener('paste',e=>{if(page!=='foto'||solver.busy)return;const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();solverLoad(f)}});
@@ -2526,10 +2754,14 @@ Object.assign(C,{solverFile:el=>{const f=el.files[0];el.value='';solverLoad(f)}}
 Object.assign(A,{
   solverTab:k=>{solver.tab=k;vSolver()},
   solverDepth:k=>{const ta=$('#solverText');if(ta)solver.text=ta.value;solver.depth=k;vSolver()},
-  solverRotate:()=>{const ta=$('#solverText');if(ta)solver.text=ta.value;solver.rot=(solver.rot+90)%360;solverRead()},
+  solverRotate:()=>{solver.rot=(solver.rot+90)%360;solver.crop=null;solverRead()},
   solverSolve:()=>solverSolve(),
+  solverFix:()=>solverFix(),
+  solverCrop:()=>{const ta=$('#solverText');if(ta)solver.text=ta.value;solver.cropMode=true;solver.cropDraft=null;vSolver()},
+  solverCropCancel:()=>{solver.cropMode=false;solver.cropDraft=null;vSolver()},
+  solverCropOk:()=>{const d=solver.cropDraft;if(!d||d.w<.04||d.h<.03)return;solver.crop=d;solver.cropDraft=null;solver.cropMode=false;solverRead()},
   solverStop:()=>solver.ctl?.abort(),
-  solverNew:()=>{Object.assign(solver,{img:'',canvas:null,text:'',result:null,file:null,rot:0});vSolver();window.scrollTo(0,0)},
+  solverNew:()=>{Object.assign(solver,{img:'',canvas:null,text:'',result:null,file:null,rot:0,crop:null,conf:null,sharp:null,cropMode:false});vSolver();window.scrollTo(0,0)},
   solverOpen:id=>{const h=solverHistory().find(x=>x.id===id);if(!h)return;Object.assign(solver,{tab:'resolver',img:'',file:null,text:h.q,result:{q:h.q,raw:h.a,parts:solverParse(h.a),at:h.at}});vSolver()},
   solverNote:()=>{const r=solver.result;if(!r)return;const subj=(r.parts['Matéria']||'Questão').split('\n')[0];const n={id:uid(),title:('Questão · '+subj).slice(0,120),body:'## Questão\n'+r.q+'\n\n'+r.raw,updated:Date.now()};state.notes.push(n);state.activeNote=n.id;save();toast('Salvo em Anotações.','ok')},
   solverMentor:()=>{const r=solver.result;if(!r)return;state.chat.push({role:'user',content:'Resolva e explique esta questão:\n'+r.q.slice(0,3000),source:'',refs:[],refsVisible:false,at:Date.now()},{role:'ai',content:r.raw,source:'',refs:[],refsVisible:false,at:Date.now()});state.chat=state.chat.slice(-200);save();go('chat');toast('Continue perguntando sobre a questão no Mentor.','ok')}
@@ -2600,7 +2832,7 @@ function vTools(){
   const misses=state.mistakes.filter(x=>!x.done).length,st=srsStats();
   const groups=[['Estudar com IA',[['foto','camera','flame','Resolver por foto','Fotografe a questão e entenda a resolução.'],['chat','spark','','Mentor IA','Tire dúvidas e resolva exercícios.'],['adaptive','target','teal','Adaptive','Treino guiado pelos seus erros.'],['campus','book','teal','Campus','Estúdio IA, laboratório e gráficos.']]],
     ['Preparação ENEM',[['enem','exam','info','Simulados ENEM','Provas anteriores do Inep.'],['redacao','pen','ok','Redação','Escreva e revise pelas 5 competências.'],['erros','review','flame','Caderno de erros',misses?misses+(misses===1?' questão pendente':' questões pendentes'):'Refaça o que errou.']]],
-    ['Praticar e organizar',[['cards','cards','info','Flashcards',st.due?st.due+' para revisar hoje':'Repetição espaçada.'],['quiz','quiz','','Quiz','Teste rápido de qualquer tema.'],['notes','notes','ok','Anotações','Resumos com pré-visualização.'],['plan','plan','','Planejamento','Tarefas por dia e prioridade.'],['timer','timer','flame','Pomodoro','Foco com meta e som ambiente.']]]];
+    ['Praticar e organizar',[['jogos','game','flame','Jogos','Corrida, memória, V ou F e cálculo.'],['cards','cards','info','Flashcards',st.due?st.due+' para revisar hoje':'Repetição espaçada.'],['quiz','quiz','','Quiz','Teste rápido de qualquer tema.'],['notes','notes','ok','Anotações','Resumos com pré-visualização.'],['plan','plan','','Planejamento','Tarefas por dia e prioridade.'],['timer','timer','flame','Pomodoro','Foco com meta e som ambiente.']]]];
   view.innerHTML=pageHead('<button class="btn" type="button" data-act="cmdk">'+icon('search')+' Buscar</button>')+homeTabs('ferramentas')+groups.map(([title,items])=>`<section class="tool-group fade"><h2>${title}</h2><div class="quick-grid">${items.map(([id,i,c,l,d])=>`<a class="quick" href="#/${id}"><span class="qi ${c}">${icon(i)}</span><span><b>${l}</b><small>${esc(d)}</small></span></a>`).join('')}</div></section>`).join('');
 }
 function goalDialog(){openDialog('<form class="dlg" data-submit="goals"><h2>Metas de estudo</h2><p>A meta diária soma os minutos de foco do Pomodoro.</p>'

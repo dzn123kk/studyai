@@ -14,3 +14,5 @@ Abra `index.html` no navegador. Os dados ficam salvos no armazenamento local do 
 - Planejamento com adição rápida (termine com "amanhã" para agendar) e botão para iniciar foco em uma tarefa.
 - Anotações com pré-visualização em Markdown.
 - Resolver por foto: tire foto da questão, o texto é lido no aparelho (OCR), e a IA mostra resposta, passo a passo, o porquê, a matéria, as alternativas erradas e uma dica; com histórico, salvar nas anotações e continuar no Mentor.
+- Leitura de foto reforçada: correção de iluminação, nitidez e contraste antes do OCR, segunda leitura automática quando a confiança é baixa, recorte da questão, aviso de foto borrada e "Corrigir texto com IA".
+- Jogos para aprender: Corrida de 60 segundos, Verdadeiro ou falso, Jogo da memória e Cálculo relâmpago, com recordes e XP.
