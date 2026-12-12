@@ -1050,6 +1050,60 @@ html[data-theme=dark] .card{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18p
   .enem-new .card-head{flex-direction:column;align-items:stretch;gap:14px}.enem-new .card-head .btn{width:100%}
   .campus-chips{flex-wrap:nowrap!important;margin-right:-18px;padding-right:18px}
 }
+
+/* ---------- 4.3: desafio, conquistas, nota, fórmulas, menu ---------- */
+.nav-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;cursor:pointer;text-align:left;font:inherit;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#6d7299}
+.nav-toggle:hover{color:#b7bbdb}
+.nav-chev{width:13px;height:13px;transform:rotate(90deg);transition:transform .2s}
+.nav-toggle[aria-expanded=false] .nav-chev{transform:rotate(0)}
+.daily{margin-top:16px}
+.daily-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.daily-head h2{font-size:16px!important}.daily-head small{color:var(--muted);font-size:12.5px}
+.daily-head .badge{margin-left:auto}
+.daily-q{font-size:16px;font-weight:650;margin-bottom:12px;line-height:1.45}
+.daily-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.daily-opt{min-height:50px;padding:10px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);font:inherit;font-weight:650;font-size:14.5px;color:var(--text);cursor:pointer;transition:transform .12s,border-color .12s}
+.daily-opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--brand-2)}
+.daily-opt.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.daily-opt:disabled{cursor:default}
+.daily-why{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13.5px;color:var(--text-2);background:var(--surface-2);padding:10px 12px;border-radius:12px}
+.daily-why .i{width:16px;height:16px;flex:none;margin-top:2px;color:var(--brand-ink)}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.medal{display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 10px;border-radius:16px;background:var(--surface-2);border:1px solid var(--border);opacity:.55;filter:grayscale(1)}
+.medal.got{opacity:1;filter:none;background:var(--grad-soft);border-color:color-mix(in srgb,var(--brand) 25%,var(--border))}
+.medal-ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);color:var(--muted);margin-bottom:4px}
+.medal.got .medal-ico{background:var(--grad);color:#fff;box-shadow:0 10px 20px -10px #6a5cff}
+.medal b{font-size:13px}.medal small{font-size:11.5px;color:var(--muted);line-height:1.35}
+.chip-check{display:flex;flex-wrap:wrap;gap:8px}
+.chip-check label{cursor:pointer}
+.chip-check input{position:absolute;opacity:0;pointer-events:none}
+.chip-check span{display:inline-block;padding:8px 12px;border-radius:12px;border:1px solid var(--border);font-size:13px;font-weight:650;color:var(--text-2);background:var(--surface)}
+.chip-check input:checked+span{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-ink)}
+.chip-check input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nota-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.nota-rows{display:grid;gap:8px}
+.nota-row{display:grid;grid-template-columns:minmax(0,1fr) 120px 80px;gap:10px;align-items:center;font-weight:650;font-size:14px}
+.nota-row.head{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nota-row .input{text-align:center}
+.nota-result{position:sticky;top:84px;text-align:center}
+.nota-result small{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.nota-big{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.nota-result>p{color:var(--muted);font-size:13.5px}
+.nota-gap{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px;padding:12px;border-radius:14px;font-size:14px}
+.nota-gap.ok{background:var(--ok-soft);color:var(--ok)}.nota-gap.bad{background:var(--warn-soft);color:var(--warn)}
+.nota-gap .i{width:17px;height:17px}
+.formula-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.formula-top .subtabs-seg small{opacity:.6;font-weight:700}
+.formula-search{min-width:min(280px,100%)}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.formula{display:grid;gap:6px;align-content:start}
+.formula small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.formula h3{font-size:15px}
+.formula-eq{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:17px;font-weight:700;padding:12px 14px;border-radius:12px;background:var(--grad-soft);color:var(--brand-ink);overflow-x:auto;white-space:nowrap}
+.formula p{color:var(--muted);font-size:13px}
+@media (max-width:980px){.nota-grid{grid-template-columns:1fr}.nota-result{position:static}}
+@media (max-width:780px){.daily-opts{grid-template-columns:1fr}.nota-row{grid-template-columns:minmax(0,1fr) 96px 64px;font-size:13px}.grid-2{grid-template-columns:1fr}.formula-top{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
@@ -1520,7 +1574,7 @@ function essayVersion(id){
 const KEY='studyai_v2';
 function read(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch{return f}}
 function defaults(){return{...studioDefaults(),v:2,tasks:[],notes:[],activeNote:null,chat:[],library:[],attempts:[],reviews:0,focusLog:{},sessionLog:{},legacyMinutes:0,days:[],
-  timer:{mode:'focus',left:null,end:0,cycles:0},deck:null,quiz:null,srs:{},solver:[],games:{best:{},played:0,xp:0},
+  timer:{mode:'focus',left:null,end:0,cycles:0},deck:null,quiz:null,srs:{},solver:[],games:{best:{},played:0,xp:0},daily:{},badges:[],sisu:{},
   prefs:{name:'',theme:'auto',focus:25,short:5,long:15,sound:true,autoNext:false,lastSource:'',goal:60,examDate:'',ambient:'off',ambientVol:40}}}
 function validRow(r){return Array.isArray(r)&&r.length===5&&r.every(v=>typeof v==='string'&&v.trim())&&new Set(r.slice(1,4).map(x=>norm(x.trim()))).size===3}
 function validSession(s,cards){return s&&typeof s==='object'&&Array.isArray(s.items)&&s.items.length>0&&s.items.every(it=>it&&typeof it.q==='string'&&typeof it.a==='string'&&Array.isArray(it.choices))&&Number.isInteger(s.i)&&s.i>=0&&s.i<=s.items.length&&(cards?Array.isArray(s.retry):Array.isArray(s.answers))}
@@ -1543,6 +1597,10 @@ function normalize(s){
   o.prefs.goal=clamp(Math.round(+o.prefs.goal||60),10,600);o.prefs.examDate=isISO(o.prefs.examDate)?o.prefs.examDate:'';
   if(!['off','white','brown','rain'].includes(o.prefs.ambient))o.prefs.ambient='off';o.prefs.ambientVol=clamp(Math.round(+o.prefs.ambientVol||40),0,100);
   if(!o.srs||typeof o.srs!=='object'||Array.isArray(o.srs))o.srs={};
+  {const d={};if(o.daily&&typeof o.daily==='object')for(const [k,v] of Object.entries(o.daily))if(isISO(k)&&typeof v==='boolean')d[k]=v;o.daily=d}
+  o.badges=Array.isArray(o.badges)?o.badges.filter(x=>typeof x==='string').slice(0,60):[];
+  {const z={};if(o.sisu&&typeof o.sisu==='object')for(const [k,v] of Object.entries(o.sisu))if(/^(w_)?(lc|ch|cn|mt|red)$|^cut$/.test(k))z[k]=String(v).slice(0,8);o.sisu=z}
+  o.prefs.navClosed=Array.isArray(o.prefs.navClosed)?o.prefs.navClosed.filter(n=>[0,1,2].includes(n)):[];
   {const g=o.games&&typeof o.games==='object'?o.games:{};const best={};for(const k of['speed','tf','memory','math'])if(Number.isFinite(+g.best?.[k])&&g.best[k]!==null&&g.best[k]!=='')best[k]=Math.max(0,Math.round(+g.best[k]));o.games={best,played:Math.max(0,Math.round(+g.played||0)),xp:Math.max(0,Math.round(+g.xp||0))}}
   for(const [k,v] of Object.entries(o.srs)){if(!v||!Number.isInteger(v.box)||v.box<0||v.box>5||!isISO(v.due))delete o.srs[k]}
   const t=o.timer;if(!MODES[t.mode]){o.timer=d.timer}else{t.end=+t.end||0;t.left=t.left==null?null:clamp(Math.round(+t.left)||0,1,180*60);t.cycles=Math.max(0,+t.cycles||0)}
@@ -1631,11 +1689,13 @@ ferramentas:{label:'Ferramentas',icon:'book',eyebrow:'Tudo em um lugar',title:'F
 plan:{label:'Planejamento',icon:'plan',group:0,eyebrow:'Organização',title:'Plano de estudos',lead:'Distribua os conteúdos pela semana e acompanhe suas entregas.'},
 timer:{label:'Pomodoro',icon:'timer',group:0,eyebrow:'Foco',title:'Sessão de foco',lead:'Alterne blocos de concentração com pausas para render mais e cansar menos.'},
 enem:{label:'ENEM',icon:'exam',group:1,eyebrow:'Provas anteriores',title:'Simulados ENEM',lead:'Abra o caderno, marque suas respostas e confira os acertos por área.'},
+nota:{label:'Calculadora de nota',icon:'target',group:1,eyebrow:'ENEM e SISU',title:'Calculadora de nota',lead:'Calcule sua média com os pesos do curso e compare com a nota de corte.'},
 simulado:{label:'Simulado',parent:'enem'},
 resultado:{label:'Resultado',parent:'enem'},
 redacao:{label:'Redação',icon:'pen',group:1,eyebrow:'Prática de escrita',title:'Oficina de redação',lead:'Escolha um tema, escreva e revise pelas cinco competências do ENEM.'},
 erros:{label:'Caderno de erros',icon:'review',group:1,eyebrow:'Revisão',title:'Caderno de erros',lead:'Refaça as questões que errou. Cada acerto vai para a lista de revisadas.'},
 adaptive:{label:'StudyAI Adaptive',icon:'review',group:2,eyebrow:'Aprendizado personalizado',title:'Seu professor adaptativo',lead:'Descubra o que revisar e evolua com treinos orientados por seus resultados.'},
+formulas:{label:'Fórmulas',icon:'book',group:2,eyebrow:'Consulta rápida',title:'Fórmulas essenciais',lead:'Matemática, Física e Química para o ENEM. Busque, revise e transforme em flashcards.'},
 jogos:{label:'Jogos',icon:'game',group:2,eyebrow:'Aprenda brincando',title:'Jogos para aprender',lead:'Partidas rápidas com os seus temas de estudo. Ganhe XP e bata seus recordes.'},
 foto:{label:'Resolver por foto',icon:'camera',group:2,eyebrow:'Tire foto e aprenda',title:'Resolver por foto',lead:'Fotografe uma questão: a IA mostra a resposta, explica o porquê e ensina a matéria.'},
 chat:{label:'Mentor',icon:'spark',group:2,eyebrow:'Mentor',title:'Mentor de estudos',lead:'Escolha uma explicação, um exercício ou um plano para o tempo que você tem.'},
@@ -1656,7 +1716,8 @@ function navItem(id){const p=PAGES[id],active=page==='ferramentas'?'home':PAGES[
 function renderChrome(){
   const ids=Object.keys(PAGES);
   const groups=['Meu espaço','Preparação ENEM','Estudar'];
-  $('#nav').innerHTML=groups.map((label,index)=>`<div class="nav-label">${label}</div><div class="nav">${ids.filter(id=>PAGES[id].group===index).map(navItem).join('')}</div>`).join('');
+  const closed=new Set(state.prefs.navClosed||[]),act=page==='ferramentas'?'home':PAGES[page].parent||page;
+  $('#nav').innerHTML=groups.map((label,index)=>{const items=ids.filter(id=>PAGES[id].group===index),shut=closed.has(index)&&!items.includes(act);return `<button type="button" class="nav-label nav-toggle" data-act="navGroup" data-arg="${index}" aria-expanded="${!shut}">${label}${icon('chevron','i nav-chev')}</button><div class="nav"${shut?' hidden':''}>${items.map(navItem).join('')}</div>`}).join('');
   $('#navFoot').innerHTML=navItem('settings');
   const lv=levelInfo();
   $('#sideNote').innerHTML='<div class="side-level"><div class="row"><b>Nível '+lv.level+'</b><span>'+lv.xp+' XP</span></div><div class="progress"><i style="width:'+(lv.into/lv.next*100)+'%"></i></div><div class="row"><span>'+icon('lock')+' Dados neste navegador</span></div></div>';
@@ -1674,7 +1735,7 @@ function renderChrome(){
 function head(eyebrow,title,lead,actions=''){return '<div class="page-head fade"><div><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1>'+(lead?'<p class="lead">'+lead+'</p>':'')+'</div>'+(actions?'<div class="head-actions">'+actions+'</div>':'')+'</div>'}
 function pageHead(actions){const p=PAGES[page];return head(esc(p.eyebrow),esc(p.title),esc(p.lead),actions)}
 const view=$('#view');
-function render(){document.body.classList.toggle('mentor-focus',page==='chat');renderChrome();({home:vHome,foto:vSolver,jogos:vGames,progresso:vProgress,ferramentas:vTools,campus:vCampus,enem:vEnem,simulado:vExam,resultado:vResult,redacao:vEssay,erros:vErrors,plan:vPlan,timer:vTimer,chat:vChat,adaptive:vAdaptive,cards:()=>vPractice('cards'),quiz:()=>vPractice('quiz'),notes:vNotes,settings:vSettings})[page]();tick()}
+function render(){document.body.classList.toggle('mentor-focus',page==='chat');renderChrome();({home:vHome,foto:vSolver,jogos:vGames,nota:vNota,formulas:vFormulas,progresso:vProgress,ferramentas:vTools,campus:vCampus,enem:vEnem,simulado:vExam,resultado:vResult,redacao:vEssay,erros:vErrors,plan:vPlan,timer:vTimer,chat:vChat,adaptive:vAdaptive,cards:()=>vPractice('cards'),quiz:()=>vPractice('quiz'),notes:vNotes,settings:vSettings})[page]();tick()}
 
 /* =========================================================
    Visão geral
@@ -1754,7 +1815,7 @@ function vPlan(){
   const list=groups.filter(g=>g[1].length).map(([n,items,c])=>'<div class="group-title '+(c||'')+'">'+n+' <span class="badge">'+items.length+'</span></div>'+items.map(taskRow).join('')).join('');
   const pct=all.length?Math.round(done.length/all.length*100):0;
   const todayCount=open.filter(x=>x.day===t).length,lateCount=open.filter(x=>x.day<t).length;
-  view.innerHTML=pageHead('<button class="btn btn-primary" type="button" data-act="taskNew">'+icon('plus')+' Nova tarefa</button>')
+  view.innerHTML=pageHead(button('planGen','Gerar cronograma','','btn','spark')+'<button class="btn btn-primary" type="button" data-act="taskNew">'+icon('plus')+' Nova tarefa</button>')
   +'<div class="plan-grid"><div class="card fade"><div class="card-head"><div class="seg" role="tablist">'
   +[['open','Pendentes'],['all','Todas'],['done','Concluídas']].map(([k,l])=>'<button type="button" role="tab" aria-selected="'+(planFilter===k)+'" class="'+(planFilter===k?'on':'')+'" data-act="planFilter" data-arg="'+k+'">'+l+'</button>').join('')+'</div></div>'
   +'<form class="quick-add" data-submit="quickTask"><input class="input" id="quickTaskInput" name="name" maxlength="200" placeholder="Adicionar rápido… (termine com “amanhã” para agendar)" aria-label="Adicionar tarefa rápida"><button class="btn btn-primary" aria-label="Adicionar">'+icon('plus')+'</button></form>'
@@ -2546,6 +2607,112 @@ Object.assign(A,{
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 /* Inicialização */
+/* =========================================================
+   StudyAI 4.3 — desafio diário, conquistas, cronograma,
+   calculadora de nota (SISU) e fórmulas
+   ========================================================= */
+/* ---------- Desafio diário ---------- */
+function dayHash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function dailyQuestion(d=today()){const rows=Object.entries(BANK).flatMap(([t,rs])=>rs.map(r=>({t,r})));if(!rows.length)return null;const x=rows[dayHash('daily'+d)%rows.length],[q,a,w1,w2,why]=x.r;
+  const ch=[a,w1,w2].map(v=>({v,k:dayHash(d+v)})).sort((p,q)=>p.k-q.k).map(o=>o.v);return {t:x.t,q,a,why,choices:ch}}
+function dailyStreak(){const log=state.daily||{};let n=0,d=today();if(log[d]==null)d=shiftDay(d,-1);while(log[d]!=null){n++;d=shiftDay(d,-1)}return n}
+function dailyCard(){const dq=dailyQuestion();if(!dq)return '';const done=(state.daily||{})[today()];
+  return '<section class="card daily fade"><div class="daily-head"><span class="qi flame">'+icon('flame')+'</span><div><h2>Desafio do dia</h2><small>'+esc(dq.t)+' · '+dailyStreak()+(dailyStreak()===1?' dia seguido':' dias seguidos')+'</small></div>'+(done!=null?'<span class="badge '+(done?'badge-ok':'')+'">'+(done?'Acertou':'Tente amanhã')+'</span>':'')+'</div>'
+  +'<p class="daily-q">'+esc(dq.q)+'</p><div class="daily-opts">'+dq.choices.map((c,i)=>'<button type="button" class="daily-opt'+(done!=null?(c===dq.a?' right':''):'')+'" data-act="dailyPick" data-arg="'+i+'"'+(done!=null?' disabled':'')+'>'+esc(c)+'</button>').join('')+'</div>'
+  +(done!=null?'<p class="daily-why">'+icon('info')+esc(dq.why)+'</p>':'')+'</section>'}
+
+/* ---------- Conquistas ---------- */
+const BADGES=[
+  ['first-step','Primeiro passo','Estude pela primeira vez.',s=>s.days.length>=1,'spark'],
+  ['streak3','Constante','3 dias seguidos estudando.',()=>streak()>=3,'flame'],
+  ['streak7','Semana de fogo','7 dias seguidos estudando.',()=>streak()>=7,'flame'],
+  ['streak30','Imparável','30 dias seguidos estudando.',()=>streak()>=30,'flame'],
+  ['focus10h','Foco total','10 horas de foco no Pomodoro.',()=>totalFocus()>=600,'timer'],
+  ['cards100','Memória afiada','100 cartões revisados.',s=>s.reviews>=100,'cards'],
+  ['quiz10','Quizzeiro','10 quizzes concluídos.',s=>s.attempts.length>=10,'quiz'],
+  ['perfect','Gabaritou','Um quiz com 100% de acerto.',s=>s.attempts.some(a=>a.total>0&&a.score===a.total),'check'],
+  ['solver5','Detetive','5 questões resolvidas por foto.',s=>(s.solver||[]).length>=5,'camera'],
+  ['gamer10','Jogador','10 partidas nos jogos.',s=>(s.games?.played||0)>=10,'game'],
+  ['daily7','Desafiante','Acertou 7 desafios do dia.',s=>Object.values(s.daily||{}).filter(Boolean).length>=7,'target'],
+  ['planner','Organizado','20 tarefas concluídas.',s=>s.tasks.filter(t=>t.done).length>=20,'plan'],
+  ['writer','Escritor','Uma redação revisada.',s=>(s.feedback||[]).length>=1,'pen'],
+  ['level10','Veterano','Chegou ao nível 10.',()=>campusMetrics().level>=10,'spark']];
+function badgesEarned(){return BADGES.filter(b=>{try{return b[3](state)}catch{return false}})}
+function badgeCheck(){if(!Array.isArray(state.badges))state.badges=[];const now=badgesEarned().map(b=>b[0]),fresh=now.filter(id=>!state.badges.includes(id));if(!fresh.length)return;
+  const first=!state.badges.length&&fresh.length>2;state.badges=[...new Set([...state.badges,...now])];baseSave();
+  if(!first)fresh.slice(0,2).forEach((id,i)=>setTimeout(()=>{const b=BADGES.find(x=>x[0]===id);toast('Conquista desbloqueada: '+b[1]+' 🏅','ok')},400+i*900))}
+function badgesCard(){const got=new Set(badgesEarned().map(b=>b[0]));return '<section class="card span-12"><div class="card-head"><h2>Conquistas</h2><span class="badge badge-brand">'+got.size+' de '+BADGES.length+'</span></div><div class="badge-grid">'
+  +BADGES.map(([id,t,d,,ic])=>'<div class="medal'+(got.has(id)?' got':'')+'" title="'+esc(d)+'"><span class="medal-ico">'+icon(got.has(id)?ic:'lock')+'</span><b>'+esc(t)+'</b><small>'+esc(d)+'</small></div>').join('')+'</div></section>'}
+
+/* ---------- Gerador de cronograma ---------- */
+const STUDY_PLAN={
+  'Matemática':['Porcentagem e juros','Razão, proporção e regra de três','Funções do 1º e 2º grau','Geometria plana','Geometria espacial','Estatística (média, moda, mediana)','Probabilidade','Análise combinatória','Escalas e unidades','Leitura de gráficos e tabelas'],
+  'Linguagens':['Interpretação de texto','Gêneros textuais','Figuras de linguagem','Funções da linguagem','Variação linguística','Literatura brasileira','Artes e vanguardas','Inglês/Espanhol: leitura'],
+  'Ciências Humanas':['Brasil Colônia e Império','Era Vargas e Ditadura','Revoluções e Idade Moderna','Geografia urbana e agrária','Clima, relevo e meio ambiente','Globalização e geopolítica','Filosofia antiga e moderna','Sociologia: cidadania e movimentos sociais'],
+  'Ciências da Natureza':['Ecologia','Genética','Fisiologia humana','Citologia','Cinemática e dinâmica','Energia e trabalho','Eletricidade','Ondas e óptica','Estequiometria','Química orgânica','Soluções e concentração','Química ambiental'],
+  'Redação':['Estrutura do texto dissertativo-argumentativo','Repertório sociocultural','Proposta de intervenção','Redação completa cronometrada']};
+function planGenDialog(){const days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  openDialog('<form class="dlg" data-submit="planGen"><h2>Gerar cronograma</h2><p>Cria tarefas no Planejamento, revezando as matérias e os conteúdos mais cobrados no ENEM.</p>'
+  +'<div class="field"><span>Matérias</span><div class="chip-check">'+Object.keys(STUDY_PLAN).map(m=>'<label><input type="checkbox" name="m" value="'+esc(m)+'" checked><span>'+esc(m)+'</span></label>').join('')+'</div></div>'
+  +'<div class="field"><span>Dias de estudo</span><div class="chip-check">'+days.map((d,i)=>'<label><input type="checkbox" name="d" value="'+i+'"'+(i>0&&i<6?' checked':'')+'><span>'+d+'</span></label>').join('')+'</div></div>'
+  +'<div class="grid-2"><label class="field"><span>Blocos por dia</span><select class="input" name="blocks">'+[1,2,3,4].map(n=>'<option value="'+n+'"'+(n===2?' selected':'')+'>'+n+' ('+n*50+' min)</option>').join('')+'</select></label>'
+  +'<label class="field"><span>Duração</span><select class="input" name="weeks">'+[1,2,4,8].map(n=>'<option value="'+n+'"'+(n===2?' selected':'')+'>'+n+(n===1?' semana':' semanas')+'</option>').join('')+'</select></label></div>'
+  +'<label class="field"><span>Começar em</span><input class="input" type="date" name="start" value="'+today()+'" required></label>'
+  +'<div class="dlg-actions">'+button('closeModal','Cancelar')+'<button class="btn btn-primary">'+icon('spark')+' Gerar tarefas</button></div></form>')}
+function planGenerate(f){const subj=[...f.querySelectorAll('[name=m]:checked')].map(x=>x.value),wd=new Set([...f.querySelectorAll('[name=d]:checked')].map(x=>+x.value));
+  const blocks=clamp(+f.elements.blocks.value||2,1,4),weeks=clamp(+f.elements.weeks.value||2,1,8),start=isISO(f.elements.start.value)?f.elements.start.value:today();
+  if(!subj.length||!wd.size){toast('Escolha ao menos uma matéria e um dia.','info');return}
+  const idx=Object.fromEntries(subj.map(s=>[s,0]));let turn=0,made=0;
+  for(let i=0;i<weeks*7;i++){const day=shiftDay(start,i);if(!wd.has(new Date(day+'T12:00:00').getDay()))continue;
+    for(let b=0;b<blocks;b++){const s=subj[turn++%subj.length],list=STUDY_PLAN[s],topic=list[idx[s]++%list.length];
+      state.tasks.push({id:uid(),name:s+': '+topic+' (50 min)',day,done:false,priority:s==='Matemática'||s==='Redação'?'alta':'media',created:Date.now()});made++}}
+  save();closeDialog();render();toast(made+' tarefas criadas no Planejamento.','ok')}
+
+/* ---------- Calculadora de nota ENEM / SISU ---------- */
+const AREAS=[['lc','Linguagens'],['ch','Ciências Humanas'],['cn','Ciências da Natureza'],['mt','Matemática'],['red','Redação']];
+function sisuData(){if(!state.sisu||typeof state.sisu!=='object')state.sisu={};const s=state.sisu;for(const [k] of AREAS){s[k]=s[k]??'';s['w_'+k]=s['w_'+k]??1}s.cut=s.cut??'';return s}
+function sisuCalc(){const s=sisuData();let sum=0,ws=0,simple=0,filled=0;for(const [k] of AREAS){const v=parseFloat(String(s[k]).replace(',','.')),w=parseFloat(String(s['w_'+k]).replace(',','.'))||0;if(Number.isFinite(v)){sum+=v*w;ws+=w;simple+=v;filled++}}
+  return {weighted:ws?sum/ws:null,simple:filled?simple/filled:null,filled,ws}}
+function vNota(){const s=sisuData(),r=sisuCalc(),cut=parseFloat(String(s.cut).replace(',','.')),f1=v=>v==null?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const gap=r.weighted!=null&&Number.isFinite(cut)?r.weighted-cut:null;
+  let need='';if(gap!=null&&gap<0&&r.filled===5){const best=AREAS.map(([k,l])=>{const w=parseFloat(String(s['w_'+k]).replace(',','.'))||0;return w?{l,inc:-gap*r.ws/w}:null}).filter(Boolean).sort((a,b)=>a.inc-b.inc)[0];if(best)need='Para alcançar a nota de corte, bastaria somar cerca de <b>'+f1(best.inc)+' pontos</b> em '+esc(best.l)+' (a área de maior peso).'}
+  view.innerHTML=pageHead()+'<div class="nota-grid"><section class="card fade"><div class="card-head"><h2>Suas notas</h2>'+button('sisuClear','Limpar','','btn btn-sm btn-ghost','reset')+'</div><p class="hint" style="margin-bottom:14px">Use notas de um simulado ou do ENEM. O peso de cada área está no edital do curso (no SISU, costuma ir de 1 a 5).</p>'
+    +'<div class="nota-rows"><div class="nota-row head"><span>Área</span><span>Nota</span><span>Peso</span></div>'+AREAS.map(([k,l])=>'<label class="nota-row"><span>'+l+'</span><input class="input" inputmode="decimal" placeholder="0 a 1000" value="'+esc(s[k])+'" data-input="sisu" data-k="'+k+'" aria-label="Nota de '+l+'"><input class="input" inputmode="decimal" value="'+esc(s['w_'+k])+'" data-input="sisu" data-k="w_'+k+'" aria-label="Peso de '+l+'"></label>').join('')+'</div>'
+    +'<label class="field" style="margin-top:14px"><span>Nota de corte do curso (opcional)</span><input class="input" inputmode="decimal" placeholder="Ex.: 720,5" value="'+esc(s.cut)+'" data-input="sisu" data-k="cut"></label></section>'
+  +'<section class="card nota-result fade" id="notaResult"><small>Média ponderada</small><div class="nota-big">'+f1(r.weighted)+'</div><p>Média simples: <b>'+f1(r.simple)+'</b> · '+r.filled+' de 5 áreas preenchidas</p>'
+    +(gap!=null?'<div class="nota-gap '+(gap>=0?'ok':'bad')+'">'+icon(gap>=0?'check':'info')+'<span>'+(gap>=0?'Acima da nota de corte por <b>'+f1(gap)+'</b> pontos.':'Faltam <b>'+f1(-gap)+'</b> pontos para a nota de corte.')+'</span></div>':'')+(need?'<p class="hint" style="margin-top:10px">'+need+'</p>':'')
+    +'<p class="hint" style="margin-top:14px">Esta é só a conta da média. A nota de cada área no ENEM vem da correção pelo Inep (TRI), e as notas de corte mudam a cada edição.</p></section></div>'}
+
+/* ---------- Fórmulas ---------- */
+const FORMULAS={
+  'Matemática':[['Porcentagem','p% de x = (p/100)·x','Aumento de p%: multiplique por (1 + p/100).'],['Juros simples','J = C·i·t','M = C + J. Taxa i e tempo t na mesma unidade.'],['Juros compostos','M = C·(1 + i)ᵗ','O juro incide sobre o montante do período anterior.'],['Regra de três','a/b = c/x  →  x = b·c/a','Grandezas diretamente proporcionais.'],['Área do retângulo','A = b·h','Base vezes altura.'],['Área do triângulo','A = (b·h)/2','Metade da área do retângulo de mesma base e altura.'],['Área do círculo','A = π·r²','Comprimento da circunferência: C = 2·π·r.'],['Teorema de Pitágoras','a² = b² + c²','a é a hipotenusa, oposta ao ângulo reto.'],['Volume do cilindro','V = π·r²·h','Área da base vezes a altura.'],['Volume do cone','V = (π·r²·h)/3','Um terço do cilindro de mesma base e altura.'],['Volume da esfera','V = (4/3)·π·r³','Área da superfície: A = 4·π·r².'],['Bhaskara','x = (−b ± √Δ)/2a,  Δ = b² − 4ac','Raízes da equação ax² + bx + c = 0.'],['Vértice da parábola','xᵥ = −b/2a,  yᵥ = −Δ/4a','Ponto de máximo ou mínimo da função do 2º grau.'],['PA: termo geral','aₙ = a₁ + (n − 1)·r','Soma: Sₙ = (a₁ + aₙ)·n/2.'],['PG: termo geral','aₙ = a₁·qⁿ⁻¹','Soma finita: Sₙ = a₁·(qⁿ − 1)/(q − 1).'],['Probabilidade','P = casos favoráveis / casos possíveis','Vale para casos igualmente prováveis.'],['Combinação','C(n,p) = n!/(p!·(n − p)!)','A ordem não importa.'],['Arranjo','A(n,p) = n!/(n − p)!','A ordem importa.'],['Média aritmética','x̄ = (x₁ + x₂ + … + xₙ)/n','Soma dos valores dividida pela quantidade.']],
+  'Física':[['Velocidade média','v = Δs/Δt','km/h ÷ 3,6 = m/s.'],['MUV: velocidade','v = v₀ + a·t','Aceleração constante.'],['MUV: posição','s = s₀ + v₀·t + a·t²/2','Função horária do MUV.'],['Torricelli','v² = v₀² + 2·a·Δs','Relaciona velocidade e deslocamento sem o tempo.'],['2ª Lei de Newton','F = m·a','Força resultante em newtons (N).'],['Peso','P = m·g','g ≈ 10 m/s² na Terra.'],['Trabalho','τ = F·d·cos θ','Em joules (J).'],['Energia cinética','Ec = m·v²/2','Energia do movimento.'],['Energia potencial gravitacional','Ep = m·g·h','Depende da altura em relação à referência.'],['Potência','P = τ/Δt','Em watts (W).'],['Densidade','d = m/V','Massa por volume.'],['Pressão','p = F/A','Em pascals (Pa).'],['Lei de Ohm','U = R·i','Tensão = resistência × corrente.'],['Potência elétrica','P = U·i','Também P = R·i² = U²/R.'],['Energia elétrica','E = P·Δt','Em kWh na conta de luz.'],['Equação das ondas','v = λ·f','Velocidade = comprimento de onda × frequência.'],['Calor sensível','Q = m·c·ΔT','Muda a temperatura sem mudar o estado.'],['Calor latente','Q = m·L','Muda o estado físico sem mudar a temperatura.']],
+  'Química':[['Número de mols','n = m/M','Massa (g) dividida pela massa molar (g/mol).'],['Concentração comum','C = m/V','Massa de soluto por volume de solução (g/L).'],['Concentração molar','M = n/V','Mols de soluto por litro de solução (mol/L).'],['Diluição','C₁·V₁ = C₂·V₂','A quantidade de soluto não muda.'],['Gases ideais','p·V = n·R·T','T em kelvin: T = °C + 273.'],['Transformação gasosa','p₁V₁/T₁ = p₂V₂/T₂','Massa de gás constante.'],['pH','pH = −log[H⁺]','pH < 7 ácido, = 7 neutro, > 7 básico (a 25 °C).'],['Número de Avogadro','1 mol ≈ 6,02·10²³ partículas','Constante de Avogadro.'],['Volume molar (CNTP)','1 mol de gás ≈ 22,4 L','Nas condições normais de temperatura e pressão.'],['Título em massa','τ = m(soluto)/m(solução)','Multiplique por 100 para ter porcentagem.']]};
+let formulaArea='Matemática',formulaQuery='';
+function vFormulas(){const q=norm(formulaQuery.trim()),areas=Object.keys(FORMULAS);
+  const list=(q?areas.flatMap(a=>FORMULAS[a].map(f=>[a,...f])):FORMULAS[formulaArea].map(f=>[formulaArea,...f])).filter(([a,n,f,d])=>!q||norm(n+' '+f+' '+d+' '+a).includes(q));
+  view.innerHTML=pageHead(button('formulaDeck','Virar flashcards','','btn','cards'))+'<div class="formula-top fade"><div class="seg subtabs-seg" role="tablist">'+areas.map(a=>'<button type="button" role="tab" aria-selected="'+(!q&&a===formulaArea)+'" class="'+(!q&&a===formulaArea?'on':'')+'" data-act="formulaArea" data-arg="'+esc(a)+'">'+a+' <small>'+FORMULAS[a].length+'</small></button>').join('')+'</div><label class="search formula-search">'+icon('search')+'<input class="input" placeholder="Buscar fórmula…" value="'+esc(formulaQuery)+'" data-input="formulaQuery" aria-label="Buscar fórmula"></label></div>'
+  +(list.length?'<div class="formula-grid">'+list.map(([a,n,f,d])=>'<article class="card formula fade"><small>'+esc(a)+'</small><h3>'+esc(n)+'</h3><div class="formula-eq">'+esc(f)+'</div><p>'+esc(d)+'</p></article>').join('')+'</div>':'<div class="card"><div class="empty"><b>Nada encontrado</b><span>Tente outro termo.</span></div></div>')}
+function formulaDeck(){const area=formulaArea,fs=FORMULAS[area];if(fs.length<3)return;const rows=fs.map((f,i)=>{const others=shuffle(fs.filter((_,j)=>j!==i)).slice(0,2);return ['Qual é a fórmula de: '+f[0]+'?',f[1],others[0][1],others[1][1],f[2]]}).filter(validRow);
+  const topic='Fórmulas · '+area;let lib=state.library.find(l=>l.topic===topic);if(lib){lib.rows=rows}else{lib={id:uid(),topic,rows,origin:'manual',created:Date.now()};state.library.push(lib)}
+  save();startPractice('cards','u:'+lib.id);go('cards');toast('Baralho “'+topic+'” criado.','ok')}
+
+Object.assign(A,{
+  dailyPick:i=>{const dq=dailyQuestion();if(!dq)return;if(!state.daily||typeof state.daily!=='object')state.daily={};if(state.daily[today()]!=null)return;const ok=dq.choices[+i]===dq.a;state.daily[today()]=ok;markActive();save();render();toast(ok?'Acertou o desafio do dia! 🔥':'Não foi dessa vez. Veja a explicação.',ok?'ok':'info')},
+  planGen:()=>planGenDialog(),
+  sisuClear:()=>{state.sisu={};save();render()},
+  formulaArea:a=>{formulaArea=FORMULAS[a]?a:'Matemática';formulaQuery='';render()},
+  formulaDeck:()=>formulaDeck(),
+  navGroup:i=>{const s=new Set(state.prefs.navClosed||[]);s.has(+i)?s.delete(+i):s.add(+i);state.prefs.navClosed=[...s];save();renderChrome()}
+});
+Object.assign(S,{planGen:f=>planGenerate(f)});
+Object.assign(I,{
+  sisu:el=>{const s=sisuData();s[el.dataset.k]=el.value.slice(0,8);save();const box=$('#notaResult');if(box){const y=scrollY;const active=el.dataset.k;vNota();const again=$('[data-k="'+active+'"]');if(again){again.focus();const v=again.value;again.setSelectionRange(v.length,v.length)}scrollTo(0,y)}},
+  formulaQuery:el=>{formulaQuery=el.value.slice(0,60);const pos=el.selectionStart;vFormulas();const n=$('[data-input="formulaQuery"]');if(n){n.focus();n.setSelectionRange(pos,pos)}}
+});
+
+const baseSave=save;save=function(){const r=baseSave();try{badgeCheck()}catch{}return r};
+
 /* Melhoria de imagem para OCR: corrige iluminação, nitidez e contraste */
 function ocrBoxBlur(src,w,h,r){const W=w+1,I=new Float64Array(W*(h+1));for(let y=0;y<h;y++){let row=0;for(let x=0;x<w;x++){row+=src[y*w+x];I[(y+1)*W+x+1]=I[y*W+x+1]+row}}
   const out=new Float32Array(w*h);for(let y=0;y<h;y++){const y0=Math.max(0,y-r),y1=Math.min(h,y+r+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-r),x1=Math.min(w,x+r+1);out[y*w+x]=(I[y1*W+x1]-I[y0*W+x1]-I[y1*W+x0]+I[y0*W+x0])/((y1-y0)*(x1-x0))}}return out}
@@ -2803,7 +2970,7 @@ function vHome(){
       <div class="hero-main"><div class="hero-date">${icon('plan')}${esc(date.charAt(0).toUpperCase()+date.slice(1))}</div><h1>${hello}${name?', '+esc(name):''}!</h1><p>${msg}</p>
         <div class="hero-actions">${tm.end?linkTo('timer','Acompanhar foco','btn btn-white'):button('heroStart',tm.left!=null?'Continuar foco':'Começar a estudar','','btn btn-white','play')}
         ${linkTo('foto','Resolver por foto','btn btn-glass')}</div>
-        <div class="hero-chips"><span>${icon('flame')}<b>${streak()}</b> ${streak()===1?'dia':'dias'} seguidos</span><span>${icon('spark')}Nível <b>${lv.level}</b></span><span>${icon('timer')}<b data-clock>${mmss(remaining())}</b> ${tm.end?'em andamento':'no timer'}</span></div></div>
+        <div class="hero-chips"><span>${icon('flame')}<b>${streak()}</b> ${streak()===1?'dia seguido':'dias seguidos'}</span><span>${icon('spark')}Nível <b>${lv.level}</b></span><span>${icon('timer')}<b data-clock>${mmss(remaining())}</b> ${tm.end?'em andamento':'no timer'}</span></div></div>
       <div class="hero-goal"><div class="goal-ring on-dark">${goalRing(150,g.p)}<div><b>${Math.round(g.p*100)}%</b><small>meta de hoje</small></div></div><span>${g.m} de ${g.g} min</span>${button('goalEdit','Ajustar','','btn btn-glass btn-sm','target')}</div>
     </section>
     ${homeTabs('home')}
@@ -2811,8 +2978,8 @@ function vHome(){
       ${tile('info','cards','Revisão do dia',`<div class="tile-num">${st.due}</div><p>${st.due?'cartões prontos para revisar':st.total?'tudo em dia por hoje':'comece um baralho para ativar'}</p>`,st.due?button('srsStart','Revisar agora','','btn btn-primary btn-sm','play'):linkTo('cards','Abrir flashcards'))}
       ${tile('flame','exam','Prova ENEM',ed==null?`<div class="tile-num muted">–</div><p>defina a data da prova</p>`:ed>=0?`<div class="tile-num">${ed}</div><p>${ed===1?'dia':'dias'} · cerca de ${Math.ceil(ed/7)} semanas</p>`:`<div class="tile-num muted">–</div><p>a data já passou</p>`,button('goalEdit',ed==null?'Definir data':'Alterar data','','text-link'))}
       ${tile('teal','target','Nível '+lv.level,`<div class="tile-num">${lv.xp}<small> XP</small></div><div class="progress"><i style="width:${lv.into/lv.next*100}%"></i></div><p>${lv.next-lv.into} XP para o nível ${lv.level+1}</p>`,linkTo('progresso','Ver progresso'))}
-      ${tile('ok','plan','Tarefas',pending.length?pending.slice(0,2).map(t=>`<div class="mini-task"><label class="check"><input type="checkbox" data-change="task" data-id="${t.id}" aria-label="Concluir: ${esc(t.name)}"><span class="box">${icon('check')}</span></label><span><b>${esc(t.name)}</b><small class="${t.day<today()?'late':''}">${fmtDay(t.day)}</small></span></div>`).join(''):`<div class="tile-num muted">0</div><p>agenda livre</p>`,button('taskNew','Nova tarefa','','text-link','plus')+(pending.length>2?linkTo('plan','+'+(pending.length-2)):''))}
-    </div>`;
+      ${''}${tile('ok','plan','Tarefas',pending.length?pending.slice(0,2).map(t=>`<div class="mini-task"><label class="check"><input type="checkbox" data-change="task" data-id="${t.id}" aria-label="Concluir: ${esc(t.name)}"><span class="box">${icon('check')}</span></label><span><b>${esc(t.name)}</b><small class="${t.day<today()?'late':''}">${fmtDay(t.day)}</small></span></div>`).join(''):`<div class="tile-num muted">0</div><p>agenda livre</p>`,button('taskNew','Nova tarefa','','text-link','plus')+(pending.length>2?linkTo('plan','+'+(pending.length-2)):''))}
+    </div>${dailyCard()}`;
 }
 function vProgress(){
   const t=today(),lv=levelInfo(),week=Array.from({length:7},(_,i)=>shiftDay(t,i-6)),mins=week.map(d=>Number(state.focusLog[d])||0),max=Math.max(30,...mins);
@@ -2824,6 +2991,7 @@ function vProgress(){
       <div class="week-chart">${week.map((d,i)=>`<div title="${fmtDay(d)} · ${mins[i]} min"><div><i style="height:${mins[i]/max*100}%"></i></div><small>${i===6?'Hoje':new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','')}</small></div>`).join('')}</div></section>
     <section class="card span-12"><div class="card-head"><h2>Constância</h2><span class="hint">último ano</span></div>${heatmap(52)}</section>
     <section class="card span-6"><div class="card-head"><h2>Flashcards por etapa</h2><span class="badge badge-brand">${st.due} hoje</span></div><div class="srs-boxes">${st.boxes.map((n,i)=>'<div><b>'+n+'</b><small>'+(i?SRS_DAYS[i]+'d':'novo')+'</small></div>').join('')}</div>${linkTo('cards','Abrir flashcards')}</section>
+    ${badgesCard()}
     <section class="card recent span-6"><div class="card-head"><h2>Últimos quizzes</h2>${quizAvg()!=null?`<span>Média de ${quizAvg()}%</span>`:''}</div>${recent.length?recent.map(a=>`<div class="history-row"><span><b>${esc(a.topic)}</b><small>${fmtWhen(a.at)}</small></span><strong>${a.score} / ${a.total}</strong></div>`).join(''):`<p class="hint">Faça um quiz para ver seu histórico aqui.</p>${linkTo('quiz','Começar quiz')}`}</section>
   </div>`;
   const hm=$('.heat');if(hm)hm.scrollLeft=hm.scrollWidth;
@@ -2831,8 +2999,8 @@ function vProgress(){
 function vTools(){
   const misses=state.mistakes.filter(x=>!x.done).length,st=srsStats();
   const groups=[['Estudar com IA',[['foto','camera','flame','Resolver por foto','Fotografe a questão e entenda a resolução.'],['chat','spark','','Mentor IA','Tire dúvidas e resolva exercícios.'],['adaptive','target','teal','Adaptive','Treino guiado pelos seus erros.'],['campus','book','teal','Campus','Estúdio IA, laboratório e gráficos.']]],
-    ['Preparação ENEM',[['enem','exam','info','Simulados ENEM','Provas anteriores do Inep.'],['redacao','pen','ok','Redação','Escreva e revise pelas 5 competências.'],['erros','review','flame','Caderno de erros',misses?misses+(misses===1?' questão pendente':' questões pendentes'):'Refaça o que errou.']]],
-    ['Praticar e organizar',[['jogos','game','flame','Jogos','Corrida, memória, V ou F e cálculo.'],['cards','cards','info','Flashcards',st.due?st.due+' para revisar hoje':'Repetição espaçada.'],['quiz','quiz','','Quiz','Teste rápido de qualquer tema.'],['notes','notes','ok','Anotações','Resumos com pré-visualização.'],['plan','plan','','Planejamento','Tarefas por dia e prioridade.'],['timer','timer','flame','Pomodoro','Foco com meta e som ambiente.']]]];
+    ['Preparação ENEM',[['enem','exam','info','Simulados ENEM','Provas anteriores do Inep.'],['nota','target','teal','Calculadora de nota','Média com pesos e nota de corte.'],['redacao','pen','ok','Redação','Escreva e revise pelas 5 competências.'],['erros','review','flame','Caderno de erros',misses?misses+(misses===1?' questão pendente':' questões pendentes'):'Refaça o que errou.']]],
+    ['Praticar e organizar',[['jogos','game','flame','Jogos','Corrida, memória, V ou F e cálculo.'],['formulas','book','','Fórmulas','Matemática, Física e Química.'],['cards','cards','info','Flashcards',st.due?st.due+' para revisar hoje':'Repetição espaçada.'],['quiz','quiz','','Quiz','Teste rápido de qualquer tema.'],['notes','notes','ok','Anotações','Resumos com pré-visualização.'],['plan','plan','','Planejamento','Tarefas por dia e prioridade.'],['timer','timer','flame','Pomodoro','Foco com meta e som ambiente.']]]];
   view.innerHTML=pageHead('<button class="btn" type="button" data-act="cmdk">'+icon('search')+' Buscar</button>')+homeTabs('ferramentas')+groups.map(([title,items])=>`<section class="tool-group fade"><h2>${title}</h2><div class="quick-grid">${items.map(([id,i,c,l,d])=>`<a class="quick" href="#/${id}"><span class="qi ${c}">${icon(i)}</span><span><b>${l}</b><small>${esc(d)}</small></span></a>`).join('')}</div></section>`).join('');
 }
 function goalDialog(){openDialog('<form class="dlg" data-submit="goals"><h2>Metas de estudo</h2><p>A meta diária soma os minutos de foco do Pomodoro.</p>'
